@@ -1,0 +1,10 @@
+{
+  "name": "du-ky-bac-kinh-sync",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "d1_databases": [{
+    "binding": "DB", "database_name": "du-ky-bac-kinh-v17",
+    "database_id": "8ac61301-7889-43b2-97a8-3be08761ba0c"
+  }]
+}
