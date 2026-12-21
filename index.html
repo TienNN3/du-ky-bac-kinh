@@ -2475,31 +2475,7 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
 .option17 input:disabled~small{color:var(--hint16)}
 #view-overview #days9 .triptext16>small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 
-#view-overview #days9{gap:12px}
-#days9 button.triprow16,#days9 button.triprow16:first-child{padding:14px;gap:10px 13px;border:1px solid var(--line11);border-radius:15px;grid-template-columns:55px minmax(0,1fr) 16px}
-#days9 button.triprow16:after{display:none}
-#days9 .triprow16>img{height:48px;border-radius:9px}
-#days9 .triptext16>strong{white-space:normal}
-#days9 .dayPeriods{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line11);padding-top:10px}
-#days9 .dayPeriod{min-width:0;padding:0 10px;border-inline-start:1px solid var(--line11)}
-#days9 .dayPeriod:first-child{padding-left:0;border:0}
-#days9 .dayPeriod:last-child{padding-right:0}
-#days9 .dayPeriod>b{display:block;color:var(--hint16);font-size:12px;letter-spacing:.02em}
-#days9 .dayPeriod>b:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#ce9b36;margin-right:7px}
-#days9 .dayPeriod:nth-child(2)>b:before{background:#c66f4b}
-#days9 .dayPeriod:nth-child(3)>b:before{background:#6c7da9}
-#days9 .periodEvents{display:grid;gap:6px;margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--ink16);overflow-wrap:anywhere}
-#days9 .periodEvent{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:5px}
-#days9 .periodTime{color:var(--hint16);font-variant-numeric:tabular-nums;font-size:11.5px;white-space:nowrap}
-#days9 .periodEmpty{color:var(--hint16)}
-@media(max-width:600px){
- #days9 .dayPeriods{grid-template-columns:1fr;padding:0}
- #days9 .dayPeriod,#days9 .dayPeriod:first-child{padding:8px 0;display:grid;grid-template-columns:54px minmax(0,1fr);gap:6px;border:0}
- #days9 .dayPeriod+.dayPeriod{border-top:1px solid var(--line11)}
- #days9 .dayPeriod:last-child{padding-bottom:0}
- #days9 .periodEvents{margin:0;gap:3px}
-}
-
+#view-overview #days9{gap:10px}
 @media(min-width:900px){
  .v13 #view-overview .homeGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
  body.v13 #view-overview .homeGrid .side9{grid-column:1/-1;order:0;margin:0;min-width:0}
@@ -2528,6 +2504,38 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
  #days9 .ttScroll .ttEvent{font-size:12px;line-height:1.38;padding:4px 5px;overflow-wrap:anywhere}
  #days9 .ttEvent span{color:var(--hint16);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
  #days9 .ttEmpty{display:block;color:var(--hint16);padding:4px 5px}
+}
+
+@media(max-width:899.98px){
+ body.v13 #view-overview .homeGrid{display:flex;flex-direction:column;gap:0}
+ body.v13 #view-overview .homeGrid .side9{order:0;margin:3px 0 14px;width:100%;min-width:0}
+ body.v13 #view-overview .homeGrid .main9{display:contents}
+ body.v13 #view-overview #lead{width:100%;min-width:0}
+ #days9 .msPicker{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(36px,1fr);gap:3px;overflow-x:auto;scrollbar-width:thin;padding:3px;border-radius:12px;background:var(--wash16)}
+ #days9 .msPicker button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:47px;padding:3px 0;border:0;border-radius:9px;color:var(--hint16);background:transparent;font-size:11px}
+ #days9 .msPicker b{font-size:16px;line-height:1.15;color:var(--ink16);font-variant-numeric:tabular-nums}
+ #days9 .msPicker [aria-pressed=true]{background:var(--vermilion);color:white}
+ #days9 .msPicker [aria-pressed=true] b{color:inherit}
+ html.night #days9 .msPicker [aria-pressed=true]{color:#211a18}
+ #days9 .msCard{min-width:0;overflow:hidden;border-radius:14px;border:1px solid var(--line11);background:var(--bg)}
+ #days9 .msCover{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;width:100%;min-height:100px;padding:15px;text-align:left;color:#fff;border:0;background:#233449}
+ #days9 .msCover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+ #days9 .msCover:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(9,17,29,.89),rgba(9,17,29,.12)),linear-gradient(90deg,rgba(9,17,29,.25),transparent)}
+ #days9 .msCover small{display:block;font-size:12px;color:#fff;line-height:1.4}
+ #days9 .msCover strong{display:block;color:#fff;font-size:20px;line-height:1.2;letter-spacing:-.35px;margin-top:3px}
+ #days9 .msCover>.icon{color:white;width:19px;height:19px;flex:none}
+ #days9 .msCard>small{display:block;padding:10px 14px 0;color:var(--hint16)}
+ #days9 .msPeriod{padding:10px 14px 8px}
+ #days9 .msPeriod+.msPeriod{border-top:1px solid var(--line11)}
+ #days9 .msPeriod h3{display:flex;align-items:center;gap:7px;margin:0 0 3px;font-size:13px;color:var(--ink16);font-weight:700}
+ #days9 .msPeriod i{width:8px;height:8px;border-radius:50%;background:#d49d39}
+ #days9 .msPeriod:nth-last-child(2) i{background:#c8734b}
+ #days9 .msPeriod:last-child i{background:#7886b2}
+ #days9 .msPeriod ul{margin:0;padding:0;list-style:none}
+ #days9 .msPeriod li button{width:100%;display:grid;grid-template-columns:62px minmax(0,1fr);align-items:baseline;gap:6px;text-align:left;border:0;background:transparent;color:var(--ink16);font:inherit;font-size:14px;line-height:1.37;overflow-wrap:anywhere;padding:7px 0}
+ #days9 .msTime{font-size:12px;font-variant-numeric:tabular-nums;color:var(--hint16)}
+ #days9 .msPeriod p{margin:6px 0;color:var(--hint16);font-size:13px}
+ #days9 :is(.msCard,.msPicker) button:focus-visible{outline:2px solid var(--blue16);outline-offset:-2px}
 }
 </style></head>
 <body class="bj v10 v11 v13" data-screen="overview"><img alt="Bản đồ Bắc Kinh" id="stillSource15" loading="lazy" src="./assets/jpeg-79313c9c219be5b1.jpeg">
@@ -4377,11 +4385,22 @@ function dayPeriods(date,items){
   return {label,entries};
  });
 }
-function periodRows(periods){
- return '<span class="dayPeriods" data-fixed>'+periods.map(({label,entries})=>{
-  const lines=entries.map(({time,name})=>'<span class="periodEvent"><span class="periodTime">'+esc(time)+'</span><span>'+esc(name)+'</span></span>').join('');
-  return '<span class="dayPeriod"><b>'+label+'</b><span class="periodEvents">'+(lines||'<span class="periodEmpty">'+say12('Chưa xếp lịch','Unscheduled','暂无安排')+'</span>')+'</span></span>';
- }).join('')+'</span>';
+let mobileScheduleDate='';
+function mobileSchedule(days,action,real){
+ const chosen=days.find(d=>d.day.date===mobileScheduleDate) || days.find(d=>d.today) || (real>days.at(-1).day.date?days.at(-1):days[0]);
+ const rail=days.map(({day,today})=>{
+  const wd=new Date(dateValue16(day.date)).getUTCDay();
+  const weekday=say12(day.short,['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][wd],['周日','周一','周二','周三','周四','周五','周六'][wd]);
+  return `<button type="button" data-mobile-day="${day.date}" aria-pressed="${day.date===chosen.day.date}" aria-label="${esc(longDate16(day))}" ${today?'aria-current="date"':''}><span>${esc(weekday)}</span><b>${esc(day.label.slice(0,2))}</b></button>`;
+ }).join('');
+ const blocks=chosen.periods.map(({label,entries})=>{
+  const lines=entries.map(({id,time,name})=>`<li><button type="button" data-activity-id="${esc(id)}"><span class="msTime">${esc(time)}</span><span>${esc(name)}</span></button></li>`).join('');
+  return `<section class="msPeriod"><h3><i aria-hidden="true"></i>${esc(label)}</h3>${entries.length?'<ul>'+lines+'</ul>':'<p>'+say12('Chưa xếp lịch','Unscheduled','暂无安排')+'</p>'}</section>`;
+ }).join('');
+ return `<div class="msPicker" data-fixed role="group" aria-label="${say12('Chọn ngày','Choose a day','选择日期')}">${rail}</div>
+ <div class="msCard" data-fixed><button type="button" class="msCover" ${action}="${chosen.day.date}">
+ <img alt="" src="${esc(chosen.src)}"><span><small>${esc(dayName16(chosen.i))} · ${esc(longDate16(chosen.day))}</small><strong>${esc(chosen.title)}</strong></span>${icon('chev')}</button>
+ ${chosen.recap}${blocks}</div>`;
 }
 function timetable(days,action){
  const name=say12('Lịch trình','Itinerary','行程');
@@ -4420,11 +4439,17 @@ function renderDays10(after,real){
   target.firstElementChild.scrollLeft=scroll
   return
  }
- target.innerHTML=days.map(({day,i,title,today,src,recap,periods})=>`<button class="triprow16${today?' today16':''}" ${action}="${day.date}">
-    <img alt="" src="${esc(src)}" width="70" height="62" loading="${i<3?'eager':'lazy'}">
-    <span class="triptext16">${dateLine16(day,i,today)}
-    <strong data-fixed>${esc(title)}</strong>${recap}</span>${icon('chev')}
-    ${periodRows(periods)}</button>`).join('')
+ if(!days.length){target.replaceChildren();return}
+ const previousScroll=target.querySelector('.msPicker')?.scrollLeft||0
+ const focusedDate=document.activeElement?.dataset.mobileDay
+ target.innerHTML=mobileSchedule(days,action,real)
+ const rail=target.querySelector('.msPicker'),selected=rail.querySelector('[aria-pressed=true]')
+ rail.scrollLeft=previousScroll
+ const edge=selected.offsetLeft
+ if(edge<rail.scrollLeft || edge+selected.offsetWidth>rail.scrollLeft+rail.clientWidth){
+  rail.scrollLeft=edge-(rail.clientWidth-selected.offsetWidth)/2
+ }
+ if(focusedDate)selected.focus({preventScroll:true})
 }
 
 
@@ -4612,6 +4637,10 @@ document.addEventListener('click',e=>{
  else if(d.leg!=null)flights(+d.leg)
  else if(d.order)orderSheet(d.order)
  else if(d.cover!=null){chooseCover11(+d.cover);closeModal()}
+ else if(d.mobileDay){
+  mobileScheduleDate=d.mobileDay
+  renderDays10(phaseNow()==='after',tripDateNow())
+ }
  else if(d.plan)plannerJump(d.plan)
  else if(d.memo)journal(d.memo)
  else if(d.phase){phasePreview=d.phase;closeModal();openView('overview',true)}
