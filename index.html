@@ -2499,6 +2499,36 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
  #days9 .dayPeriod:last-child{padding-bottom:0}
  #days9 .periodEvents{margin:0;gap:3px}
 }
+
+@media(min-width:900px){
+ .v13 #view-overview .homeGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+ body.v13 #view-overview .homeGrid .side9{grid-column:1/-1;order:0;margin:0;min-width:0}
+ body.v13 #view-overview .homeGrid .main9{display:grid;grid-template-columns:1fr 1fr .75fr;align-items:start;gap:20px;order:1}
+ body.v13 #view-overview .main9 #tripTools{margin:0}
+ #days9 .ttScroll{overflow-x:auto;border:1px solid var(--line11);border-radius:12px;isolation:isolate}
+ #days9 .ttScroll table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;color:var(--ink16);font-size:12px}
+ #days9 .ttLabel{width:60px}
+ #days9 .ttScroll :is(td,th){padding:0;text-align:left;vertical-align:top;border-inline-end:1px solid var(--line11);border-bottom:1px solid var(--line11)}
+ #days9 .ttScroll tr>:last-child{border-inline-end:0}
+ #days9 .ttScroll tbody tr:last-child>*{border-bottom:0}
+ #days9 .ttScroll thead{background:var(--wash16)}
+ #days9 .ttScroll button{display:block;width:100%;border:0;border-radius:5px;background:transparent;color:inherit;text-align:start;font:inherit}
+ #days9 .ttScroll button:hover{background:var(--wash16);color:var(--blue16)}
+ #days9 .ttScroll button:focus-visible{outline:2px solid var(--blue16);outline-offset:-2px}
+ #days9 .ttScroll thead button{padding:10px 8px}
+ #days9 .ttScroll time{display:block;font-size:11.5px;font-weight:550;color:var(--hint16)}
+ #days9 .ttScroll strong{display:block;margin-top:3px;font-size:13px;line-height:1.3}
+ #days9 .ttScroll small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--hint16);font-weight:400}
+ #days9 .ttScroll th[aria-current=date]{box-shadow:inset 0 3px var(--vermilion)}
+ #days9 .ttScroll tbody td{padding:5px 3px}
+ #days9 .ttScroll th[scope=row]{position:sticky;left:0;z-index:1;background:var(--wash16);padding:12px 6px;font-weight:650;font-size:12px}
+ #days9 .ttScroll th i{display:block;margin-bottom:5px;width:15px;height:3px;background:#c59a3e;border-radius:3px}
+ #days9 .ttScroll tr:nth-child(2) th i{background:#c4714e}
+ #days9 .ttScroll tr:nth-child(3) th i{background:#7585ae}
+ #days9 .ttScroll .ttEvent{font-size:12px;line-height:1.38;padding:4px 5px;overflow-wrap:anywhere}
+ #days9 .ttEvent span{color:var(--hint16);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+ #days9 .ttEmpty{display:block;color:var(--hint16);padding:4px 5px}
+}
 </style></head>
 <body class="bj v10 v11 v13" data-screen="overview"><img alt="Bản đồ Bắc Kinh" id="stillSource15" loading="lazy" src="./assets/jpeg-79313c9c219be5b1.jpeg">
 <div class="shell">
@@ -4320,16 +4350,18 @@ function showTotals11(phase){
  $('total11').setAttribute('aria-label','Đã chi '+total+'. Mở Ví')
 }
 function dayLabel11(d){return DAYS.find(x=>x.date===d)?.label||''}
+const desktopSchedule=matchMedia('(min-width: 900px)');
+desktopSchedule.addEventListener('change',()=>renderDays10(phaseNow()==='after',tripDateNow()));
 function dayPeriods(date,items){
  const dayStart=dateValue16(date)-8*3600000;
  const bounds=[0,12,18,24].map(h=>dayStart+h*3600000);
  const labels=[say12('Sáng','Morning','上午'),say12('Chiều','Afternoon','下午'),say12('Tối','Evening','晚上')];
- return '<span class="dayPeriods" data-fixed>'+labels.map((label,i)=>{
+ return labels.map((label,i)=>{
   const from=bounds[i],to=bounds[i+1];
   const overlapping=items.filter(a=>absoluteStart(a)<to && absoluteEnd(a)>from);
   const starting=overlapping.filter(a=>absoluteStart(a)>=from || (a.date!==date && a.flight && i===0));
   const events=starting.length?starting:overlapping;
-  const lines=events.map(a=>{
+  const entries=events.map(a=>{
    const ongoing=absoluteStart(a)<from;
    let time=ongoing?say12('Tiếp tục','Ongoing','继续'):a.start;
    let name=recipe17(a)?.title[lang12] || (a.flight?a.title:tr12(a.title));
@@ -4340,15 +4372,35 @@ function dayPeriods(date,items){
      name=say12('Hạ cánh tại ','Arrive in ','抵达')+leg.to;
     }
    }
-   return '<span class="periodEvent"><span class="periodTime">'+esc(time)+'</span><span>'+esc(name)+'</span></span>';
-  }).join('');
+   return {id:a.id,time,name};
+  });
+  return {label,entries};
+ });
+}
+function periodRows(periods){
+ return '<span class="dayPeriods" data-fixed>'+periods.map(({label,entries})=>{
+  const lines=entries.map(({time,name})=>'<span class="periodEvent"><span class="periodTime">'+esc(time)+'</span><span>'+esc(name)+'</span></span>').join('');
   return '<span class="dayPeriod"><b>'+label+'</b><span class="periodEvents">'+(lines||'<span class="periodEmpty">'+say12('Chưa xếp lịch','Unscheduled','暂无安排')+'</span>')+'</span></span>';
  }).join('')+'</span>';
 }
+function timetable(days,action){
+ const name=say12('Lịch trình','Itinerary','行程');
+ const headers=days.map(({day,title,today,recap})=>{
+  return `<th scope="col"${today?' aria-current="date"':''}><button ${action}="${day.date}">
+   <time datetime="${day.date}">${esc(longDate16(day))}</time><strong>${esc(title)}</strong>${recap}</button></th>`;
+ }).join('');
+ const rows=days[0].periods.map(({label},i)=>{
+  const cells=days.map(({periods})=>{
+   const events=periods[i].entries.map(({id,time,name})=>`<button class="ttEvent" data-activity-id="${esc(id)}"><span>${esc(time)}</span> ${esc(name)}</button>`).join('');
+   return '<td>'+(events||'<span class="ttEmpty" aria-label="'+say12('Chưa xếp lịch','Unscheduled','暂无安排')+'">—</span>')+'</td>';
+  }).join('');
+  return `<tr><th scope="row"><i aria-hidden="true"></i>${esc(label)}</th>${cells}</tr>`;
+ }).join('');
+ return `<div class="ttScroll" tabindex="0" role="region" aria-label="${name}"><table aria-label="${name}" data-fixed style="min-width:${64+days.length*120}px"><colgroup><col class="ttLabel"><col span="${days.length}"></colgroup><thead><tr><td></td>${headers}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
 function renderDays10(after,real){
  const photos=chapters17.map(c=>c[3])
- const rowPhotos16=[]
- $('days9').innerHTML=DAYS.map((day,i)=>{
+ const days=DAYS.map((day,i)=>{
   const items=activitiesFor(day.date),first=items.find(a=>catalogById(a.placeId))
   const ref=bookedIndex16(day.date)
   const chapter=activeChapter17(day.date),v=say12
@@ -4358,15 +4410,21 @@ function renderDays10(after,real){
   const src=after?chapterPhoto(day.date,true):chapter&&photos[ref]?PHOTOS[photos[ref]].data:first?PHOTOS[first.placeId].data:homeSky()
   const n=items.filter(a=>a.done).length
   const recap=after ? '<small data-fixed>'+esc(note||v(n+' hoạt động hoàn thành',n+' completed',n+'项已完成'))+'</small>' : ''
-  rowPhotos16.push(src)
-  const action=after?'data-memo':'data-plan'
-  return `<button class="triprow16${today?' today16':''}" ${action}="${day.date}">
-    <img alt="" width="70" height="62" loading="${i<3?'eager':'lazy'}">
+  return {day,i,title,today,src,recap,periods:dayPeriods(day.date,items)}
+ })
+ const action=after?'data-memo':'data-plan'
+ const target=$('days9')
+ if(desktopSchedule.matches && days.length){
+  const scroll=target.querySelector('.ttScroll')?.scrollLeft||0
+  target.innerHTML=timetable(days,action)
+  target.firstElementChild.scrollLeft=scroll
+  return
+ }
+ target.innerHTML=days.map(({day,i,title,today,src,recap,periods})=>`<button class="triprow16${today?' today16':''}" ${action}="${day.date}">
+    <img alt="" src="${esc(src)}" width="70" height="62" loading="${i<3?'eager':'lazy'}">
     <span class="triptext16">${dateLine16(day,i,today)}
     <strong data-fixed>${esc(title)}</strong>${recap}</span>${icon('chev')}
-    ${dayPeriods(day.date,items)}</button>`
- }).join('')
- $('days9').querySelectorAll('img').forEach((img,i)=>img.src=rowPhotos16[i])
+    ${periodRows(periods)}</button>`).join('')
 }
 
 
