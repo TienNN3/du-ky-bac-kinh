@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5efe5">
+<title>Du ký Bắc Kinh</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#f5efe5;color:#312c26;font:1rem/1.5 system-ui,sans-serif;padding:20px}
+main{width:min(100%,380px);padding:32px 26px;border:1px solid #dacfbe;border-radius:16px;background:#fffcf7}
+h1{font:normal 2.25rem/1.1 Georgia,serif;margin:0 0 26px}
+label{font-weight:600}input,button{display:block;width:100%;font:inherit;padding:11px 12px;border-radius:8px}
+input{margin:5px 0 14px;border:1px solid #998b7b;background:white}button{border:0;background:#743d2a;color:white;font-weight:600;cursor:pointer}
+button:disabled{opacity:.65}#status{margin:12px 0 0;color:#743d2a}#status:empty{display:none}
+</style>
+<main><h1>Du ký Bắc Kinh</h1>
+<form id="unlock"><label for="pass">Mật khẩu chuyến đi</label>
+<input id="pass" type="password" autocomplete="current-password" required>
+<button id="open" type="submit">Mở chuyến đi</button><p id="status" role="status"></p></form></main>
+<script>
+const form = document.getElementById('unlock');
+const pass = document.getElementById('pass');
+const button = document.getElementById('open');
+const statusLine = document.getElementById('status');
+let bundle;
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (button.disabled) return;
+  button.disabled = true;
+  statusLine.textContent = 'Đang mở chuyến đi…';
+  try {
+    if (!bundle) {
+      const response = await fetch('./trip.bin');
+      if (!response.ok) throw new Error('fetch');
+      bundle = new Uint8Array(await response.arrayBuffer());
+    }
+    const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass.value.trim()), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      {name:'PBKDF2',salt:bundle.subarray(0,16),iterations:600000,hash:'SHA-256'}, material,
+      {name:'AES-GCM',length:256}, false, ['decrypt']
+    );
+    const plain = await crypto.subtle.decrypt({name:'AES-GCM',iv:bundle.subarray(16,28)},key,bundle.subarray(28));
+    pass.value = '';
+    document.open();
+    document.write(new TextDecoder().decode(plain));
+    document.close();
+  } catch (error) {
+    statusLine.textContent = error.name === 'OperationError' ? 'Không mở được chuyến đi. Hãy kiểm tra lại mật khẩu.' : 'Chưa tải được trang. Hãy kiểm tra kết nối rồi thử lại.';
+    button.disabled = false;
+    pass.focus();
+    pass.select();
+  }
+});
+</script>
+</html>
