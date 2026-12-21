@@ -2550,11 +2550,11 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
 <section class="view" id="view-explore">
 <div class="card explore-hero"><div><h1>Khám phá</h1></div><div class="explore-kpis"><div class="explore-stat"><b id="catalogTotal">80</b><span>Địa điểm</span></div><div class="explore-stat"><b id="catalogMust"></b><span>Nổi bật</span></div><div class="explore-stat"><b id="catalogSaved">0</b><span>Đã lưu</span></div></div></div>
 <div class="card explore-controls"><div class="explore-toolbar"><input class="field" id="exploreSearch" type="search" placeholder="Tìm địa điểm, món ăn…" aria-label="Tìm địa điểm"><select class="field" id="exploreAccess" aria-label="Loại vé"><option value="all">Tất cả chi phí</option><option value="free">Miễn phí / vào khu tự do</option><option value="paid">Có vé / dịch vụ</option><option value="food">Ăn uống</option></select><select class="field" id="exploreStatus" aria-label="Trạng thái"><option value="all">Tất cả trạng thái</option><option value="new">Địa điểm mới</option><option value="must">Đáng đi một lần</option><option value="saved">Đã lưu yêu thích</option><option value="planned">Đã vào lịch</option><option value="done">Đã đi</option></select></div><div class="explore-extra"><select id="exploreArea" class="field" aria-label="Khu vực"><option value="all">Mọi khu vực</option></select><button class="btn" id="nearbyToggle" aria-pressed="false">Gần tôi</button><button class="btn" id="catalogLayout" aria-pressed="true">Dạng thẻ</button></div><div class="explore-tabs" id="exploreTabs"></div></div>
-<div class="guides12"><button data-go="routes12"><span id="icoRoutes12"></span>Tuyến nửa ngày<span data-icon="chev"></span></button><button data-go="phrases12"><span id="icoPhrases12"></span>Câu tiếng Trung<span data-icon="chev"></span></button></div><div id="shelves" aria-label="Bộ sưu tập địa điểm"></div><details class="card explore-route"><summary><b>Phương án có Trường Thành</b><small>6 ngày</small></summary><p>Gợi ý riêng theo khu vực. Xem cả hai phương án trong Lịch trình.</p><button class="btn" data-act="sample">Xem lịch dự kiến</button><div class="route-grid">
+<div class="guides12"><button data-go="routes12"><span id="icoRoutes12"></span>Tuyến nửa ngày<span data-icon="chev"></span></button><button data-go="phrases12"><span id="icoPhrases12"></span>Câu tiếng Trung<span data-icon="chev"></span></button></div><div id="shelves" aria-label="Bộ sưu tập địa điểm"></div><details class="card explore-route"><summary><b>Gợi ý theo khu vực</b><small>6 ngày</small></summary><p>Gợi ý riêng theo khu vực. Xem cả hai phương án trong Lịch trình.</p><button class="btn" data-act="sample">Xem lịch dự kiến</button><div class="route-grid">
 <div class="route-stop"><b>29/12 · Đến lúc 15:45</b><p>Nhận phòng, ăn tối nhẹ gần khách sạn. <button class="btn xs" data-explore-detail="sanlitun">Tam Lý Đồn</button></p></div>
 <div class="route-stop"><b>30/12 · Hoàng thành</b><p>Thiên An Môn → Cố Cung → Cảnh Sơn; ăn tối gần trung tâm.</p></div>
-<div class="route-stop"><b>31/12 · Trường Thành</b><p>Mộ Điền Dục gần trọn ngày; tối chọn bữa ấm hoặc nghỉ sớm.</p></div>
-<div class="route-stop"><b>01/01 · Phố cổ</b><p>Thiên Đàn → Tiền Môn → Vương Phủ Tỉnh. Dịp lễ: kiểm tra vé.</p></div>
+<div class="route-stop"><b>31/12 · Thiên Đàn &amp; Hậu Hải</b><p>Sáng thăm Điện Kỳ Niên, chiều dạo Yên Đại Tà và Hậu Hải.</p></div>
+<div class="route-stop"><b>01/01 · Phố cổ</b><p>Tiền Môn → Vương Phủ Tỉnh. Dịp lễ: kiểm tra vé.</p></div>
 <div class="route-stop"><b>02/01 · Tây bắc / Hutong</b><p>Di Hòa Viên, hoặc Phủ Cung Vương – Hậu Hải; chỉ chọn một cụm chính.</p></div>
 <div class="route-stop"><b>03/01 · Bay 16:00</b><p>Ăn sáng, trả phòng và ra PEK T3 sớm; không đi ngoại ô.</p></div>
 </div><p class="muted" style="margin:9px 0 0">80 điểm là danh sách lựa chọn, không phải lịch bắt buộc đi hết. Ưu tiên khoảng 2–3 hoạt động mỗi ngày, dành thời gian di chuyển, nghỉ và xếp hàng.</p></details>
@@ -2843,21 +2843,21 @@ PLACES.push(
 const chapters17=[
  ['Đến Bắc Kinh','Arriving in Beijing','抵达北京','tun17','PEK 15:45 · Nhận phòng · The TUN','PEK 15:45 · Check-in · The TUN','15:45 抵达首都机场 · 入住 · 大屯里'],
  ['Perfect World & phố cổ','Perfect World & hutongs','完美世界与胡同','lama','Ung Hòa Cung · Ngũ Đạo Doanh · Phố Quỷ','Lama Temple · Wudaoying · Guijie','雍和宫 · 五道营 · 簋街'],
- ['Trường Thành & Hậu Hải','Great Wall & Houhai','长城与后海','mutianyu','Mộ Điền Dục · Yên Đại Tà · Thập Sát Hải','Mutianyu · Yandai Xiejie · Shichahai','慕田峪 · 烟袋斜街 · 什刹海'],
+ ['Thiên Đàn & Hậu Hải','Temple of Heaven & Houhai','天坛与后海','temple','Điện Kỳ Niên · Yên Đại Tà · Thập Sát Hải','Hall of Prayer · Yandai Xiejie · Shichahai','祈年殿 · 烟袋斜街 · 什刹海'],
  ['Universal Studios Beijing','Universal Studios Beijing','北京环球影城','universal17','Cả ngày ở công viên · Tối dạo CityWalk','Theme park by day · CityWalk at night','白天游园 · 晚逛环球城市大道'],
  ['Cố Cung & Cảnh Sơn','Palace Museum & Jingshan','故宫与景山','forbidden','Ngọ Môn · Vạn Xuân Đình · Vương Phủ Tỉnh','Meridian Gate · Wanchun Pavilion · Wangfujing','午门 · 万春亭 · 王府井'],
  ['Khu Olympic & chuyến về','Olympic Park & departure','奥林匹克公园与返程','olympic','Tổ Chim · Trả phòng · PEK 16:00','Bird’s Nest · Check-out · PEK 16:00','鸟巢 · 退房 · 16:00 起飞'],
  ['Về TP.HCM','Back in Ho Chi Minh City','抵达胡志明市',null,'01:30 · Giờ Việt Nam','01:30 · Vietnam time','01:30 · 越南时间']
 ]
 const source17={
- palace:'https://ticket.dpm.org.cn/',parks:'https://www.universalbeijingresort.com/en/park-schedule',wall:'https://en.mutianyugreatwall.com/',airport:'https://www.bcia.com.cn/lkzncf.html',
+ palace:'https://ticket.dpm.org.cn/',parks:'https://www.universalbeijingresort.com/en/park-schedule',temple:'https://english.beijing.gov.cn/specials/parktours/guidevisitors/templeofheaven/',airport:'https://www.bcia.com.cn/lkzncf.html',
  lama:'https://english.beijing.gov.cn/specials/strollthroughbeijing/templesandancientpagodas/202611/t20261110_4940048.html',
  tun:'https://english.beijing.gov.cn/latest/news/202509/t20250928_4212551.html'
 }
 const brief17=[
  ['taxiin','Nếu nhận phòng muộn, ăn ngay gần khách sạn rồi nghỉ.','If check-in runs late, eat near the hotel and rest.','若入住较晚，建议就近用餐后休息。','tun','The TUN','The TUN','大屯里'],
  ['pw','Giờ họp tạm tính. Nếu tan muộn, bỏ Ung Hòa Cung và đi thẳng Ngũ Đạo Doanh.','Meeting time is tentative. If it runs late, go straight to Wudaoying.','会议时间待确认。若延时，可直接去五道营。','lama','Giờ tham quan','Temple hours','开放时间'],
- ['wall','Hẹn xe khứ hồi trước. Nếu đường trơn hoặc cáp dừng, đổi sang Thiên Đàn và Tiền Môn.','Arrange a return ride. If icy or the cable car closes, switch to Temple of Heaven and Qianmen.','提前约好往返车。如遇结冰或缆车停运，可改逛天坛和前门。','wall','Tình trạng mở cửa','Park notices','景区公告'],
+ ['wall','Muốn vào Điện Kỳ Niên, chọn vé liên thông. Giá mùa đông tham khảo 28 tệ/người.','Choose the combined ticket for the Hall of Prayer. The listed winter price is CNY 28 per adult.','参观祈年殿可选联票，淡季成人参考价28元。','temple','Vé và cổng vào','Tickets and gates','门票与入口'],
  ['usam','Giờ trong lịch là dự kiến. Kiểm tra giờ mở cửa, suất diễn và vé đúng ngày 01/01.','Times are estimates. Check park hours, shows and your dated ticket for Jan 1.','时间为预估，请核对1月1日的营业时间、演出和门票。','parks','Lịch Universal','Park schedule','园区日历'],
  ['palace','Vé sáng 02/01 dự kiến mở bán 19:00 ngày 26/12 giờ Việt Nam (20:00 Bắc Kinh). Mang đúng hộ chiếu đã đặt vé.','Jan 2 morning tickets are expected to open on Dec 26 at 19:00 in Vietnam (20:00 Beijing). Bring your original passport.','1月2日上午票预计12月26日北京时间20:00（越南19:00）开售。携带购票所用的护照原件。','palace','Đặt vé Cố Cung','Palace tickets','故宫购票'],
  ['topek','Chuyến ZH 1337 bay lúc 16:00. Nên có mặt ở PEK T3 trước 14:00.','ZH 1337 departs at 16:00. Aim to be at PEK T3 by 14:00.','ZH 1337 于16:00起飞，建议14:00前到达首都机场T3。','airport','Hướng dẫn PEK','PEK departures','机场指南']
@@ -2892,19 +2892,19 @@ slot17(1,'hutong','15:45-17:15','visit','wudaoying',
  ['Bắt đầu từ đầu ngõ phía Ung Hòa Cung. Chụp những mái ngói xám lúc còn sáng, nghỉ chân ở Fullding Coffee nếu có chỗ.','Start at the Lama Temple end, photograph the grey rooftops before dark and stop at Fullding Coffee if seats are available.','从雍和宫一侧进胡同，天黑前拍灰瓦屋顶，福顶咖啡有座可歇脚。'])
 slot17(1,'guijie','17:50-19:45','food','guijie',
  ['Ăn tối ở Phố Quỷ','Dinner on Guijie','簋街晚餐'],
- ['Dọc phố Đông Trực Môn Nội có nhiều quán sáng đèn. Thử tôm càng cay Hồ Đại hoặc chọn lẩu nếu phải đợi lâu. Về sớm để mai đi Trường Thành.','Try spicy crayfish at Huda on Dongzhimen Inner Street or switch to hot pot if the wait is long. Rest up for the Great Wall.','在东直门内大街尝胡大小龙虾，排队久可改吃火锅。早点休息，明天去长城。'])
-slot17(2,'carout','07:15-09:00','move','慕田峪长城游客服务中心',
- ['Đi xe đến Mộ Điền Dục','Drive to Mutianyu','乘车去慕田峪'],
- ['Ăn sáng trước khi đi. Hẹn xe đón tại sảnh khách sạn và chốt điểm đón về ở trung tâm du khách lúc 13:15. Chưa đặt xe.','Eat before leaving. Arrange hotel pickup and a 13:15 return pickup at the visitor centre. No ride has been booked.','出发前吃早餐。提前约车在酒店接，13:15到游客中心接返。尚未约车。'],'pending')
-slot17(2,'wall','09:00-12:00','visit','mutianyu',
- ['Vạn Lý Trường Thành · Mộ Điền Dục','Mutianyu Great Wall','慕田峪长城'],
- ['Đi xe trung chuyển rồi cáp treo lên tháp 14. Đi về phía tháp 15–16 nếu đường khô. Quay lại tháp 14 xuống cáp trước trưa. Kiểm tra giá vé và cáp riêng.','Take the shuttle and cable car to Tower 14. Walk toward 15–16 if dry and return to 14 for the descent before noon. Check admission and cable car tickets separately.','摆渡车换缆车到14号敌楼，路面干燥可往15至16号走。中午前回14号乘缆车下山，门票与缆车票分开确认。'],'pending')
-slot17(2,'lunchwall','12:10-13:00','food','慕田峪长城游客服务中心',
- ['Ăn trưa dưới chân thành','Lunch at the foot of the Wall','长城脚下午餐'],
- ['Ăn món nóng gần trung tâm du khách. Nếu chờ cáp lâu, ăn nhanh để kịp giờ xe.','Try something warm near the visitor centre. Keep lunch short if the cable car runs late.','在游客中心附近吃点热食。若等缆车耽搁，简餐后赶车。'])
-slot17(2,'carback','13:15-15:30','move','鼓楼',
- ['Về khu Lầu Trống','Return to the Drum Tower area','回到鼓楼附近'],
- ['Hẹn xe trả gần Lầu Trống. Nếu về muộn, bỏ đoạn phố Yên Đại Tà và tới thẳng hồ Hậu Hải.','Ask for a drop-off near the Drum Tower. If traffic is slow skip Yandai and go straight to Houhai.','在鼓楼附近下车。堵车时跳过烟袋斜街，直接去后海。'])
+ ['Dọc phố Đông Trực Môn Nội có nhiều quán sáng đèn. Thử tôm càng cay Hồ Đại hoặc chọn lẩu nếu phải đợi lâu.','Try spicy crayfish at Huda on Dongzhimen Inner Street or switch to hot pot if the wait is long.','在东直门内大街尝胡大小龙虾，排队久可改吃火锅。'])
+slot17(2,'carout','08:00-09:00','move','天坛东门站',
+ ['Metro đến cổng Đông Thiên Đàn','Metro to the Temple of Heaven East Gate','地铁前往天坛东门'],
+ ['Từ Datunlu East đi tuyến 5 về phía nam đến Tiantandongmen (天坛东门), ra cửa A rồi đi bộ tới cổng Đông.','Take Line 5 south from Datunlu East to Tiantandongmen. Use Exit A and walk to the East Gate.','从大屯路东站乘5号线南行至天坛东门站，A口出，步行到东门。'])
+slot17(2,'wall','09:00-12:00','visit','temple',
+ ['Thiên Đàn · Điện Kỳ Niên','Temple of Heaven · Hall of Prayer','天坛 · 祈年殿'],
+ ['Vào cổng Đông, theo Trường Lang đến Điện Kỳ Niên. Đi dọc cầu Đan Bệ về phía nam tới Hoàng Khung Vũ, tường Hồi Âm và đàn Viên Khâu. Chọn vé liên thông nếu muốn vào các điểm này.','Enter through the East Gate and follow the Long Corridor to the Hall of Prayer. Walk south along Danbi Bridge to the Imperial Vault, Echo Wall and Circular Mound. Choose the combined ticket for these sights.','从东门经长廊到祈年殿，再沿丹陛桥向南游览皇穹宇、回音壁和圜丘。参观这些景点可选联票。'],'pending')
+slot17(2,'lunchwall','12:10-13:00','food','天桥站',
+ ['Ăn trưa gần ga Thiên Kiều','Lunch near Tianqiao Station','天桥站附近午餐'],
+ ['Ra phía cổng Tây, tìm quán mì hoặc sủi cảo gần ga Tianqiao và nghỉ chân trước khi đi tiếp.','Leave via the west side. Stop for noodles or dumplings near Tianqiao Station.','从西侧出园，在天桥站附近吃面或饺子，稍作休息。'])
+slot17(2,'carback','13:15-14:00','move','什刹海站',
+ ['Tuyến 8 đến Thập Sát Hải','Line 8 to Shichahai','乘8号线去什刹海'],
+ ['Từ Tianqiao đi tuyến 8 về phía bắc đến Shichahai. Buổi chiều còn dư thời gian nghỉ ở quán trà hoặc đi dạo gần Lầu Trống trước lịch Yên Đại Tà lúc 15:45.','Take Line 8 north from Tianqiao to Shichahai. Stop for tea or stroll near the Drum Tower before Yandai Xiejie at 15:45.','从天桥站乘8号线向北到什刹海站。可先喝茶或逛鼓楼附近，15:45再去烟袋斜街。'])
 slot17(2,'yandai','15:45-16:20','visit','yandai',
  ['Phố cổ Yên Đại Tà','Yandai Xiejie','烟袋斜街'],
  ['Đi từ phía Lầu Trống qua dãy cửa hàng nhỏ về hướng cầu Ngân Đĩnh. Mua kẹo hồ lô nếu thích.','Walk from the Drum Tower past small shops towards Yinding Bridge. Look out for candied hawthorn.','从鼓楼沿小店往银锭桥走，可尝冰糖葫芦。'])
@@ -3005,11 +3005,67 @@ function toast(msg){
  if(!storageOK && /^Đã (ghi|thêm|lưu|đánh|cập nhật|xóa|hoàn tác|nhập|bỏ)/i.test(msg))msg='Chỉ thay đổi trong phiên này · Hãy xuất bản sao.'
  $('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3150)
 }
+// Update the original Thursday route in saved trips and imported backups.
+const oldThursdayFields = {
+ "bj17-guijie": {
+  "notes": "Dọc phố Đông Trực Môn Nội có nhiều quán sáng đèn. Thử tôm càng cay Hồ Đại hoặc chọn lẩu nếu phải đợi lâu. Về sớm để mai đi Trường Thành."
+ },
+ "bj17-carout": {
+  "notes": "Ăn sáng trước khi đi. Hẹn xe đón tại sảnh khách sạn và chốt điểm đón về ở trung tâm du khách lúc 13:15. Chưa đặt xe.",
+  "title": "Đi xe đến Mộ Điền Dục",
+  "start": "07:15",
+  "end": "09:00",
+  "booking": "pending",
+  "local": "慕田峪长城游客服务中心",
+  "address": ""
+ },
+ "bj17-wall": {
+  "notes": "Đi xe trung chuyển rồi cáp treo lên tháp 14. Đi về phía tháp 15–16 nếu đường khô. Quay lại tháp 14 xuống cáp trước trưa. Kiểm tra giá vé và cáp riêng.",
+  "title": "Vạn Lý Trường Thành · Mộ Điền Dục",
+  "start": "09:00",
+  "end": "12:00",
+  "booking": "pending",
+  "local": "慕田峪长城",
+  "address": "Mutianyu Village, Bohai Town, Hoài Nhu",
+  "placeId": "mutianyu",
+  "lat": 40.43801667,
+  "lng": 116.5619
+ },
+ "bj17-lunchwall": {
+  "notes": "Ăn món nóng gần trung tâm du khách. Nếu chờ cáp lâu, ăn nhanh để kịp giờ xe.",
+  "title": "Ăn trưa dưới chân thành",
+  "start": "12:10",
+  "end": "13:00",
+  "booking": "none",
+  "local": "慕田峪长城游客服务中心",
+  "address": ""
+ },
+ "bj17-carback": {
+  "notes": "Hẹn xe trả gần Lầu Trống. Nếu về muộn, bỏ đoạn phố Yên Đại Tà và tới thẳng hồ Hậu Hải.",
+  "title": "Về khu Lầu Trống",
+  "start": "13:15",
+  "end": "15:30",
+  "booking": "none",
+  "local": "鼓楼",
+  "address": ""
+ }
+};
+function updateThursdayRoute(trip){
+ for(const item of [...trip.activities,...trip.away16]){
+  const old=oldThursdayFields[item.id];
+  if(!old || (old.title && item.title!==old.title))continue;
+  const next=draft17.find(entry=>entry.a.id===item.id).a;
+  for(const key of Object.keys(old)){
+   if(item[key]===old[key])item[key]=next[key];
+  }
+ }
+ return trip;
+}
 function converted(raw){
  const data=JSON.parse(raw),v=sanitize(data);
  if(data.schema>7 || v.activities.length+v.away16.length!==data.activities.length+(data.away16||[]).length||v.expenses.length!==data.expenses.length)throw Error('Có mục không tương thích. Dữ liệu gốc vẫn giữ nguyên.')
  if(data.expenses.some((e,i)=>!Array.isArray(e.split)||e.split.length!==v.expenses[i].split.length))throw Error('Có khoản chi không khớp người tham gia.')
- return v
+ return updateThursdayRoute(v)
 }
 try{
  const raw=[KEY,'beijing-travel-planner-v16','beijing-travel-planner-v9-complete','beijing-travel-planner-v9','beijing-travel-planner-v8','beijing-travel-planner-v7','beijing-travel-planner-v6','beijing-travel-planner-v3'].map(k=>localStorage.getItem(k)).find(Boolean)
