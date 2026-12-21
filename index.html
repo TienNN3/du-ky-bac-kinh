@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#ffffff"><title>Du ký Bắc Kinh · V11</title>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#ffffff"><title>Du Lịch Bắc Kinh</title>
+<meta property="og:title" content="Du Lịch Bắc Kinh">
+<meta name="twitter:title" content="Du Lịch Bắc Kinh">
 <style>
 @font-face { font-family: "Be Vietnam Pro"; src: url("./assets/woff2-e231d6c32b46eb52.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: "Be Vietnam Pro"; src: url("./assets/woff2-46e2e781d1cd9c99.woff2") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
@@ -2654,7 +2656,7 @@ function localize12(){
  function paint(){
   select.value=locales12[lang12]
   document.documentElement.lang=select.value
-  document.title=say12('Bắc Kinh · Du ký','Beijing · Travels','北京 · 游记')
+  document.title=say12('Du Lịch Bắc Kinh','Beijing Travel','北京旅行')
   if(observer){observer.disconnect();visit(document.body);observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs})}
  }
  select.onchange=()=>{lang12=Math.max(0,locales12.indexOf(select.value));remember9('language12',select.value);paint();refresh16();drawDay15();gpsUI();scheduleMap();if($('gpsHere14'))help14()}
