@@ -2617,8 +2617,8 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
 <div class="card explore-controls"><div class="explore-toolbar"><input class="field" id="exploreSearch" type="search" placeholder="Tìm địa điểm, món ăn…" aria-label="Tìm địa điểm"><select class="field" id="exploreAccess" aria-label="Loại vé"><option value="all">Tất cả chi phí</option><option value="free">Miễn phí / vào khu tự do</option><option value="paid">Có vé / dịch vụ</option><option value="food">Ăn uống</option></select><select class="field" id="exploreStatus" aria-label="Trạng thái"><option value="all">Tất cả trạng thái</option><option value="new">Địa điểm mới</option><option value="must">Đáng đi một lần</option><option value="saved">Đã lưu yêu thích</option><option value="planned">Đã vào lịch</option><option value="done">Đã đi</option></select></div><div class="explore-extra"><select id="exploreArea" class="field" aria-label="Khu vực"><option value="all">Mọi khu vực</option></select><button class="btn" id="nearbyToggle" aria-pressed="false">Gần tôi</button><button class="btn" id="catalogLayout" aria-pressed="true">Dạng thẻ</button></div><div class="explore-tabs" id="exploreTabs"></div></div>
 <div class="guides12"><button data-go="routes12"><span id="icoRoutes12"></span>Tuyến nửa ngày<span data-icon="chev"></span></button><button data-go="phrases12"><span id="icoPhrases12"></span>Câu tiếng Trung<span data-icon="chev"></span></button></div><div id="shelves" aria-label="Bộ sưu tập địa điểm"></div><details class="card explore-route"><summary><b>Gợi ý theo khu vực</b><small>6 ngày</small></summary><p>Gợi ý riêng theo khu vực. Xem cả hai phương án trong Lịch trình.</p><button class="btn" data-act="sample">Xem lịch dự kiến</button><div class="route-grid">
 <div class="route-stop"><b>29/12 · Đến lúc 15:45</b><p>Nhận phòng, ăn tối nhẹ gần khách sạn. <button class="btn xs" data-explore-detail="sanlitun">Tam Lý Đồn</button></p></div>
-<div class="route-stop"><b>30/12 · Ung Hòa Cung</b><p>Sau cuộc họp, ghé Ung Hòa Cung, Quốc Tử Giám và Ngũ Đạo Doanh.</p></div>
-<div class="route-stop"><b>31/12 · Thiên Đàn &amp; Hậu Hải</b><p>Sáng thăm Điện Kỳ Niên, chiều dạo Yên Đại Tà và Hậu Hải.</p></div>
+<div class="route-stop"><b>30/12 · 798 &amp; 751</b><p>Sau cuộc họp, xem triển lãm UCCA và đi bộ sang nhà máy khí cũ 751D·PARK.</p></div>
+<div class="route-stop"><b>31/12 · Thiên Đàn &amp; Tiền Môn</b><p>Sáng thăm Điện Kỳ Niên, chiều dạo Đại Sách Lan, Dương Mai Trúc và Lưu Ly Xưởng.</p></div>
 <div class="route-stop"><b>01/01 · Universal</b><p>Đi DiDi đến Universal, đi bộ sang CityWalk ăn tối.</p></div>
 <div class="route-stop"><b>02/01 · Hoàng thành</b><p>Thiên An Môn → Ngọ Môn → Cố Cung → Cảnh Sơn.</p></div>
 <div class="route-stop"><b>03/01 · Phủ Cung Vương</b><p>08:30 thăm phủ và hoa viên, 10:00 về lấy hành lý. Chiều bay từ PEK T3 lúc 16:00.</p></div>
@@ -2907,8 +2907,8 @@ PLACES.push(
 /* Local dates in Beijing. These are editable suggestions; flight records stay independent. */
 const chapters17=[
  ['Đến Bắc Kinh','Arriving in Beijing','抵达北京','tun17','PEK 15:45 · Nhận phòng · The TUN','PEK 15:45 · Check-in · The TUN','15:45 抵达首都机场 · 入住 · 大屯里'],
- ['Perfect World & phố cổ','Perfect World & hutongs','完美世界与胡同','lama','Ung Hòa Cung · Quốc Tử Giám · Ngũ Đạo Doanh','Lama Temple · Imperial College · Wudaoying','雍和宫 · 国子监 · 五道营'],
- ['Thiên Đàn & Hậu Hải','Temple of Heaven & Houhai','天坛与后海','temple','Điện Kỳ Niên · Lầu Trống · Hậu Hải','Hall of Prayer · Drum Tower · Houhai','祈年殿 · 鼓楼 · 后海'],
+ ['Perfect World & khu nghệ thuật 798','Perfect World & 798 Art District','完美世界与798艺术区','art798','UCCA · 751D·PARK · Tam Lý Đồn','UCCA · 751D·PARK · Sanlitun','UCCA · 751D·PARK · 三里屯'],
+ ['Thiên Đàn & phố cổ Tiền Môn','Temple of Heaven & Old Qianmen','天坛与前门老城','temple','Đại Sách Lan · Dương Mai Trúc · Lưu Ly Xưởng','Dashilan · Yangmeizhu · Liulichang','大栅栏 · 杨梅竹斜街 · 琉璃厂'],
  ['Universal Studios Beijing','Universal Studios Beijing','北京环球影城','universal17','Cả ngày ở công viên · Tối dạo CityWalk','Theme park by day · CityWalk at night','白天游园 · 晚逛环球城市大道'],
  ['Cố Cung & Cảnh Sơn','Palace Museum & Jingshan','故宫与景山','forbidden','Thiên An Môn · Ngọ Môn · Vạn Xuân Đình','Tiananmen Square · Meridian Gate · Wanchun Pavilion','天安门广场 · 午门 · 万春亭'],
  ['Phủ Hòa Thân & chuyến về','Prince Gong’s Mansion & departure','恭王府与返程','gong','Phủ Cung Vương · PEK 16:00 · Nối chuyến Thâm Quyến','Prince Gong’s Mansion · PEK 16:00 · Shenzhen connection','恭王府 · 16:00 首都机场起飞 · 深圳转机'],
@@ -2916,25 +2916,27 @@ const chapters17=[
 ]
 const source17={
  palace:'https://ticket.dpm.org.cn/',parks:'https://www.universalbeijingresort.com/en/park-schedule',temple:'https://english.beijing.gov.cn/specials/parktours/guidevisitors/templeofheaven/',airport:'https://www.bcia.com.cn/lkzncf.html',
- lama:'https://english.beijing.gov.cn/specials/strollthroughbeijing/templesandancientpagodas/202611/t20261110_4940048.html',
+ ucca:'https://ucca.org.cn/en/exhibition/carsten-holler/',
+ opera:'https://goupiaotong.cn/mobile/buy/71436.shtml',
  tun:'https://english.beijing.gov.cn/latest/news/202509/t20250928_4212551.html'
 }
 const brief17=[
  ['taxiin','Nếu nhận phòng muộn, ăn ngay gần khách sạn rồi nghỉ.','If check-in runs late, eat near the hotel and rest.','若入住较晚，建议就近用餐后休息。','tun','The TUN','The TUN','大屯里'],
- ['pw','Giờ họp tạm tính. Nếu tan muộn, bỏ Ung Hòa Cung và đi thẳng Ngũ Đạo Doanh.','Meeting time is tentative. If it runs late, go straight to Wudaoying.','会议时间待确认。若延时，可直接去五道营。','lama','Giờ tham quan','Temple hours','开放时间'],
+ ['pw','Sau cuộc họp, ưu tiên triển lãm UCCA. Nếu họp tan muộn, rút gọn 751 hoặc ăn tối ngay trong 798.','Prioritize UCCA after the meeting. If it runs late, shorten the 751 stop or dine in 798.','会议后优先看UCCA。若结束晚，缩短751或在798吃晚饭。','ucca','Triển lãm UCCA','UCCA exhibition','UCCA展览'],
  ['wall','Muốn vào Điện Kỳ Niên, chọn vé liên thông. Giá mùa đông tham khảo 28 tệ/người.','Choose the combined ticket for the Hall of Prayer. The listed winter price is CNY 28 per adult.','参观祈年殿可选联票，淡季成人参考价28元。','temple','Vé và cổng vào','Tickets and gates','门票与入口'],
  ['usam','Giờ trong lịch là dự kiến. Kiểm tra giờ mở cửa, suất diễn và vé đúng ngày 01/01.','Times are estimates. Check park hours, shows and your dated ticket for Jan 1.','时间为预估，请核对1月1日的营业时间、演出和门票。','parks','Lịch Universal','Park schedule','园区日历'],
  ['palace','Vé sáng 02/01 dự kiến mở bán 19:00 ngày 26/12 giờ Việt Nam (20:00 Bắc Kinh). Mang đúng hộ chiếu đã đặt vé.','Jan 2 morning tickets are expected to open on Dec 26 at 19:00 in Vietnam (20:00 Beijing). Bring your original passport.','1月2日上午票预计12月26日北京时间20:00（越南19:00）开售。携带购票所用的护照原件。','palace','Đặt vé Cố Cung','Palace tickets','故宫购票'],
  ['topek','Chuyến ZH 1337 bay lúc 16:00. Đặt DiDi khoảng 12:15 và dự kiến đến PEK T3 trước 14:00.','ZH 1337 departs at 16:00. Take DiDi around 12:15 and aim for PEK T3 before 14:00.','ZH 1337 于16:00起飞，约12:15打车，争取14:00前到首都机场T3。','airport','Hướng dẫn PEK','PEK departures','机场指南']
 ]
 const draft17=[]
-function slot17(day,id,range,kind,place,title,notes,booking='none'){
+function makeSlot17(day,id,range,kind,place,title,notes,booking='none'){
  const p=PLACES.find(t=>t.id===place),[start,end]=range.split('-')
  const a={id:'bj17-'+id,date:bookedDays16[day].date,start,end,kind,placeId:p?.id,title:title[0],local:p?.zh||place||'',address:p?.address||'',notes:notes[0],booking,bookingRef:'',done:false,cost:0,buffer:0,travelMode:'',lat:p?.lat,lng:p?.lng}
  if(kind==='move'&&title[0].includes('DiDi'))a.travelMode='taxi'
  if(place==='PALACE HOTELS'){a.address='北京市朝阳区北苑路大屯北郊灌瓶厂3号楼';a.local='朗丽兹酒店（北京鸟巢大屯路东地铁站店）'}
- draft17.push({day,a,title,notes})
+ return {day,a,title,notes}
 }
+function slot17(...args){draft17.push(makeSlot17(...args))}
 slot17(0,'taxiin','15:45-17:45','move','PALACE HOTELS',
  ["Lấy hành lý và đi DiDi về khách sạn", "Bags and DiDi to the hotel", "取行李后打网约车去酒店"],
  ["Đáp PEK T3 lúc 15:45. Lấy hành lý rồi đặt DiDi tại điểm đón trong ứng dụng. Mở thẻ Khách sạn để đưa địa chỉ tiếng Trung cho tài xế.", "After landing at PEK T3, collect your bags and use the pickup point shown in DiDi. Show the driver the hotel’s Chinese address.", "抵达首都机场T3后取行李，前往叫车应用指定的上车点。可出示酒店中文地址。"])
@@ -2949,46 +2951,46 @@ slot17(1,'pw','09:00-12:00','event','',
  ['Giữ buổi sáng cho cuộc họp. Chưa có giờ và địa chỉ chính xác. Mở Chi tiết để điền theo thư mời, tính thêm thời gian đi từ khách sạn.','Morning held for the meeting. Time and venue are unconfirmed. Check the invitation and allow time from the hotel.','上午留给会议，时间和地点以邀请函为准。请预留出行时间。'])
 slot17(1,'lunchpw','12:00-13:00','food','',
  ["Ăn trưa gần chỗ họp", "Lunch near the meeting", "会场附近午餐"],
- ["Ăn gần nơi họp rồi đặt DiDi đi 雍和宫. Chừa thời gian theo địa chỉ thực tế của cuộc họp. Nếu đến muộn, ưu tiên Ung Hòa Cung hoặc đi thẳng Ngũ Đạo Doanh.", "Eat near the meeting, then take DiDi to Lama Temple. Allow time based on the actual venue. If late, prioritize Lama Temple or go straight to Wudaoying.", "会场附近午餐后打车去雍和宫，按实际地址预留时间。来不及可优先逛雍和宫或直接去五道营。"])
-slot17(1,'lama','14:15-15:30','visit','lama',
- ['Ung Hòa Cung','Lama Temple','雍和宫'],
- ['Đi từ sân ngoài vào điện Vạn Phúc để xem tượng Phật gỗ đàn hương. Mùa đông ngừng bán vé lúc 16:00, đóng lúc 16:30.','Continue through the courtyards to the sandalwood Buddha in Wanfu Pavilion. Winter ticket sales end at 16:00 and the temple closes at 16:30.','沿中轴走至万福阁看檀木大佛。冬季16:00停止售票，16:30闭馆。'],'pending')
-slot17(1,'imperial','15:45-16:30','visit','imperial',
- ["Khổng Miếu & Quốc Tử Giám · nếu kịp", "Confucian Temple & Imperial College · optional", "孔庙和国子监 · 时间允许时"],
- ["Từ Ung Hòa Cung đi bộ tới 国子监街15号. Ghé nếu đã xác nhận vé và tới kịp giờ vào; nếu cuộc họp kéo dài, bỏ điểm này để dạo Ngũ Đạo Doanh.", "Walk from Lama Temple to 15 Guozijian Street. Visit if admission is confirmed and time allows; otherwise continue to Wudaoying.", "从雍和宫步行到国子监街15号。确认门票且时间充足再参观，否则直接前往五道营。"])
-slot17(1,'hutong','16:40-17:25','visit','wudaoying',
- ["Dạo ngõ Ngũ Đạo Doanh", "Wudaoying Hutong", "逛五道营胡同"],
- ["Sau Quốc Tử Giám, đi bộ sang Ngũ Đạo Doanh, dạo ngõ và nghỉ ở quán cà phê nếu còn chỗ. Sau đó đi Phố Quỷ ăn tối.", "Walk from the Imperial College to Wudaoying for a stroll and a café stop, then head to Guijie for dinner.", "从国子监步行至五道营，逛胡同、喝咖啡，再去簋街吃晚饭。"])
-slot17(1,'guijie','17:50-19:45','food','guijie',
- ['Ăn tối ở Phố Quỷ','Dinner on Guijie','簋街晚餐'],
- ['Dọc phố Đông Trực Môn Nội có nhiều quán sáng đèn. Thử tôm càng cay Hồ Đại hoặc chọn lẩu nếu phải đợi lâu.','Try spicy crayfish at Huda on Dongzhimen Inner Street or switch to hot pot if the wait is long.','在东直门内大街尝胡大小龙虾，排队久可改吃火锅。'])
+ ["Ăn gần nơi họp, sau đó đi DiDi đến UCCA ở 798, 酒仙桥路4号. Kiểm tra thời gian xe theo địa chỉ cuộc họp. Nếu tan muộn, ưu tiên UCCA và có thể ăn tối ngay trong 798.", "Eat near the meeting, then take DiDi to UCCA, 4 Jiuxianqiao Road. If the meeting runs late, prioritize UCCA and dine in 798.", "会场附近午餐后打车到酒仙桥路4号UCCA。若会议延迟，优先看展，也可直接在798吃晚饭。"])
+slot17(1,'lama','14:00-15:55','visit','art798',
+ ["798 · Triển lãm tương tác Carsten Höller tại UCCA", "798 · Carsten Höller at UCCA", "798 · UCCA卡斯滕·霍勒互动展"],
+ ["Đặt DiDi đến UCCA 尤伦斯当代艺术中心, 酒仙桥路4号. Xem triển lãm Two, đi qua các không gian sắp đặt song song. Triển lãm công bố đến 31/01/2027. UCCA Bắc Kinh mở 10:00–19:00 thứ Tư, vào cuối 18:30 theo giờ công bố.", "Take DiDi to UCCA, 4 Jiuxianqiao Road. Visit Two, a show of parallel installations through January 31, 2027. Published Wednesday hours are 10:00–19:00, last entry 18:30.", "打车到酒仙桥路4号UCCA，体验卡斯滕·霍勒《双》的平行空间。展至2027年1月31日，公布周三开放时间10:00–19:00，18:30停止入场。"],'pending')
+slot17(1,'imperial','15:55-17:05','visit','751D·PARK',
+ ["Đi bộ sang 751D·PARK · nhà máy khí cũ", "Walk to 751D·PARK · former gasworks", "步行至751D·PARK旧煤气厂"],
+ ["Từ 798 đi bộ sang 751D·PARK xem đầu máy, đường ray và bồn khí cũ. Có thể nghỉ cà phê trong khu hoặc bỏ đoạn này nếu cuộc họp tan trễ.", "Walk from 798 to see the former gasworks, tracks and locomotive. Stop for a coffee or skip this part if the meeting runs late.", "从798步行到751D·PARK，看老火车、铁轨和储气罐。可喝咖啡，会议结束晚则略过。"])
+slot17(1,'hutong','17:10-18:00','move','sanlitun',
+ ["DiDi đến Tam Lý Đồn", "DiDi to Sanlitun", "打车去三里屯"],
+ ["Chọn 三里屯太古里 làm điểm đến. Nếu kẹt xe hoặc muốn nghỉ, ăn tối ngay ở 798 rồi về.", "Set 三里屯太古里 as the destination. If traffic is heavy or you’re tired, eat in 798 and head back.", "目的地选三里屯太古里。堵车或疲惫时可在798吃饭后直接回酒店。"])
+slot17(1,'guijie','18:00-20:00','food','sanlitun',
+ ["Ăn tối, dạo Taikoo Li Tam Lý Đồn", "Dinner and a stroll at Taikoo Li Sanlitun", "三里屯太古里晚餐与散步"],
+ ["Chọn một quán ăn trong nhà, rồi dạo khu Taikoo Li lên đèn trước khi gọi DiDi về.", "Have dinner indoors, then stroll through Taikoo Li after dark before taking DiDi back.", "先在室内吃晚餐，再逛夜间太古里，最后打车回酒店。"])
 slot17(2,'carout','08:00-09:00','move','天坛公园东门',
  ["DiDi đến cổng Đông Thiên Đàn", "DiDi to the Temple of Heaven East Gate", "打车到天坛公园东门"],
  ["Đặt DiDi đến 天坛公园东门. Chọn điểm xuống hợp lệ trong ứng dụng và đi bộ đoạn cuối nếu xe không thể dừng sát cổng.", "Set 天坛公园东门 as your DiDi destination and walk the last stretch if needed.", "打车目的地选天坛公园东门，按应用提示下车，必要时步行到入口。"])
-slot17(2,'wall','09:00-12:00','visit','temple',
- ['Thiên Đàn · Điện Kỳ Niên','Temple of Heaven · Hall of Prayer','天坛 · 祈年殿'],
- ['Vào cổng Đông, theo Trường Lang đến Điện Kỳ Niên. Đi dọc cầu Đan Bệ về phía nam tới Hoàng Khung Vũ, tường Hồi Âm và đàn Viên Khâu. Chọn vé liên thông nếu muốn vào các điểm này.','Enter through the East Gate and follow the Long Corridor to the Hall of Prayer. Walk south along Danbi Bridge to the Imperial Vault, Echo Wall and Circular Mound. Choose the combined ticket for these sights.','从东门经长廊到祈年殿，再沿丹陛桥向南游览皇穹宇、回音壁和圜丘。参观这些景点可选联票。'],'pending')
-slot17(2,'lunchwall','12:10-13:00','food','天桥',
+slot17(2,'wall','09:00-11:45','visit','temple',
+ ["Thiên Đàn · Điện Kỳ Niên và công viên", "Temple of Heaven · Hall of Prayer and park", "天坛 · 祈年殿和公园"],
+ ["Vào cổng Đông, dạo công viên buổi sáng rồi theo Trường Lang tới Điện Kỳ Niên. Nếu muốn xem cả Hoàng Khung Vũ, tường Hồi Âm và đàn Viên Khâu, chọn vé liên thông; mùa đông tham khảo 28 tệ. Ra phía cổng Tây để đi Thiên Kiều.", "Enter at the East Gate and see morning park life before the Hall of Prayer. The combined ticket covers the other main sights. Exit on the west side for Tianqiao.", "从东门入园，看看晨练，再经长廊到祈年殿。如参观皇穹宇、回音壁和圜丘可买联票，淡季参考28元。从西侧出园去天桥。"],'pending')
+slot17(2,'lunchwall','11:55-12:45','food','天桥',
  ["Ăn trưa khu Thiên Kiều", "Lunch in Tianqiao", "天桥附近午餐"],
- ["Ra phía cổng Tây Thiên Đàn, ăn mì hoặc sủi cảo ở khu Thiên Kiều rồi gọi DiDi. Nếu muốn ghé Tiền Môn – Đại Sách Lan, chọn nơi đó thay cho bữa trưa Thiên Kiều và rút ngắn thời gian dạo Lầu Trống.", "Exit on the west side and have lunch in Tianqiao before calling DiDi. Qianmen and Dashilan can replace this lunch stop if you shorten the Drum Tower visit.", "从西门一带出园，在天桥午餐后叫车。若想逛前门和大栅栏，可替代天桥午餐，并缩短鼓楼停留时间。"])
-slot17(2,'carback','13:15-14:15','move','鼓楼',
- ["DiDi đến khu Lầu Trống", "DiDi to the Drum Tower area", "打车前往鼓楼"],
- ["Đặt điểm xuống gần 鼓楼 theo đường xe được phép dừng. Từ đây đi bộ qua Yên Đại Tà, cầu Ngân Đĩnh và dọc Hậu Hải.", "Choose a permitted drop-off near 鼓楼, then walk to Yandai Xiejie, Yinding Bridge and Houhai.", "在鼓楼附近选允许停车的位置下车，然后步行逛烟袋斜街、银锭桥和后海。"])
-slot17(2,'drumwalk','14:30-15:20','visit','drum',
- ["Lầu Trống & Lầu Chuông · dạo bên ngoài", "Drum and Bell Towers · exterior", "钟鼓楼 · 外观"],
- ["Dạo quảng trường giữa hai lầu, chụp ảnh bên ngoài rồi đi bộ sang Yên Đại Tà. Có thể rút ngắn nếu rời Thiên Đàn muộn.", "See the towers from the plaza and walk to Yandai Xiejie afterwards. Shorten this stop if running late.", "逛钟鼓楼广场、拍外景，之后步行前往烟袋斜街。若行程延误可缩短。"])
-slot17(2,'yandai','15:45-16:20','visit','yandai',
- ['Phố cổ Yên Đại Tà','Yandai Xiejie','烟袋斜街'],
- ['Đi từ phía Lầu Trống qua dãy cửa hàng nhỏ về hướng cầu Ngân Đĩnh. Mua kẹo hồ lô nếu thích.','Walk from the Drum Tower past small shops towards Yinding Bridge. Look out for candied hawthorn.','从鼓楼沿小店往银锭桥走，可尝冰糖葫芦。'])
-slot17(2,'lake','16:25-17:15','visit','shichahai',
- ['Ngắm chiều ở cầu Ngân Đĩnh','Dusk at Yinding Bridge','银锭桥看暮色'],
- ['Đứng trên cầu giữa Tiền Hải và Hậu Hải chụp mặt hồ lúc lên đèn. Chỉ đi trên bờ, trời gió thì vào quán sớm.','Photograph the lights between Qianhai and Houhai from the bridge. Stay on shore and go inside early if windy.','在前海与后海间的银锭桥拍暮色。沿岸走，不上冰，风大就早点进店。'])
-slot17(2,'roast','17:30-19:00','food','kaorouji',
- ['Thịt nướng ven hồ ở Khảo Nhục Quý','Grilled lamb at Kao Rou Ji','烤肉季晚餐'],
- ['Thử thịt cừu nướng ở 14 Qianhai Dongyan. Nếu đông, ăn tại quán nóng gần cầu để tránh xếp hàng ngoài trời.','Try the grilled lamb at 14 Qianhai Dongyan. If busy, find a warm restaurant near the bridge.','前海东沿14号尝烤羊肉。排队太久可改去桥边其他餐馆。'])
-slot17(2,'night','19:00-20:15','visit','后海',
- ['Dạo Hậu Hải đêm cuối năm','New Year’s Eve by Houhai','后海跨年夜散步'],
- ['Dạo ven hồ, uống trà nóng rồi về nghỉ. Không phụ thuộc vào sự kiện đếm ngược. Sáng mai đi Universal sớm.','Walk the lakeside, have hot tea and turn in early for Universal. No countdown event assumed.','沿湖散步、喝热茶，早点回去准备明天的环球之行。不安排倒计时活动。'])
+ ["Tìm quán mì hoặc sủi cảo gần phía cổng Tây Thiên Đàn. Sau bữa trưa đặt DiDi tới Tiền Môn.", "Have noodles or dumplings near the west side of the park and take DiDi to Qianmen afterwards.", "在天坛西侧天桥附近吃面或饺子，饭后打车去前门。"])
+slot17(2,'carback','12:50-13:25','move','前门大街',
+ ["DiDi đến Tiền Môn", "DiDi to Qianmen", "打车到前门"],
+ ["Chọn điểm xuống xe theo hướng dẫn trong app gần 前门大街. Từ đây đi bộ suốt tuyến Tiền Môn, Đại Sách Lan, Dương Mai Trúc và Lưu Ly Xưởng.", "Choose the permitted drop-off in the app near Qianmen Street and continue on foot.", "按叫车应用选择前门大街附近下车点，再步行经过大栅栏、杨梅竹斜街和琉璃厂。"])
+slot17(2,'drumwalk','13:30-14:30','visit','qianmen',
+ ["Tiền Môn → Đại Sách Lan", "Qianmen → Dashilan", "前门大街 → 大栅栏"],
+ ["Từ trục phố Tiền Môn rẽ vào Đại Sách Lan, xem các cửa hiệu lâu đời và thử một món ăn vặt. Dùng đường Môi Thị để sang Dương Mai Trúc.", "Walk from Qianmen into Dashilan for traditional shops and a snack, then continue via Meishi Street.", "由前门大街转入大栅栏，逛老字号、尝小吃，再经煤市街去杨梅竹斜街。"])
+slot17(2,'yandai','14:40-15:45','visit','yangmei',
+ ["Dương Mai Trúc · ngõ cũ và cà phê", "Yangmeizhu Xiejie · hutong and coffee", "杨梅竹斜街 · 胡同与咖啡"],
+ ["Dạo ngõ 杨梅竹斜街, ngắm mặt tiền cũ và ghé một quán cà phê hoặc tiệm thủ công đang mở. Có thể xem mặt tiền cũ của Thế Giới Thư Cục ở số 75.", "Walk Yangmeizhu Xiejie, see the historic façades and stop at an open café or craft shop. Look for the former World Book Bureau at No. 75.", "逛杨梅竹斜街，看看旧店面，在营业的咖啡馆或手作店歇脚，可看75号世界书局旧址外观。"])
+slot17(2,'lake','15:55-16:50','visit','liuli',
+ ["Lưu Ly Xưởng · giấy, bút và thư pháp", "Liulichang · paper, brushes and calligraphy", "琉璃厂 · 文房与书画"],
+ ["Đi bộ tiếp sang 琉璃厂文化街. Xem bút, giấy và tranh thư pháp ở các tiệm còn mở; nếu trời lạnh, rút ngắn để đi ăn sớm.", "Continue on foot to Liulichang for calligraphy brushes, paper and paintings. Shorten this stop if it is cold.", "继续步行到琉璃厂文化街，逛文房和书画店。天冷可早点去吃饭。"])
+slot17(2,'roast','17:15-18:50','food','quanjude',
+ ["Vịt quay Bắc Kinh ở Tiền Môn", "Beijing roast duck in Qianmen", "前门北京烤鸭"],
+ ["Gợi ý Toàn Tụ Đức, cơ sở Tiền Môn ở số 30. Ăn sớm để giữ thời gian đi xem diễn. Nếu đông, chọn quán khác cùng khu.", "Consider Quanjude at 30 Qianmen Street. Eat early to make the performance; pick another nearby restaurant if the line is long.", "可选前门大街30号全聚德。早点吃为看戏留时间，排队久就换附近餐馆。"])
+slot17(2,'night','19:30-21:15','event','正乙祠戏楼（前门西河沿220号）',
+ ["Côn khúc ở Chính Ất Từ · nếu còn vé", "Kunqu at Zhengyici Theatre · optional", "正乙祠昆曲 · 有票再去"],
+ ["Trang bán vé niêm yết suất 19:30 ngày 31/12, vở 霸王别姬, giá từ 280 tệ. Rạp ở 前门西河沿220号. Xác nhận lịch, vé và giờ kết thúc trước khi đi; 21:15 là mốc giữ chỗ trong lịch. Nếu bỏ suất diễn, dạo Tiền Môn lên đèn rồi về nghỉ để mai đi Universal.", "A ticket seller lists Farewell My Concubine at 19:30 on December 31, from CNY 280, at 220 Qianmen West Heyan. Confirm the performance and duration before booking. If you skip it, enjoy Qianmen after dark and rest before Universal.", "票务页面列出12月31日19:30《霸王别姬》，280元起，地点前门西河沿220号。购票前确认场次及结束时间。不看戏可逛前门夜景后回酒店。"],'pending')
 
 
 slot17(3,'usride','07:00-08:40','move','北京环球度假区网约车上下客区',
@@ -3055,7 +3057,7 @@ slot17(5,'topek','12:15-13:45','move','pek',
 
 for(const {title} of draft17)if(!dict12[title[0]])dict12[title[0]]=title.slice(1)
 const KEY='beijing-travel-planner-v17';
-const defaults=()=>({itinerary17:true,didiRoute:true,trip16:{...originalTrip16},away16:[],journals:{},schema:7,lastSaved:null,people:[{id:'tien',name:'Người 1'},{id:'my',name:'Người 2'}],budget:0,rate:3500,activities:[...FLIGHTS.map(x=>({cost:0,...x})),...draft17.map(t=>({...t.a}))],expenses:[],notes:'',sampleAdded:false,favorites:[]});
+const defaults=()=>({itinerary17:true,didiRoute:true,researchedRoute:true,trip16:{...originalTrip16},away16:[],journals:{},schema:7,lastSaved:null,people:[{id:'tien',name:'Người 1'},{id:'my',name:'Người 2'}],budget:0,rate:3500,activities:[...FLIGHTS.map(x=>({cost:0,...x})),...draft17.map(t=>({...t.a}))],expenses:[],notes:'',sampleAdded:false,favorites:[]});
 let state=defaults(),storageOK=true;
 function validDate(d){return DAYS.some(x=>x.date===d)}
 function validHH(s){return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s)}
@@ -3069,7 +3071,7 @@ function sanitize(data){
  const trip16=readRange16(data);const activities=[...data.activities,...(data.away16||[])].filter(a=>a&&validISO16(a.date)&&validHH(a.start)&&validHH(a.end)&&a.start!==a.end).map(a=>({id:String(a.id||uid()),date:a.date,start:a.start,end:a.end,title:String(a.title||'Hoạt động').slice(0,160),kind:C[a.kind]?a.kind:'other',local:String(a.local||''),address:String(a.address||''),notes:String(a.notes||''),placeId:PLACES.some(p=>p.id===a.placeId)?a.placeId:undefined,lat:coord(a.lat,-85,85),lng:coord(a.lng,-180,180),cost:Math.max(0,Number.isFinite(+a.cost)?+a.cost:0),done:!!a.done,flight:!!a.flight,booking:['none','pending','booked','paid'].includes(a.booking)?a.booking:'none',bookingRef:String(a.bookingRef||'').slice(0,300),travelMode:String(a.travelMode||''),buffer:Math.max(0,Math.min(360,+a.buffer||0))}));
  const expenses=data.expenses.filter(e=>e&&validISO16(e.date)&&Number.isFinite(+e.amount)&&+e.amount>0&&ids.includes(e.paidBy)).map(e=>({id:String(e.id||uid()),date:e.date,title:String(e.title||'Chi phí').slice(0,160),kind:C[e.kind]?e.kind:'other',amount:+e.amount,currency:e.currency==='VND'?'VND':'CNY',rate:Number.isFinite(+e.rate)&&+e.rate>0?+e.rate:3500,paidBy:e.paidBy,split:Array.from(new Set((Array.isArray(e.split)?e.split:ids).filter(x=>ids.includes(x)))),activityId:typeof e.activityId==='string'?e.activityId:undefined,source:e.source==='palace'?'palace':undefined,note:String(e.note||''),weights:e.weights&&typeof e.weights==='object'?Object.fromEntries(ids.map(id=>[id,Math.max(0,Math.min(100000,+e.weights[id]||0))])):null })).filter(e=>e.split.length);
  if(new Set(activities.map(a=>a.id)).size!==activities.length||new Set(expenses.map(e=>e.id)).size!==expenses.length)throw Error('Có dữ liệu ID trùng.');
- return {...validateMedia(data),didiRoute:data.didiRoute===true,itinerary17:data.itinerary17===true,checked:Array.isArray(data.checked)?data.checked.filter(n=>Number.isInteger(n)&&n>=0&&n<8):[],journals:Object.fromEntries(notesDays16(data).map(d=>[d.date,String(data.journals?.[d.date]||'').slice(0,5000)])),schema:7,lastSaved:typeof data.lastSaved==='string'?data.lastSaved:null,people,budget:Number.isFinite(+data.budget)?Math.max(0,+data.budget):0,rate:Number.isFinite(+data.rate)&&+data.rate>0?+data.rate:3500,...partition16({activities},trip16),expenses,notes:String(data.notes||''),sampleAdded:!!data.sampleAdded,favorites:Array.from(new Set((Array.isArray(data.favorites)?data.favorites:[]).filter(id=>CATALOG.some(p=>p.id===id))))};
+ return {...validateMedia(data),didiRoute:data.didiRoute===true,researchedRoute:data.researchedRoute===true,itinerary17:data.itinerary17===true,checked:Array.isArray(data.checked)?data.checked.filter(n=>Number.isInteger(n)&&n>=0&&n<8):[],journals:Object.fromEntries(notesDays16(data).map(d=>[d.date,String(data.journals?.[d.date]||'').slice(0,5000)])),schema:7,lastSaved:typeof data.lastSaved==='string'?data.lastSaved:null,people,budget:Number.isFinite(+data.budget)?Math.max(0,+data.budget):0,rate:Number.isFinite(+data.rate)&&+data.rate>0?+data.rate:3500,...partition16({activities},trip16),expenses,notes:String(data.notes||''),sampleAdded:!!data.sampleAdded,favorites:Array.from(new Set((Array.isArray(data.favorites)?data.favorites:[]).filter(id=>CATALOG.some(p=>p.id===id))))};
 }
 
 let volatile=false,startupProblem='',toastTimer,warningTimer
@@ -3169,21 +3171,60 @@ const precedingRouteFields = {
  "bj17-lunchpek": {"title": "Ăn nhanh hoặc mua mang đi", "notes": "Ăn gần sảnh. Nếu đường đông, lên xe sớm và ăn trưa ở T3.", "start": "11:45", "end": "12:25", "kind": "food", "booking": "none", "travelMode": ""},
  "bj17-topek": {"title": "Ra sân bay Bắc Kinh · PEK T3", "notes": "Đi taxi hoặc DiDi tới 北京首都国际机场3号航站楼. Mục tiêu có mặt trước 14:00 để gửi hành lý, qua an ninh và tìm cửa bay. ZH 1337 cất cánh lúc 16:00.", "start": "12:30", "end": "14:00", "kind": "move", "booking": "none", "travelMode": ""}
 };
+const beforeResearch17 = [
+ makeSlot17(1,"lunchpw","12:00-13:00","food","",["Ăn trưa gần chỗ họp"],["Ăn gần nơi họp rồi đặt DiDi đi 雍和宫. Chừa thời gian theo địa chỉ thực tế của cuộc họp. Nếu đến muộn, ưu tiên Ung Hòa Cung hoặc đi thẳng Ngũ Đạo Doanh."],"none").a,
+ makeSlot17(1,"lama","14:15-15:30","visit","lama",["Ung Hòa Cung"],["Đi từ sân ngoài vào điện Vạn Phúc để xem tượng Phật gỗ đàn hương. Mùa đông ngừng bán vé lúc 16:00, đóng lúc 16:30."],"pending").a,
+ makeSlot17(1,"imperial","15:45-16:30","visit","imperial",["Khổng Miếu & Quốc Tử Giám · nếu kịp"],["Từ Ung Hòa Cung đi bộ tới 国子监街15号. Ghé nếu đã xác nhận vé và tới kịp giờ vào; nếu cuộc họp kéo dài, bỏ điểm này để dạo Ngũ Đạo Doanh."],"none").a,
+ makeSlot17(1,"hutong","16:40-17:25","visit","wudaoying",["Dạo ngõ Ngũ Đạo Doanh"],["Sau Quốc Tử Giám, đi bộ sang Ngũ Đạo Doanh, dạo ngõ và nghỉ ở quán cà phê nếu còn chỗ. Sau đó đi Phố Quỷ ăn tối."],"none").a,
+ makeSlot17(1,"guijie","17:50-19:45","food","guijie",["Ăn tối ở Phố Quỷ"],["Dọc phố Đông Trực Môn Nội có nhiều quán sáng đèn. Thử tôm càng cay Hồ Đại hoặc chọn lẩu nếu phải đợi lâu."],"none").a,
+ makeSlot17(2,"wall","09:00-12:00","visit","temple",["Thiên Đàn · Điện Kỳ Niên"],["Vào cổng Đông, theo Trường Lang đến Điện Kỳ Niên. Đi dọc cầu Đan Bệ về phía nam tới Hoàng Khung Vũ, tường Hồi Âm và đàn Viên Khâu. Chọn vé liên thông nếu muốn vào các điểm này."],"pending").a,
+ makeSlot17(2,"lunchwall","12:10-13:00","food","天桥",["Ăn trưa khu Thiên Kiều"],["Ra phía cổng Tây Thiên Đàn, ăn mì hoặc sủi cảo ở khu Thiên Kiều rồi gọi DiDi. Nếu muốn ghé Tiền Môn – Đại Sách Lan, chọn nơi đó thay cho bữa trưa Thiên Kiều và rút ngắn thời gian dạo Lầu Trống."],"none").a,
+ makeSlot17(2,"carback","13:15-14:15","move","鼓楼",["DiDi đến khu Lầu Trống"],["Đặt điểm xuống gần 鼓楼 theo đường xe được phép dừng. Từ đây đi bộ qua Yên Đại Tà, cầu Ngân Đĩnh và dọc Hậu Hải."],"none").a,
+ makeSlot17(2,"drumwalk","14:30-15:20","visit","drum",["Lầu Trống & Lầu Chuông · dạo bên ngoài"],["Dạo quảng trường giữa hai lầu, chụp ảnh bên ngoài rồi đi bộ sang Yên Đại Tà. Có thể rút ngắn nếu rời Thiên Đàn muộn."],"none").a,
+ makeSlot17(2,"yandai","15:45-16:20","visit","yandai",["Phố cổ Yên Đại Tà"],["Đi từ phía Lầu Trống qua dãy cửa hàng nhỏ về hướng cầu Ngân Đĩnh. Mua kẹo hồ lô nếu thích."],"none").a,
+ makeSlot17(2,"lake","16:25-17:15","visit","shichahai",["Ngắm chiều ở cầu Ngân Đĩnh"],["Đứng trên cầu giữa Tiền Hải và Hậu Hải chụp mặt hồ lúc lên đèn. Chỉ đi trên bờ, trời gió thì vào quán sớm."],"none").a,
+ makeSlot17(2,"roast","17:30-19:00","food","kaorouji",["Thịt nướng ven hồ ở Khảo Nhục Quý"],["Thử thịt cừu nướng ở 14 Qianhai Dongyan. Nếu đông, ăn tại quán nóng gần cầu để tránh xếp hàng ngoài trời."],"none").a,
+ makeSlot17(2,"night","19:00-20:15","visit","后海",["Dạo Hậu Hải đêm cuối năm"],["Dạo ven hồ, uống trà nóng rồi về nghỉ. Không phụ thuộc vào sự kiện đếm ngược. Sáng mai đi Universal sớm."],"none").a
+];
+function updateResearchedRoute(trip){
+ if(trip.researchedRoute)return trip;
+ const fields=['title','start','end','kind','placeId','local','address','lat','lng','notes','booking','travelMode'];
+ const endsAt=a=>Date.parse(a.date+'T'+a.end+':00+08:00')+(a.end<a.start?86400000:0);
+ const overlap=(a,b)=>a.id!==b.id&&absoluteStart(a)<endsAt(b)&&absoluteStart(b)<endsAt(a);
+ for(const date of new Set(beforeResearch17.map(a=>a.date))){
+  const proposals=new Map();
+  for(const old of beforeResearch17.filter(a=>a.date===date)){
+   const item=trip.activities.find(a=>a.id===old.id&&a.date===date);
+   if(!item||item.done||item.bookingRef||['booked','paid'].includes(item.booking)||trip.expenses.some(e=>e.activityId===item.id))continue;
+   const next=draft17.find(entry=>entry.a.id===old.id).a;
+   // A renamed or rescheduled stop may be the user's own plan.
+   if(item.title!==old.title||item.start!==old.start||item.end!==old.end)continue;
+   const updated={...item};
+   for(const key of fields)if((item[key]??null)===(old[key]??null))updated[key]=next[key];
+   proposals.set(item.id,updated);
+  }
+  const revised=trip.activities.map(a=>proposals.get(a.id)||a);
+  if(![...proposals.values()].some(a=>revised.some(b=>overlap(a,b))))trip.activities=revised;
+ }
+ trip.researchedRoute=true;
+ return trip;
+}
 function updateSavedRoute(trip){
  if(trip.didiRoute)return trip;
  for(const item of [...trip.activities,...trip.away16]){
   const candidates=[precedingRouteFields[item.id],originalRouteFields[item.id]].filter(fields=>fields&&(!fields.title || fields.title===item.title));
   const old=candidates.find(fields=>fields.notes===item.notes)||candidates[0];
   if(!old)continue;
-  const next=draft17.find(entry=>entry.a.id===item.id).a;
+  const next=beforeResearch17.find(a=>a.id===item.id)||draft17.find(entry=>entry.a.id===item.id).a;
   for(const key of Object.keys(old)){
    if((item[key]??null)===(old[key]??null))item[key]=next[key];
   }
   if(!item.travelMode&&next.travelMode==='taxi')item.travelMode=next.travelMode;
  }
  for(const [id,anchor] of [['imperial','lama'],['drumwalk','yandai']]){
-  const template=draft17.find(entry=>entry.a.id==='bj17-'+id);
-  if(trip.activities.some(a=>a.id==='bj17-'+anchor&&a.date===template.a.date&&recipe17(a))&&relevant17(trip,template)==='free'){
+  const previous=beforeResearch17.find(a=>a.id==='bj17-'+id);
+  const template=previous?{a:previous}:draft17.find(entry=>entry.a.id==='bj17-'+id);
+  if(trip.activities.some(a=>a.id==='bj17-'+anchor&&a.date===template.a.date&&(recipe17(a)||beforeResearch17.some(old=>old.id===a.id&&old.title===a.title)))&&relevant17(trip,template)==='free'){
    trip.activities.push({...template.a});
   }
  }
@@ -3194,7 +3235,7 @@ function converted(raw){
  const data=JSON.parse(raw),v=sanitize(data);
  if(data.schema>7 || v.activities.length+v.away16.length!==data.activities.length+(data.away16||[]).length||v.expenses.length!==data.expenses.length)throw Error('Có mục không tương thích. Dữ liệu gốc vẫn giữ nguyên.')
  if(data.expenses.some((e,i)=>!Array.isArray(e.split)||e.split.length!==v.expenses[i].split.length))throw Error('Có khoản chi không khớp người tham gia.')
- return updateSavedRoute(v)
+ return updateResearchedRoute(updateSavedRoute(v))
 }
 try{
  const raw=[KEY,'beijing-travel-planner-v16','beijing-travel-planner-v9-complete','beijing-travel-planner-v9','beijing-travel-planner-v8','beijing-travel-planner-v7','beijing-travel-planner-v6','beijing-travel-planner-v3'].map(k=>localStorage.getItem(k)).find(Boolean)
@@ -4581,7 +4622,7 @@ function planNote17(){
  const note=i===4&&['booked','paid'].includes(anchor.booking)?say12('Mang hộ chiếu gốc và kiểm tra lối vào Thiên An Môn buổi sáng.','Bring your original passport and verify morning access to the square.','携带护照原件，确认上午进入广场的方式。'):tip[1+lang12]
  const square=i===4?'<a href="https://english.beijing.gov.cn/12345hotline/faqs/all/202506/t20250619_4117006.html" target="_blank" rel="noopener noreferrer">'+say12('Vào Thiên An Môn','Tiananmen access','天安门广场预约')+' '+icon('arrow')+'</a>':''
  const link=`<a href="${source17[tip[4]]}" target="_blank" rel="noopener noreferrer">${tip[5+lang12]} ${icon('arrow')}</a>`
- l.insertAdjacentHTML('afterbegin',`<div class="tip17" data-fixed><span>${esc(note)}</span> ${link} ${square}</div>`)
+ l.insertAdjacentHTML('afterbegin',`<div class="tip17" data-fixed><span>${esc(note)}</span> ${link} ${square}${i===2?' <a href="'+source17.opera+'" target="_blank" rel="noopener noreferrer">'+say12('Suất Côn khúc 19:30','19:30 Kunqu performance','19:30昆曲场次')+' '+icon('arrow')+'</a>':''}</div>`)
 }
 function sample(opt=0,dayOnly=false){
  const days=DAYS.filter(d=>(!dayOnly||d.date===activeDate)&&draft17.some(t=>t.a.date===d.date))
