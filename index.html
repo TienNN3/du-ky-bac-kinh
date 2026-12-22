@@ -2491,18 +2491,17 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
  #days9 .ttScroll button{display:block;width:100%;border:0;border-radius:5px;background:transparent;color:inherit;text-align:start;font:inherit}
  #days9 .ttScroll button:hover{background:var(--wash16);color:var(--blue16)}
  #days9 .ttScroll button:focus-visible{outline:2px solid var(--blue16);outline-offset:-2px}
- #days9 .ttScroll thead button{padding:10px 8px}
- #days9 .ttScroll time{display:block;font-size:11.5px;font-weight:550;color:var(--hint16)}
- #days9 .ttScroll strong{display:block;margin-top:3px;font-size:13px;line-height:1.3}
- #days9 .ttScroll small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--hint16);font-weight:400}
+ #days9 .ttScroll thead button{min-height:40px;padding:8px;display:flex;align-items:center;justify-content:space-between;gap:4px}
+ #days9 .ttScroll time{display:block;font-size:12px;font-weight:650;color:var(--ink16)}
+ #days9 .ttScroll thead .icon{width:13px;height:13px;flex:none;color:var(--hint16)}
  #days9 .ttScroll th[aria-current=date]{box-shadow:inset 0 3px var(--vermilion)}
- #days9 .ttScroll tbody td{padding:5px 3px}
+ #days9 .ttScroll tbody td{padding:5px 6px}
  #days9 .ttScroll th[scope=row]{position:sticky;left:0;z-index:1;background:var(--wash16);padding:12px 6px;font-weight:650;font-size:12px}
  #days9 .ttScroll th i{display:block;margin-bottom:5px;width:15px;height:3px;background:#c59a3e;border-radius:3px}
  #days9 .ttScroll tr:nth-child(2) th i{background:#c4714e}
  #days9 .ttScroll tr:nth-child(3) th i{background:#7585ae}
- #days9 .ttScroll .ttEvent{font-size:12px;line-height:1.38;padding:4px 5px;overflow-wrap:anywhere}
- #days9 .ttEvent span{color:var(--hint16);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+ #days9 .ttScroll .ttEvent{min-height:29px;display:grid;align-items:baseline;grid-template-columns:5px minmax(0,1fr);gap:6px;padding:5px 3px;color:var(--blue16);font-size:13px;font-weight:560;line-height:1.32;overflow-wrap:anywhere}
+ #days9 .ttScroll .ttEvent::before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor;align-self:start;margin-top:.55em;opacity:.55}
  #days9 .ttEmpty{display:block;color:var(--hint16);padding:4px 5px}
 }
 
@@ -3932,11 +3931,11 @@ function gallery13(id,n=0){
  const current=pics[n]||pics[0]
  return `<button class="expand13" data-picture13="${id}" aria-label="Xem ảnh"><img class="detail-photo" src="${current.data}" alt="${esc(p.name)}"><span>${icon('image')} ${pics.length>1?'1 / '+pics.length:'Xem ảnh'}</span></button>`
 }
-function catalogDetails(id){
+function catalogDetails(id,scheduledActivity){
  const p=catalogById(id);if(!p)return
  const st=cardStatus(p),saved=state.favorites.includes(id)
  const related=walks12.map((w,i)=>[w,i]).find(([w])=>wStops12(w).some(r=>r.p.id===id))
- const scheduled=state.activities.find(a=>a.placeId===id)
+ const scheduled=scheduledActivity||state.activities.find(a=>a.placeId===id)
  const ph=PHOTOS[id]
  const row=(k,v)=>`<div><small>${k}</small><b>${esc(v)}</b></div>`
  const planLink=scheduled?`<button class="planLink13" data-plan="${scheduled.date}">${icon('calendar')} Trong lịch · ${dayLabel(scheduled.date)} · ${scheduled.start} ${icon('chev')}</button>`:''
@@ -3946,6 +3945,7 @@ function catalogDetails(id){
  <h3><span lang="zh">${esc(p.zh)}</span></h3>
  <p class="addr13">${icon('pin')} ${esc(p.address)}</p>
  ${planLink}
+ ${scheduledActivity?tableActivityInfo(scheduledActivity):''}
  <div class="info13">${row('Chi phí',p.price)}${row('Thời lượng',catalogDuration(p.duration))}${row('Nên đi',p.best)}</div>
  <div class="copy13"><p>${esc(p.highlight)}</p>
  ${p.dish?`<h4>Món nên gọi</h4><p>${esc(p.dish)}</p><h4>Đồ uống</h4><p>${esc(p.drink)}</p>`:''}
@@ -4093,7 +4093,7 @@ const discover=document.querySelector('.explore-hero');
 
 document.querySelectorAll('.explore-stat').forEach((el,i)=>{el.tabIndex=0;el.role='button';el.onclick=()=>{stack9=-1;catalogTab='all';$('exploreArea').value=$('exploreAccess').value='all';$('exploreSearch').value='';$('exploreStatus').value=['all','must','saved'][i];nearbyOnly=false;$('nearbyToggle').textContent='Gần tôi';$('nearbyToggle').setAttribute('aria-pressed','false');visiblePlaces=10;renderExplore();filterLabel();controls.classList.remove('expanded');filterLabel();controls.scrollIntoView({block:'start'})};el.onkeydown=e=>{if(e.key==='Enter')el.click()}});
 const beforeDetail=catalogDetails;
-catalogDetails=function(id){beforeDetail(id);const p=catalogById(id);if(!p)return;
+catalogDetails=function(id,scheduledActivity){beforeDetail(id,scheduledActivity);const p=catalogById(id);if(!p)return;
  $('dialogBody').querySelector('h3').insertAdjacentHTML('beforeend',' <button class="btn xs" id="copyName">Chép tên</button>');
  $('copyName').insertAdjacentHTML('afterend',' <button class="btn xs" data-large="'+p.id+'">Chữ lớn</button>')
  $('copyName').onclick=async()=>{try{await navigator.clipboard.writeText(p.zh);toast('Đã chép '+p.zh)}catch{prompt('Sao chép tên tiếng Trung',p.zh)}}};
@@ -4610,15 +4610,87 @@ function mobileSchedule(days,action,real){
  <img alt="" src="${esc(chosen.src)}"><span><small>${esc(dayName16(chosen.i))} · ${esc(longDate16(chosen.day))}</small><strong>${esc(chosen.title)}</strong></span>${icon('chev')}</button>
  ${chosen.recap}${blocks}</div>${nearbyDetails([chosen],'mobile-'+chosen.day.date)}`;
 }
+const timetableNames={
+ 'bj17-pw':['Perfect World','Perfect World','完美世界'],
+ 'bj17-checkin':['PALACE HOTELS','PALACE HOTELS','朗丽兹酒店'],
+ 'bj17-checkout':['PALACE HOTELS','PALACE HOTELS','朗丽兹酒店'],
+ 'bj17-xiannong':['Tiên Nông Đàn','Xiannong Altar','先农坛'],
+ 'bj17-drumwalk':['Chính Dương Môn · Đại Sách Lan','Zhengyangmen · Dashilan','正阳门 · 大栅栏'],
+ 'bj17-night':['Tiền Môn','Qianmen','前门'],
+ 'bj17-topek':['Sân bay Bắc Kinh T3','Beijing Airport T3','首都机场T3']
+};
+const timetablePlaceNames={
+ forbidden:['Cố Cung','Forbidden City','故宫'],
+ gong:['Phủ Hòa Thân','Prince Gong’s Mansion','恭王府'],
+ citywalk17:['Universal CityWalk','Universal CityWalk','环球城市大道'],
+ corner:['Tháp góc Cố Cung','Forbidden City corner tower','故宫角楼'],
+ universal17:['Universal Studios','Universal Studios','环球影城']
+};
+const airportNames={
+ SGN:['Tân Sơn Nhất','Tan Son Nhat Airport','新山一机场'],
+ SZX:['Sân bay Thâm Quyến','Shenzhen Airport','深圳宝安机场'],
+ PEK:['Sân bay Bắc Kinh T3','Beijing Airport T3','首都机场T3']
+};
+function timetableStop(a,date){
+ if(a.flight){
+  const leg=legs.findIndex(l=>l.a.id===a.id);
+  if(leg<0)return {name:a.title,id:a.id};
+  const flight=legs[leg];
+  const code=a.date!==date||flight.to==='PEK'?flight.to:flight.from;
+  return {name:airportNames[code][lang12],leg};
+ }
+ const original=recipe17(a);
+ if(original&&a.kind==='move'&&a.placeId!=='pek')return null;
+ if(a.id.startsWith('layover-'))return {name:airportNames.SZX[lang12],id:a.id};
+ const alias={'北京环球影城':'universal17','前门大街':'qianmen'};
+ const placeId=a.placeId||(original?alias[a.local]||'':'');
+ const place=placeId&&PLACES.find(p=>p.id===placeId);
+ const label=(original&&timetableNames[a.id])||timetablePlaceNames[placeId];
+ if(label)return {name:label[lang12],id:a.id,placeId};
+ if(place)return {name:lang12===2?place.zh:lang12===1?(place.en||tr12(place.name)):place.name.split(' · ')[0],id:a.id,placeId};
+ return original?null:{name:a.title,id:a.id};
+}
+function tableActivityInfo(a){
+ const recipe=recipe17(a);
+ const note=recipe&&a.notes===recipe.notes[0]?recipe.notes[lang12]:a.notes;
+ return `<div class="sidenote" data-fixed><b>${esc(dayLabel(a.date))} · ${esc(timeRange(a))}</b>${note?'<p>'+esc(note)+'</p>':''}
+ <button class="link9" type="button" data-activity-id="${esc(a.id)}">${say12('Sửa hoạt động','Edit activity','编辑活动')}</button></div>`;
+}
+function openTimetableStop(id,placeId,name){
+ const a=state.activities.find(item=>item.id===id);
+ if(!a)return;
+ if(catalogById(placeId)){catalogDetails(placeId,a);return;}
+ if(recipe17(a)&&['bj17-checkin','bj17-checkout'].includes(id)){showHotel();return;}
+ const p=PLACES.find(place=>place.id===placeId);
+ const local=a.local||p?.zh||'',address=a.address||p?.address||'';
+ const location=local||address;
+ modal(name,`<section data-fixed>${local?'<p class="addr9" lang="zh">'+esc(local)+'</p>':''}${address?'<p class="body9">'+esc(address)+'</p>':''}
+ ${tableActivityInfo(a)}${location?'<a class="sub9" href="'+esc(amapUrl({zh:location}))+'" target="_blank" rel="noopener noreferrer">AMap</a>':''}</section>`);
+}
+function timetableDay(day,items){
+ const stops=[new Map(),new Map(),new Map()];
+ for(const a of items){
+  const stop=timetableStop(a,day.date);
+  if(!stop)continue;
+  const initial=a.date===day.date?minutes(a.start):0;
+  const lateMeal=a.kind==='food'&&initial>=17*60&&minutes(a.end)>18*60;
+  const period=initial<12*60?0:initial>=18*60||lateMeal?2:1;
+  if(!stops[period].has(stop.name))stops[period].set(stop.name,stop);
+ }
+ return stops;
+}
 function timetable(days,action){
  const name=say12('Lịch trình','Itinerary','行程');
- const headers=days.map(({day,title,today,recap})=>{
+ const headers=days.map(({day,today})=>{
   return `<th scope="col"${today?' aria-current="date"':''}><button ${action}="${day.date}">
-   <time datetime="${day.date}">${esc(longDate16(day))}</time><strong>${esc(title)}</strong>${recap}</button></th>`;
+   <time datetime="${day.date}">${esc(longDate16(day))}</time>${icon('chev')}</button></th>`;
  }).join('');
  const rows=days[0].periods.map(({label},i)=>{
-  const cells=days.map(({periods})=>{
-   const events=periods[i].entries.map(({id,time,name})=>`<button class="ttEvent" data-activity-id="${esc(id)}"><span>${esc(time)}</span> ${esc(name)}</button>`).join('');
+  const cells=days.map(({stops})=>{
+   const events=[...stops[i].values()].map(({id,leg,name,placeId})=>{
+    const target=leg===undefined?`data-table-stop="${esc(id)}" data-table-place="${esc(placeId||'')}"`:`data-leg="${leg}"`;
+    return `<button class="ttEvent" type="button" ${target}>${esc(name)}</button>`;
+   }).join('');
    return '<td>'+(events||'<span class="ttEmpty" aria-label="'+say12('Chưa xếp lịch','Unscheduled','暂无安排')+'">—</span>')+'</td>';
   }).join('');
   return `<tr><th scope="row"><i aria-hidden="true"></i>${esc(label)}</th>${cells}</tr>`;
@@ -4637,7 +4709,7 @@ function renderDays10(after,real){
   const src=after?chapterPhoto(day.date,true):chapter&&photos[ref]?PHOTOS[photos[ref]].data:first?PHOTOS[first.placeId].data:homeSky()
   const n=items.filter(a=>a.done).length
   const recap=after ? '<small data-fixed>'+esc(note||v(n+' hoạt động hoàn thành',n+' completed',n+'项已完成'))+'</small>' : ''
-  return {day,i,title,today,src,recap,periods:dayPeriods(day.date,items),nearby:nearbyFor(items)}
+  return {day,i,title,today,src,recap,periods:dayPeriods(day.date,items),nearby:nearbyFor(items),stops:desktopSchedule.matches?timetableDay(day,items):null}
  })
  const action=after?'data-memo':'data-plan'
  const target=$('days9')
@@ -4843,6 +4915,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return
  const d=b.dataset
  if(d.go&&Object.prototype.hasOwnProperty.call(actions9,d.go))actions9[d.go]()
+ else if(d.tableStop)openTimetableStop(d.tableStop,d.tablePlace,b.textContent)
  else if(d.leg!=null)flights(+d.leg)
  else if(d.order)orderSheet(d.order)
  else if(d.cover!=null){chooseCover11(+d.cover);closeModal()}
