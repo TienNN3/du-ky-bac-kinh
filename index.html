@@ -2549,7 +2549,15 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
 .nearbyStops17 li{padding:8px 0;border-top:1px solid var(--line11);font-size:13px;line-height:1.5}
 .nearbyStops17 li:last-child{padding-bottom:0}
 .nearbyStops17 p{margin:2px 0 5px}
-.nearbyStops17 a{color:var(--blue16);font-weight:600;margin-inline-end:12px}
+.nearbyStops17 a{color:var(--blue16);font-weight:600}
+.nearbyLead17{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;margin:3px 0 8px}
+.nearbyPhoto17{display:block;border-radius:8px;overflow:hidden;background:var(--line11)}
+.nearbyPhoto17 img{display:block;width:100%;height:76px;object-fit:cover}
+.nearbyAddress17{display:block;font-size:12px;color:var(--hint16);margin-top:3px;overflow-wrap:anywhere}
+.nearbyLinks17{display:flex;flex-wrap:wrap;gap:4px 12px}
+.nearbyLinks17 a{display:inline-flex;align-items:center;min-height:32px}
+.nearbyCredit17{display:block;color:var(--hint16);font-size:11px;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
+.nearbyCredit17 a{color:inherit;font-weight:400;text-decoration:underline}
 #agendaSchedule .nearby17{margin-top:12px}
 </style></head>
 <body class="bj v10 v11 v13" data-screen="overview"><img alt="Bản đồ Bắc Kinh" id="stillSource15" loading="lazy" src="./assets/jpeg-79313c9c219be5b1.jpeg">
@@ -4513,6 +4521,10 @@ const nearbySights17=[
   ['Địa Đàn · cổng Nam','Temple of Earth · South Gate','地坛公园南门'],
   ['Ở ngay phía bắc khu Ung Hòa Cung. Nếu đến sớm hơn lịch khoảng 30–40 phút, đi bộ sang xem khu đàn tế thời Minh và đường cây cổ. Nếu họp kéo dài, đi thẳng Ung Hòa Cung. Kiểm tra riêng giờ mở khu đàn tế.','Just north of Lama Temple. If you arrive 30–40 minutes early, walk over for the Ming-era altar and old trees. If the meeting runs long, go directly to Lama Temple. Check the altar enclosure hours.','位于雍和宫北侧。若提前30至40分钟到附近，可步行看明代祭坛和古树。会议延迟就直接参观雍和宫。坛区开放时间请另查。'],
   'https://r.visitbeijing.com.cn/attraction/685'],
+ ["imperial", "方家胡同",
+  ["Ngõ Phương Gia · lối nhỏ cạnh Quốc Tử Giám", "Fangjia Hutong · beside the Imperial College", "方家胡同 · 国子监旁"],
+  ["Sau Khổng Miếu, rẽ 10–20 phút qua 方家胡同 để xem các cửa nhà sân vuông và tường gạch xám. Gần Quốc Tử Giám, có thể chọn đoạn ngắn này nếu muốn dạo thêm trước bữa tối.", "After the Confucian Temple, take a 10–20 minute detour through Fangjia Hutong for its courtyard entrances and grey brick walls.", "参观孔庙后，可花10至20分钟顺路逛方家胡同，看看四合院门楼和灰砖墙。"],
+  "https://www.beijing.gov.cn/hudong/gfxwjzj/qjzjxx/202504/P020250417415997955469.pdf#page=18"],
  ['temple','永定门城楼',
   ['Vĩnh Định Môn · ngoại cảnh','Yongdingmen Gate · exterior','永定门城楼 · 外观'],
   ['Cổng thành phía nam trên trục Thiên Đàn – Tiên Nông Đàn. Dành 25–35 phút nếu buổi sáng xong sớm, hoặc chọn thay Tiên Nông Đàn nếu không vào được. Giữ đủ thời gian sang Tiền Môn.','The southern city gate on the Temple of Heaven and Xiannong Altar route. Allow 25–35 minutes if you finish early or swap it in if Xiannong is unavailable. Keep time for Qianmen.','天坛与先农坛一线的南城门。上午有余可留25至35分钟；先农坛无法进场时可替换。保留前门游览时间。'],
@@ -4521,15 +4533,34 @@ const nearbySights17=[
   ['Hộ Quốc Quan Âm tự · ngoại cảnh','Huguo Guanyin Temple · exterior','护国观音寺 · 外观'],
   ['Rẽ từ cụm Đại Sách Lan – Lưu Ly Xưởng sang ngõ Anh Đào (樱桃斜街) để xem cổng chùa thời Minh. Chừa khoảng 15–25 phút tính cả đoạn rẽ. Chỉ xem từ phố nếu khu trong đóng.','Take a short detour from Dashilan–Liulichang to Yingtao Xiejie for the Ming-era temple gate. Allow 15–25 minutes including the detour. View it from the street if closed.','从大栅栏或琉璃厂绕到樱桃斜街看明代寺门，含绕行约15至25分钟。闭馆时可从街上看外观。'],
   'https://www.bjxch.gov.cn/xcfw/whfw/xxxq/pnidpv959820.html'],
+ ["liuli", "北京湖广会馆",
+  ["Hội quán Hồ Quảng · sân khấu gỗ hơn 200 năm", "Huguang Guild Hall · historic wooden theater", "北京湖广会馆 · 传统木戏楼"],
+  ["Từ Lưu Ly Xưởng đi bộ về phía Hồ Phòng Kiều. Nếu đến trước 16:30, dành 25–40 phút xem sân hội quán và sân khấu gỗ nếu mở. Lịch hiện tại ở Lưu Ly Xưởng đến 16:55, nên muốn vào trong thì rút ngắn đoạn dạo phố; đến muộn chỉ xem cổng.", "Walk from Liulichang toward Hufangqiao. With 25–40 minutes and arrival before 16:30, see the historic courtyard and wooden theater if open. Shorten Liulichang to make the last entry or see the gate later.", "从琉璃厂步行到虎坊桥。如能在16:30前到达，可留25至40分钟参观会馆院落与木戏楼。需缩短琉璃厂停留时间；去晚了只看外观。"],
+  "https://english.beijing.gov.cn/latest/news/202603/t20260313_4557002.html"],
  ['jingshan','北海公园南门',
   ['Bắc Hải · cầu Vĩnh An nhìn Bạch Tháp','Beihai Park · Yong’an Bridge and White Dagoba','北海公园 · 永安桥看白塔'],
   ['Sau Cảnh Sơn, đi về phía tây sang Bắc Hải. Nếu còn 40–60 phút, chọn Bắc Hải thay cho chụp tháp góc Tây Bắc. Xem Bạch Tháp từ cầu Vĩnh An; khu tham quan bên trong thường ngừng nhận khách lúc 16:30 mùa đông.','Walk west from Jingshan to Beihai. With 40–60 minutes, choose Beihai in place of the corner tower. See the White Dagoba from Yong’an Bridge; winter last entry for courtyards is normally 16:30.','景山后向西步行去北海。若余40至60分钟，可用北海替换西北角楼，在永安桥看白塔。冬季园中景点通常16:30停止入场。'],
   'https://english.beijing.gov.cn/specials/parktours/guidevisitors/beihaipark/index.html'],
+ ["wangfujing", "北大红楼",
+  ["Hồng Lâu Bắc Đại · tòa nhà gạch đỏ năm 1918", "Peking University Red Building · built in 1918", "北大红楼 · 1918年建成"],
+  ["Từ Cảnh Sơn đi về phía đông qua phố Ngũ Tứ, tiện đường sang Vương Phủ Tỉnh. Dành 15–20 phút xem mặt tiền tòa nhà gắn với phong trào Ngũ Tứ. Đây là lựa chọn đi về phía đông khi không ghé Bắc Hải; muốn vào trong cần kiểm tra và đặt trước.", "Head east from Jingshan via Wusi Street toward Wangfujing. Spend 15–20 minutes seeing this building associated with the May Fourth Movement. Choose this eastbound stop if skipping Beihai; check and reserve ahead for indoor entry.", "从景山东行，经五四大街去王府井。可留15至20分钟看与五四运动有关的红楼外观。若不去北海，可选此东行路线；入馆请提前查询并预约。"],
+  "https://english.beijing.gov.cn/beijinginfo/culture/culturaltreasures/cityofmuseums/list/202604/t20260424_4608470.html"],
  ['gong','郭沫若故居',
   ['Phố Liễu Âm & cổng nhà cũ Quách Mạt Nhược','Liuyin Street and Guo Moruo’s former residence gate','柳荫街与郭沫若故居外观'],
   ['Nếu đến sớm trước 08:30, dạo 10–15 phút qua phố Liễu Âm và xem cổng nhà cũ ở số 18 phố Tiền Hải Tây, cạnh Phủ Hòa Thân. Nhà cũ đóng theo mùa từ 25/12. Giữ giờ rời phủ lúc 10:00 để ra sân bay.','If early before 08:30, spend 10–15 minutes on Liuyin Street and see the former residence gate at 18 Qianhai West Street near the mansion. The residence closes seasonally from December 25. Keep the 10:00 departure for the airport.','若08:30前到早了，可花10至15分钟逛柳荫街，看看恭王府旁前海西街18号故居外观。故居自12月25日起冬季闭馆。保留10:00离开王府的时间。'],
   'https://s.visitbeijing.com.cn/attraction/118107']
 ];
+const nearbyMedia17={
+ "北顶娘娘庙":{"file": "./assets/nearby-beiding.webp", "artist": "N509FZ", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Beiding_Niangniang_Temple_(20211123151031).jpg", "address": "朝阳区北辰路 · 国家游泳中心（水立方）旁"},
+ "地坛公园南门":{"file": "./assets/nearby-ditan.webp", "artist": "Ivan Walsh", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Beijing_Temple_of_Earth_pic_1.jpg", "address": "东城区安定门外大街 · 地坛公园南门"},
+ "方家胡同":{"file": "./assets/nearby-fangjia.webp", "artist": "Nikolaj Potanin from Russia", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "source": "https://commons.wikimedia.org/wiki/File:%E6%96%B9%E5%AE%B6%E8%83%A1%E5%90%8C_Fangjia_hutong_%D0%A5%D1%83%D1%82%D1%83%D0%BD_%D0%A4%D0%B0%D0%BD%D1%86%D0%B7%D1%8F_(7996188436).jpg", "address": "东城区方家胡同 · 雍和宫大街一侧"},
+ "永定门城楼":{"file": "./assets/nearby-yongdingmen.webp", "artist": "Charlie fong冯成", "license": "Public domain", "licenseUrl": "", "source": "https://commons.wikimedia.org/wiki/File:Yongdinggate.jpg", "address": "东城区永定门内大街南端 · 永定门广场"},
+ "护国观音寺":{"file": "./assets/nearby-dashilan.webp", "artist": "WiNG", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Dashala_Overview_201005.jpg", "address": "西城区大栅栏街道樱桃斜街4、6、8号", "map": "https://www.amap.com/place/B000A9VS0E", "caption": ["Ảnh khu Đại Sách Lan gần chùa", "Dashilan near the temple", "寺院附近的大栅栏街景"]},
+ "北京湖广会馆":{"file": "./assets/nearby-huguang.webp", "artist": "N509FZ", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:East_gate_of_Beijing_Huguang_Huiguan_(20261214104120).jpg", "address": "西城区虎坊路3号 · 虎坊桥路口"},
+ "北海公园南门":{"file": "./assets/webp-686a40c5c17a26b7.webp", "artist": "xiquinhosilva", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "source": "https://commons.wikimedia.org/wiki/File:Beihai_Park_65414.jpg", "address": "西城区文津街1号 · 北海公园南门"},
+ "北大红楼":{"file": "./assets/nearby-honglou.webp", "artist": "葉又嘉", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%A4%A7%E7%B4%85%E6%A8%93.jpg", "address": "东城区五四大街29号"},
+ "郭沫若故居":{"file": "./assets/nearby-guo.webp", "artist": "江上清风1961", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "source": "https://commons.wikimedia.org/wiki/File:%E9%83%AD%E6%B2%AB%E8%8B%A5%E6%95%85%E5%B1%85_-_panoramio.jpg", "address": "西城区前海西街18号"}
+};
 const openNearby17=new Set();
 document.addEventListener('toggle',e=>{
  const details=e.target;
@@ -4544,9 +4575,18 @@ function nearbyDetails(days,key){
  const options=days.filter(d=>d.nearby.length);
  if(!options.length)return '';
  const rows=options.map(({day,nearby})=>{
-  const entries=nearby.map(([,zh,title,note,source])=>`<li><strong>${esc(title[lang12])}</strong><p>${esc(note[lang12])}</p>
-   <a href="${esc(amapUrl({zh}))}" target="_blank" rel="noopener noreferrer">AMap</a>
-   <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${say12('Thông tin điểm đến','Visitor info','景点介绍')}</a></li>`).join('');
+  const entries=nearby.map(([,zh,title,note,source])=>{
+   const photo=nearbyMedia17[zh],caption=photo.caption?.[lang12]||title[lang12];
+   const credit='<a href="'+esc(photo.source)+'" target="_blank" rel="noopener noreferrer">'+esc(photo.artist)+'</a> · '+
+    (photo.licenseUrl?'<a href="'+esc(photo.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(photo.license)+'</a>':esc(photo.license));
+   return `<li><div class="nearbyLead17">
+    <a class="nearbyPhoto17" href="${esc(photo.source)}" target="_blank" rel="noopener noreferrer"><img src="${esc(photo.file)}" alt="${esc(caption)}" width="96" height="76" loading="lazy" decoding="async"></a>
+    <div><strong>${esc(title[lang12])}</strong><span class="nearbyAddress17" lang="zh">${esc(photo.address)}</span></div>
+   </div><p>${esc(note[lang12])}</p>
+   <div class="nearbyLinks17"><a href="${esc(photo.map||amapUrl({zh}))}" target="_blank" rel="noopener noreferrer">${say12('Mở trên AMap','Open in AMap','高德地图')}</a>
+   <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${say12('Thông tin điểm đến','Visitor info','景点介绍')}</a></div>
+   <small class="nearbyCredit17">${photo.caption?esc(caption)+' · ':''}${credit}</small></li>`;
+  }).join('');
   return `<section>${days.length>1?'<h3>'+esc(longDate16(day))+'</h3>':''}<ul>${entries}</ul></section>`;
  }).join('');
  return `<details class="nearby17" data-fixed data-nearby="${key}"${openNearby17.has(key)?' open':''}>
