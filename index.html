@@ -2537,6 +2537,20 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
  #days9 .msPeriod p{margin:6px 0;color:var(--hint16);font-size:13px}
  #days9 :is(.msCard,.msPicker) button:focus-visible{outline:2px solid var(--blue16);outline-offset:-2px}
 }
+
+.nearby17{min-width:0;margin:0;color:var(--ink16);border:1px solid var(--line11);border-radius:12px;background:var(--wash16)}
+.nearby17 summary{padding:11px 13px;cursor:pointer;font-size:14px;font-weight:670}
+.nearby17 summary small{color:var(--hint16);font-size:12px;font-weight:500;margin-inline-start:5px}
+.nearbyStops17{padding:0 13px 12px}
+.nearbyWeek17{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.nearbyStops17 section{min-width:0}
+.nearbyStops17 h3{font-size:12px;color:var(--hint16);margin:0 0 6px}
+.nearbyStops17 ul{list-style:none;margin:0;padding:0}
+.nearbyStops17 li{padding:8px 0;border-top:1px solid var(--line11);font-size:13px;line-height:1.5}
+.nearbyStops17 li:last-child{padding-bottom:0}
+.nearbyStops17 p{margin:2px 0 5px}
+.nearbyStops17 a{color:var(--blue16);font-weight:600;margin-inline-end:12px}
+#agendaSchedule .nearby17{margin-top:12px}
 </style></head>
 <body class="bj v10 v11 v13" data-screen="overview"><img alt="Bản đồ Bắc Kinh" id="stillSource15" loading="lazy" src="./assets/jpeg-79313c9c219be5b1.jpeg">
 <div class="shell">
@@ -4490,6 +4504,55 @@ function dayPeriods(date,items){
   return {label,entries};
  });
 }
+const nearbySights17=[
+ ['tun17','北顶娘娘庙',
+  ['Miếu Bắc Đỉnh Nương Nương','Beiding Niangniang Temple','北顶娘娘庙'],
+  ['Chỉ ghé nếu bạn đã đi Thủy Lập Phương sau khi nhận phòng. Miếu thời Minh nằm cạnh khu Olympic; dành 10–15 phút xem cổng và ngoại cảnh nếu lối đi còn mở.','Only add this if you are already going to the Water Cube after check-in. Allow 10–15 minutes for the Ming-era temple exterior if the path remains open.','入住后若已到水立方，可顺路花10至15分钟看看旁边的明代庙宇外观，以现场通行为准。'],
+  'https://wwj.beijing.gov.cn/bjww/362679/362680/482911/10890992/2020111909530915922.pdf#page=2'],
+ ['lama','地坛公园南门',
+  ['Địa Đàn · cổng Nam','Temple of Earth · South Gate','地坛公园南门'],
+  ['Ở ngay phía bắc khu Ung Hòa Cung. Nếu đến sớm hơn lịch khoảng 30–40 phút, đi bộ sang xem khu đàn tế thời Minh và đường cây cổ. Nếu họp kéo dài, đi thẳng Ung Hòa Cung. Kiểm tra riêng giờ mở khu đàn tế.','Just north of Lama Temple. If you arrive 30–40 minutes early, walk over for the Ming-era altar and old trees. If the meeting runs long, go directly to Lama Temple. Check the altar enclosure hours.','位于雍和宫北侧。若提前30至40分钟到附近，可步行看明代祭坛和古树。会议延迟就直接参观雍和宫。坛区开放时间请另查。'],
+  'https://r.visitbeijing.com.cn/attraction/685'],
+ ['temple','永定门城楼',
+  ['Vĩnh Định Môn · ngoại cảnh','Yongdingmen Gate · exterior','永定门城楼 · 外观'],
+  ['Cổng thành phía nam trên trục Thiên Đàn – Tiên Nông Đàn. Dành 25–35 phút nếu buổi sáng xong sớm, hoặc chọn thay Tiên Nông Đàn nếu không vào được. Giữ đủ thời gian sang Tiền Môn.','The southern city gate on the Temple of Heaven and Xiannong Altar route. Allow 25–35 minutes if you finish early or swap it in if Xiannong is unavailable. Keep time for Qianmen.','天坛与先农坛一线的南城门。上午有余可留25至35分钟；先农坛无法进场时可替换。保留前门游览时间。'],
+  'https://english.beijing.gov.cn/travellinginbeijing/routes/202609/t20260901_4844980.html'],
+ ['qianmen','护国观音寺',
+  ['Hộ Quốc Quan Âm tự · ngoại cảnh','Huguo Guanyin Temple · exterior','护国观音寺 · 外观'],
+  ['Rẽ từ cụm Đại Sách Lan – Lưu Ly Xưởng sang ngõ Anh Đào (樱桃斜街) để xem cổng chùa thời Minh. Chừa khoảng 15–25 phút tính cả đoạn rẽ. Chỉ xem từ phố nếu khu trong đóng.','Take a short detour from Dashilan–Liulichang to Yingtao Xiejie for the Ming-era temple gate. Allow 15–25 minutes including the detour. View it from the street if closed.','从大栅栏或琉璃厂绕到樱桃斜街看明代寺门，含绕行约15至25分钟。闭馆时可从街上看外观。'],
+  'https://www.bjxch.gov.cn/xcfw/whfw/xxxq/pnidpv959820.html'],
+ ['jingshan','北海公园南门',
+  ['Bắc Hải · cầu Vĩnh An nhìn Bạch Tháp','Beihai Park · Yong’an Bridge and White Dagoba','北海公园 · 永安桥看白塔'],
+  ['Sau Cảnh Sơn, đi về phía tây sang Bắc Hải. Nếu còn 40–60 phút, chọn Bắc Hải thay cho chụp tháp góc Tây Bắc. Xem Bạch Tháp từ cầu Vĩnh An; khu tham quan bên trong thường ngừng nhận khách lúc 16:30 mùa đông.','Walk west from Jingshan to Beihai. With 40–60 minutes, choose Beihai in place of the corner tower. See the White Dagoba from Yong’an Bridge; winter last entry for courtyards is normally 16:30.','景山后向西步行去北海。若余40至60分钟，可用北海替换西北角楼，在永安桥看白塔。冬季园中景点通常16:30停止入场。'],
+  'https://english.beijing.gov.cn/specials/parktours/guidevisitors/beihaipark/index.html'],
+ ['gong','郭沫若故居',
+  ['Phố Liễu Âm & cổng nhà cũ Quách Mạt Nhược','Liuyin Street and Guo Moruo’s former residence gate','柳荫街与郭沫若故居外观'],
+  ['Nếu đến sớm trước 08:30, dạo 10–15 phút qua phố Liễu Âm và xem cổng nhà cũ ở số 18 phố Tiền Hải Tây, cạnh Phủ Hòa Thân. Nhà cũ đóng theo mùa từ 25/12. Giữ giờ rời phủ lúc 10:00 để ra sân bay.','If early before 08:30, spend 10–15 minutes on Liuyin Street and see the former residence gate at 18 Qianhai West Street near the mansion. The residence closes seasonally from December 25. Keep the 10:00 departure for the airport.','若08:30前到早了，可花10至15分钟逛柳荫街，看看恭王府旁前海西街18号故居外观。故居自12月25日起冬季闭馆。保留10:00离开王府的时间。'],
+  'https://s.visitbeijing.com.cn/attraction/118107']
+];
+const openNearby17=new Set();
+document.addEventListener('toggle',e=>{
+ const details=e.target;
+ if(!details.matches?.('.nearby17'))return;
+ if(details.open)openNearby17.add(details.dataset.nearby);
+ else openNearby17.delete(details.dataset.nearby);
+},true);
+function nearbyFor(items){
+ return nearbySights17.filter(([anchor])=>items.some(a=>a.placeId===anchor));
+}
+function nearbyDetails(days,key){
+ const options=days.filter(d=>d.nearby.length);
+ if(!options.length)return '';
+ const rows=options.map(({day,nearby})=>{
+  const entries=nearby.map(([,zh,title,note,source])=>`<li><strong>${esc(title[lang12])}</strong><p>${esc(note[lang12])}</p>
+   <a href="${esc(amapUrl({zh}))}" target="_blank" rel="noopener noreferrer">AMap</a>
+   <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${say12('Thông tin điểm đến','Visitor info','景点介绍')}</a></li>`).join('');
+  return `<section>${days.length>1?'<h3>'+esc(longDate16(day))+'</h3>':''}<ul>${entries}</ul></section>`;
+ }).join('');
+ return `<details class="nearby17" data-fixed data-nearby="${key}"${openNearby17.has(key)?' open':''}>
+ <summary>${say12('Nếu còn thời gian','If you have time','时间允许时')} <small>${say12('Ghé thêm · Không ưu tiên','Optional stops','备选景点')}</small></summary>
+ <div class="nearbyStops17${days.length>1?' nearbyWeek17':''}">${rows}</div></details>`;
+}
 let mobileScheduleDate='';
 function mobileSchedule(days,action,real){
  const chosen=days.find(d=>d.day.date===mobileScheduleDate) || days.find(d=>d.today) || (real>days.at(-1).day.date?days.at(-1):days[0]);
@@ -4505,7 +4568,7 @@ function mobileSchedule(days,action,real){
  return `<div class="msPicker" data-fixed role="group" aria-label="${say12('Chọn ngày','Choose a day','选择日期')}">${rail}</div>
  <div class="msCard" data-fixed><button type="button" class="msCover" ${action}="${chosen.day.date}">
  <img alt="" src="${esc(chosen.src)}"><span><small>${esc(dayName16(chosen.i))} · ${esc(longDate16(chosen.day))}</small><strong>${esc(chosen.title)}</strong></span>${icon('chev')}</button>
- ${chosen.recap}${blocks}</div>`;
+ ${chosen.recap}${blocks}</div>${nearbyDetails([chosen],'mobile-'+chosen.day.date)}`;
 }
 function timetable(days,action){
  const name=say12('Lịch trình','Itinerary','行程');
@@ -4520,7 +4583,7 @@ function timetable(days,action){
   }).join('');
   return `<tr><th scope="row"><i aria-hidden="true"></i>${esc(label)}</th>${cells}</tr>`;
  }).join('');
- return `<div class="ttScroll" tabindex="0" role="region" aria-label="${name}"><table aria-label="${name}" data-fixed style="min-width:${64+days.length*120}px"><colgroup><col class="ttLabel"><col span="${days.length}"></colgroup><thead><tr><td></td>${headers}</tr></thead><tbody>${rows}</tbody></table></div>`;
+ return `<div class="ttScroll" tabindex="0" role="region" aria-label="${name}"><table aria-label="${name}" data-fixed style="min-width:${64+days.length*120}px"><colgroup><col class="ttLabel"><col span="${days.length}"></colgroup><thead><tr><td></td>${headers}</tr></thead><tbody>${rows}</tbody></table></div>${nearbyDetails(days,'desktop')}`;
 }
 function renderDays10(after,real){
  const photos=chapters17.map(c=>c[3])
@@ -4534,7 +4597,7 @@ function renderDays10(after,real){
   const src=after?chapterPhoto(day.date,true):chapter&&photos[ref]?PHOTOS[photos[ref]].data:first?PHOTOS[first.placeId].data:homeSky()
   const n=items.filter(a=>a.done).length
   const recap=after ? '<small data-fixed>'+esc(note||v(n+' hoạt động hoàn thành',n+' completed',n+'项已完成'))+'</small>' : ''
-  return {day,i,title,today,src,recap,periods:dayPeriods(day.date,items)}
+  return {day,i,title,today,src,recap,periods:dayPeriods(day.date,items),nearby:nearbyFor(items)}
  })
  const action=after?'data-memo':'data-plan'
  const target=$('days9')
@@ -4700,6 +4763,7 @@ function decorateAgenda(){
   }
  })
  planNote17()
+ list.insertAdjacentHTML('beforeend',nearbyDetails([{nearby:nearbyFor(actualDay(activeDate))}],'planner-'+activeDate))
  if(!segs.length)list.insertAdjacentHTML('beforeend','<button class="sub9 wide9" data-go="routes12">Tuyến nửa ngày</button>')
 }
 function orderSheet(id){
