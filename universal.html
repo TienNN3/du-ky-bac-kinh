@@ -3,110 +3,13 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1">
- <meta name="theme-color" content="#121b25">
- <title>Universal Bắc Kinh · Vé, bản đồ và lộ trình | Du Lịch Bắc Kinh</title>
- <meta name="description" content="Chọn vé, xem bản đồ lộ trình, giờ dự kiến, chỗ ăn và cách đi DiDi cho một ngày ở Universal Studios Bắc Kinh.">
- <meta property="og:title" content="Universal Bắc Kinh · Vé, bản đồ và lộ trình">
- <link rel="stylesheet" href="./universal.css">
- <link rel="preload" as="image" href="./assets/ubr-hogwarts.webp">
- <script src="./universal.js" defer></script>
+ <title>Universal Bắc Kinh | Du Lịch Bắc Kinh</title>
+ <noscript><meta http-equiv="refresh" content="0;url=./?guide=universal"></noscript>
+ <script>
+  const section = location.hash.slice(1);
+  const anchor = section ? '#ubr-' + section.replace(/^ubr-/, '') : '';
+  location.replace('./?guide=universal' + anchor);
+ </script>
 </head>
-<body>
- <a class="skip" href="#main">Đến nội dung</a>
- <header class="top"><div class="wrap top-inner">
-  <a class="back" href="./?guide=universal"><span aria-hidden="true">←</span> Du Lịch Bắc Kinh</a>
-  <span class="top-place">Universal Studios Beijing</span>
- </div></header>
- <main id="main">
-  <section class="hero" aria-labelledby="page-title">
-   <img class="hero-photo" src="./assets/ubr-hogwarts.webp" alt="Lâu đài Hogwarts lên đèn tại Universal Bắc Kinh trong một buổi diễn trước đây" width="1280" height="853" fetchpriority="high">
-   <div class="wrap hero-inner">
-    <p class="hero-date"><time datetime="2027-01-01">Thứ Sáu · 01.01.2027</time></p>
-    <h1 id="page-title">Universal<br><em>Bắc Kinh</em></h1>
-    <p class="hero-summary">Từ Jurassic lúc mở cổng đến Hogwarts lên đèn, đi một vòng qua các khu và ăn ngay trên đường.</p>
-    <div class="hero-actions"><a class="button primary" href="#ban-do">Xem bản đồ lộ trình <span aria-hidden="true">↘</span></a><a class="button ghost" href="#ve">Chọn vé</a></div>
-   </div>
-   <a class="hero-credit" href="https://commons.wikimedia.org/wiki/File:The_Nighttime_Magic_at_the_Hogwarts_Castle,_Universal_Beijing_Resort,_Oct_2021.jpg" target="_blank" rel="noopener noreferrer">Ảnh Hogwarts · SSYoung</a>
-  </section>
-  <nav class="jump" aria-label="Nội dung hướng dẫn"><div class="wrap jump-inner">
-   <a href="#ban-do">Bản đồ</a><a href="#lich">Lịch đi</a><a href="#an-uong">Ăn uống</a><a href="#ve">Vé &amp; Express</a><a href="#didi">DiDi</a>
-  </div></nav>
-
-  <section class="wrap section" id="ban-do" aria-labelledby="map-title">
-   <div class="section-head"><div><h2 id="map-title">Bản đồ lộ trình</h2><p>Bấm một khu để xem ảnh, trò ưu tiên và bước tiếp theo.</p></div>
-    <a class="text-link" href="https://www.universalbeijingresort.com/en/map" target="_blank" rel="noopener noreferrer">Bản đồ chính thức ↗</a>
-   </div>
-   <div class="route-layout">
-    <div class="map-card">
-     <div class="map-stage" id="route-map" aria-label="Sơ đồ thứ tự ghé các khu Universal">
-      <canvas id="route-lines" aria-hidden="true"></canvas>
-      <div class="map-center" aria-hidden="true">Universal<br><small>Thứ tự ghé</small></div>
-      <div id="map-markers" role="group" aria-label="Chọn một khu"></div>
-     </div>
-     <p class="map-note"><span class="optional-line" aria-hidden="true"></span> Nét đứt qua điểm tùy chọn. Sơ đồ không theo tỷ lệ.</p>
-    </div>
-    <article class="map-inspector" id="map-inspector" aria-live="polite"></article>
-   </div>
-  </section>
-
-  <section class="wrap section" id="lich" aria-labelledby="day-title">
-   <div class="section-head"><div><h2 id="day-title">Đi từ sáng tới tối</h2><p>Khung dự kiến theo giờ Bắc Kinh, với giả định công viên mở lúc 09:00.</p></div>
-    <a class="text-link" href="https://www.universalbeijingresort.com/en/park-schedule" target="_blank" rel="noopener noreferrer">Giờ mở &amp; suất diễn ↗</a>
-   </div>
-   <div class="key-decision"><strong>Ngay khi qua an ninh</strong><p>Mở app xem Jurassic và giờ Hogwarts. Nếu Jurassic chờ khoảng 30 phút trở xuống, đi hàng thường và giữ các lượt Express đã chọn cho AllSpark hoặc Harry Potter. Nếu hàng đã dài, đổi thứ tự khi quyền lợi vé cho phép.</p></div>
-   <div class="timeline" id="timeline"></div>
-   <details class="disclosure"><summary>Nếu ngày hôm đó quá đông hoặc quá lạnh</summary>
-    <p>Giữ Jurassic World Adventure, AllSpark, Forbidden Journey và một suất Hogwarts nếu có. WaterWorld, Flyers, Decepticoaster, Hippogriff và Minion là các điểm linh hoạt. Ưu tiên trò trong nhà khi lạnh, và về thẳng CityWalk nếu công viên đóng sớm hoặc show đổi giờ.</p>
-    <a class="text-link" href="https://www.universalbeijingresort.com/en/app-miniprogram-download" target="_blank" rel="noopener noreferrer">App / mini-program Universal ↗</a>
-   </details>
-  </section>
-
-  <section class="food-band" id="an-uong" aria-labelledby="food-title"><div class="wrap section">
-   <div class="section-head"><div><h2 id="food-title">Ăn ngay trên tuyến</h2><p>Một bữa trưa trong nhà, một chỗ nghỉ chiều và một điểm ăn tối cạnh lối ra.</p></div></div>
-   <div class="food-grid" id="food-grid"></div>
-  </div></section>
-
-  <section class="wrap section" id="ve" aria-labelledby="ticket-title">
-   <div class="section-head"><div><h2 id="ticket-title">Chọn vé cho hai người</h2><p>Chọn đúng ngày <strong>01/01/2027</strong>. Giá combo và suất còn xem tại bước thanh toán.</p></div>
-    <a class="text-link" href="https://www.universalbeijingresort.com/en/tickets-offers" target="_blank" rel="noopener noreferrer">Vé chính thức ↗</a>
-   </div>
-   <div class="ticket-grid">
-    <article class="ticket"><h3>Vé ngày</h3><p class="ticket-stat">¥583<span> tham khảo / người</span></p>
-     <p>Hợp nếu hai bạn ưu tiên ảnh, show và linh hoạt bỏ trò khi hàng dài. Hai vé vào cổng khoảng <strong>¥1.166</strong>.</p>
-     <a class="text-link" href="https://www.eastchinatrip.com/china-attraction-tickets/beijing/universal-beijing-resort-tickets/" target="_blank" rel="noopener noreferrer">Giá theo ngày từ nguồn tổng hợp ↗</a></article>
-    <article class="ticket recommended"><span class="badge">Gợi ý cho chuyến này</span><h3>Vé ngày + Express Set 3</h3><p class="ticket-stat">2 + 1<span> lượt ưu tiên</span></p>
-     <p>Chọn 2 trong 3 trò nhóm chính và 1 trong 6 nhóm còn lại. Ưu tiên Forbidden Journey + AllSpark nếu Jurassic có thể đi hàng thường, hoặc Jurassic + Forbidden Journey nếu gói cho phép và bạn muốn ưu tiên Jurassic. Lượt còn lại chọn Minion Mayhem nếu có. Kiểm tra lúc nào được chốt trò.</p>
-     <a class="text-link" href="https://www.universalbeijingresort.com/en/TKT%2BUEP" target="_blank" rel="noopener noreferrer">Quyền lợi Set 3 ↗</a></article>
-    <article class="ticket"><h3>Set 5 hoặc gói 14</h3><p class="ticket-stat">5 / 14<span> trải nghiệm</span></p>
-     <p>Set 5 vẫn là 2/3 ở nhóm chính, thêm 3/6 nhóm còn lại. So gói 14 nếu bạn muốn dùng Express cho cả ba trò lớn hoặc chơi nhiều coaster.</p>
-     <a class="text-link" href="https://www.universalbeijingresort.com/en/TKT%2BUEP" target="_blank" rel="noopener noreferrer">So sánh các gói ↗</a></article>
-   </div>
-   <p class="ticket-note"><strong>Trước khi thanh toán</strong> · Express bán riêng là lượt ưu tiên. Combo cần ghi có <b>One-Day Dated Ticket</b>. Đối chiếu tên hộ chiếu, danh sách trò và điều kiện hoàn/đổi. Mang hộ chiếu gốc và lưu voucher offline. <a href="https://www.universalbeijingresort.com/en/trade_partners" target="_blank" rel="noopener noreferrer">Kênh bán được ủy quyền ↗</a></p>
-   <div class="budget">
-    <div><h3>So giá checkout</h3><p>Mức tính cho 2 người, riêng tiền vé.</p></div>
-    <label>Vé thường / người (CNY)<input id="price-base" type="number" min="0" step="0.01" inputmode="decimal" value="583"></label>
-    <label>Vé + Express / người (CNY)<input id="price-pack" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Nhập giá combo"></label>
-    <output id="price-total" aria-live="polite"></output>
-   </div>
-   <details class="disclosure"><summary>Điều kiện hoàn vé ngày</summary><p>Theo điều khoản Universal cho vé ngày tiêu chuẩn mua trực tiếp: trước 00:00 ngày 30/12 hoàn miễn phí; từ đó đến hết 31/12 phí ¥80/vé; từ 00:00 ngày 01/01 không hoàn. Giờ Bắc Kinh. Đọc riêng điều kiện của combo, Express và đại lý khi đặt. <a href="https://www.universalbeijingresort.com/en/content/tc" target="_blank" rel="noopener noreferrer">Điều khoản chính thức ↗</a></p></details>
-  </section>
-
-  <section class="wrap section" id="didi" aria-labelledby="travel-title">
-   <div class="section-head"><div><h2 id="travel-title">DiDi từ khách sạn</h2><p>PALACE HOTELS → khu đón trả xe công nghệ → đi bộ đến an ninh CityWalk.</p></div></div>
-   <div class="travel-grid">
-    <article><h3><time>06:45</time> · Rời khách sạn</h3><p>Mốc dự kiến nếu công viên mở 09:00. Nhắm có mặt khu an ninh khoảng 08:00–08:15 và chừa thời gian đi bộ. Đi sớm hơn nếu DiDi báo đường đông.</p></article>
-    <article><h3>Điểm xuống và đón về</h3><p class="zh" lang="zh">北京环球度假区网约车上下客区</p><p>Chọn điểm hợp lệ trong app và đối chiếu vị trí xe trước khi ra khỏi CityWalk.</p>
-     <a class="text-link" href="https://uri.amap.com/search?keyword=%E5%8C%97%E4%BA%AC%E7%8E%AF%E7%90%83%E5%BA%A6%E5%81%87%E5%8C%BA%E7%BD%91%E7%BA%A6%E8%BD%A6%E4%B8%8A%E4%B8%8B%E5%AE%A2%E5%8C%BA&amp;city=%E5%8C%97%E4%BA%AC&amp;view=map&amp;callnative=1" target="_blank" rel="noopener noreferrer">Mở điểm đón trả trên AMap ↗</a></article>
-   </div>
-   <p class="travel-foot"><a href="https://www.universalbeijingresort.com/en/news/333.html" target="_blank" rel="noopener noreferrer">Hướng dẫn đón trả của Universal ↗</a> · <a href="https://www.universalbeijingresort.com/en/app-miniprogram-download" target="_blank" rel="noopener noreferrer">App xem hàng chờ và suất diễn ↗</a></p>
-  </section>
- </main>
- <footer class="footer"><div class="wrap">
-  <details><summary>Nguồn thông tin và ảnh</summary>
-   <p><a href="https://www.universalbeijingresort.com/en/itinerary/young-adult" target="_blank" rel="noopener noreferrer">Các khu và lộ trình tham khảo của Universal</a> · <a href="https://www.universalbeijingresort.com/en/price-calendar" target="_blank" rel="noopener noreferrer">Lịch giá chính thức</a> · <a href="https://www.universalbeijingresort.com/en/park-schedule" target="_blank" rel="noopener noreferrer">Giờ công viên</a> · <a href="https://english.bjtzh.gov.cn/english/news_center/news/list/2026112311051162030/index.shtml" target="_blank" rel="noopener noreferrer">Mùa lễ hội 20/11–03/01</a> · <a href="https://www.universalbeijingresort.com/en/node/786" target="_blank" rel="noopener noreferrer">Show Hogwarts</a></p>
-   <div id="image-credits"></div>
-  </details>
-  <a class="back" href="./?guide=universal"><span aria-hidden="true">←</span> Về Khám phá</a>
- </div></footer>
-</body>
+<body><a href="./?guide=universal">Mở tab Universal trong Du Ký</a></body>
 </html>
