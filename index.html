@@ -2558,28 +2558,7 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
 .ubrGuideButton{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;text-align:left;min-height:42px}
 .ubrGuideButton .icon{width:17px;height:17px;flex:none}
 .ubrGuideButton .icon:last-child{margin-inline-start:auto}
-.ubrGuide{line-height:1.53;color:var(--ink16)}
-.ubrGuide h3{margin:20px 0 8px}
-.ubrGuide p{margin:8px 0;font-size:14px}
-.ubrGuide a{color:var(--blue16);text-decoration:underline;text-underline-offset:2px}
-.ubrHero{display:grid;grid-template-columns:135px minmax(0,1fr);gap:13px;align-items:center;background:var(--wash16);border-radius:13px;padding:12px}
-.ubrHero img{width:100%;height:115px;object-fit:cover;border-radius:9px}
-.ubrHero p:first-child{margin-top:0}
-.ubrHero small{color:var(--hint16);font-size:11px}
-.ubrLinks{display:flex;flex-wrap:wrap;gap:8px 13px;margin:13px 0;font-size:13px}
-.ubrOptions{margin:0}
-.ubrOptions>div,.ubrRoute li{border-top:1px solid var(--line11);padding:9px 0}
-.ubrOptions dt,.ubrRoute b{font-weight:700}
-.ubrOptions dd,.ubrRoute li span{margin:3px 0 0;font-size:14px}
-.ubrRoute{margin:0;padding-inline-start:21px}
-.ubrRoute li>span{display:block}
-.ubrExtra{margin:9px 0;padding:10px 12px;border:1px solid var(--line11);border-radius:9px}
-.ubrExtra summary{font-weight:630;cursor:pointer}
-.ubrBudget{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:8px}
-.ubrBudget output{grid-column:1/-1;font-weight:650}
-@media(max-width:450px){.ubrHero{grid-template-columns:82px minmax(0,1fr);gap:9px;padding:9px}.ubrHero img{height:100px}}
 #exploreUniversalGuide{color:var(--blue16)}
-.ubrLinks .link9{min-height:0;padding:0;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:560px){#exploreUniversalGuide{grid-column:1/-1}}
 </style></head>
 <body class="bj v10 v11 v13" data-screen="overview"><img alt="Bản đồ Bắc Kinh" id="stillSource15" loading="lazy" src="./assets/jpeg-79313c9c219be5b1.jpeg">
@@ -4132,8 +4111,8 @@ const discover=document.querySelector('.explore-hero');
 
 document.querySelectorAll('.explore-stat').forEach((el,i)=>{el.tabIndex=0;el.role='button';el.onclick=()=>{stack9=-1;catalogTab='all';$('exploreArea').value=$('exploreAccess').value='all';$('exploreSearch').value='';$('exploreStatus').value=['all','must','saved'][i];nearbyOnly=false;$('nearbyToggle').textContent='Gần tôi';$('nearbyToggle').setAttribute('aria-pressed','false');visiblePlaces=10;renderExplore();filterLabel();controls.classList.remove('expanded');filterLabel();controls.scrollIntoView({block:'start'})};el.onkeydown=e=>{if(e.key==='Enter')el.click()}});
 const beforeDetail=catalogDetails;
-catalogDetails=function(id,scheduledActivity,showPlace=false){
- if(id==='universal17'&&!showPlace){showUniversalGuide();return;}
+catalogDetails=function(id,scheduledActivity){
+ if(id==='universal17'){showUniversalGuide();return;}
  beforeDetail(id,scheduledActivity);const p=catalogById(id);if(!p)return;
  $('dialogBody').querySelector('h3').insertAdjacentHTML('beforeend',' <button class="btn xs" id="copyName">Chép tên</button>');
  $('copyName').insertAdjacentHTML('afterend',' <button class="btn xs" data-large="'+p.id+'">Chữ lớn</button>')
@@ -4832,64 +4811,11 @@ function upgrade17(s){
  s.itinerary17=true
  return s
 }
-const universalLinks={
- tickets:'https://www.universalbeijingresort.com/en/tickets-offers',
- prices:'https://www.universalbeijingresort.com/en/price-calendar',
- express:'https://www.universalbeijingresort.com/en/TKT%2BUEP',
- terms:'https://www.universalbeijingresort.com/en/content/tc',
- schedule:'https://www.universalbeijingresort.com/en/park-schedule',
- app:'https://www.universalbeijingresort.com/en/app-miniprogram-download',
- map:'https://www.universalbeijingresort.com/en/map',
- ride:'https://www.universalbeijingresort.com/en/news/333.html',
- winter:'https://english.bjtzh.gov.cn/english/news_center/news/list/2026112311051162030/index.shtml',
- reference:'https://www.eastchinatrip.com/china-attraction-tickets/beijing/universal-beijing-resort-tickets/',
- partners:'https://www.universalbeijingresort.com/en/trade_partners'
-};
 function universalGuideButton(){
  return `<button class="sub9 ubrGuideButton" type="button" data-go="universal">${icon('tickets')}${say12('Universal · Vé & lộ trình','Universal · Tickets & route','环球影城 · 门票与路线')}${icon('chev')}</button>`;
 }
 function showUniversalGuide(){
- const link=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
- const u=universalLinks;
- modal('Universal Bắc Kinh · 01/01/2027',`<div class="ubrGuide" data-fixed lang="vi">
-  <div class="ubrHero"><img src="${esc(PHOTOS.universal17.data)}" alt="Quả địa cầu tại Universal Bắc Kinh"><div>
-   <p><b>Cho hai người đi một ngày</b></p>
-   <p>Chọn vé đúng <b>thứ Sáu, 01/01/2027</b>. Nếu hai bạn muốn chơi các trò lớn và giá combo phù hợp, mình chọn <b>One-Day Dated Ticket + Express Set 3</b> mỗi người.</p>
-   <small>${origin13(PHOTOS.universal17)}</small></div></div>
-  <div class="ubrLinks">${link(u.tickets,'Vé chính thức')}${link(u.app,'App / mini-program')}${link(u.schedule,'Giờ mở & suất diễn')}${link(u.map,'Bản đồ công viên')}<button class="link9" type="button" data-go="universalPlace">Thông tin địa điểm</button></div>
-  <section><h3>Mua vé nào?</h3>
-   <dl class="ubrOptions">
-    <div><dt>Vé ngày</dt><dd>Chọn nếu chủ yếu dạo, chụp ảnh, xem show và sẵn sàng bỏ bớt trò khi đông. Bảng giá tổng hợp ghi <b>¥583/người</b> ngày 01/01, tức <b>¥1.166 cho hai người</b> chỉ tính vé vào cổng. Đối chiếu giá và suất còn ở bước thanh toán. ${link(u.reference,'Giá tham khảo')}, ${link(u.prices,'lịch giá chính thức')}.</dd></div>
-    <div><dt>Vé ngày + Express Set 3</dt><dd>Chọn <b>2 trong 3</b> trò nhóm chính và <b>1 trong 6</b> nhóm còn lại. Ưu tiên <b>Forbidden Journey + Battle for the AllSpark</b> nếu cả hai có trong nhóm chính lúc mua, rồi đi hàng thường ở Jurassic ngay khi mở cửa. Nếu Jurassic đã đông, chọn Jurassic + Forbidden Journey nếu gói cho phép. Lượt còn lại ưu tiên Minion Mayhem nếu có trong danh sách. Kiểm tra có được chọn sau khi mua, và Decepticoaster có trong gói thực tế hay không.</dd></div>
-    <div><dt>Set 5 hoặc gói 14 trải nghiệm</dt><dd>Set 5 vẫn chỉ chọn <b>2/3</b> ở nhóm chính, thêm <b>3/6</b> ở nhóm còn lại. Chỉ nâng nếu biết sẽ dùng hai lượt thêm. So sánh gói 14 nếu muốn cả ba trò lớn hoặc nhiều coaster. ${link(u.express,'Quyền lợi các gói chính thức')}.</dd></div>
-   </dl>
-   <p><b>Kiểm tra dòng sản phẩm trước khi trả tiền.</b> Express bán riêng chỉ là lượt ưu tiên. Combo phải ghi có <b>One-Day Dated Ticket</b>; mỗi người dùng vé và Express gắn với giấy tờ của mình. Mang hộ chiếu gốc và lưu voucher offline. Khi so với Klook hoặc Trip.com, đối chiếu ngày, quyền lợi và điều kiện hoàn đổi. ${link(u.partners,'Kênh bán được ủy quyền')}.</p>
-   <details class="ubrExtra"><summary>Điều kiện hoàn vé ngày</summary><p>Với vé ngày tiêu chuẩn mua theo điều kiện trực tiếp của Universal: trước 00:00 ngày <b>30/12</b> hoàn miễn phí; từ 00:00 ngày 30/12 đến hết 31/12 phí <b>¥80/vé</b>; từ 00:00 ngày 01/01 không hoàn theo điều khoản công bố. Giờ Bắc Kinh. Combo, Express và vé qua đại lý cần đọc điều khoản riêng. ${link(u.terms,'Điều khoản Universal')}.</p></details>
-   <details class="ubrExtra"><summary>Tính tiền vé cho hai người theo giá checkout</summary><div class="ubrBudget">
-    <label>Vé thường / người (CNY)<input id="ubrBasePrice" class="field" type="number" min="0" step="0.01" value="583"></label>
-    <label>Combo gồm vé + Express / người (CNY)<input id="ubrPackPrice" class="field" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Nhập giá checkout"></label>
-    <output id="ubrBudgetTotal" aria-live="polite"></output>
-   </div></details>
-  </section>
-  <section><h3>Đi theo vòng công viên</h3>
-   <p>Khung dưới đây dựa trên giả định mở lúc <b>09:00</b>, theo giờ Bắc Kinh. Giờ mở cửa, show và trạng thái trò cho 01/01 cần xem trong app chính thức.</p>
-   <ol class="ubrRoute">
-    <li><b>Trước giờ mở cửa · PALACE HOTELS → CityWalk</b><span>Dự kiến đi DiDi lúc <b>06:45</b>, nhắm tới an ninh khoảng <b>08:00–08:15</b> nếu mở 09:00. Dùng điểm đón trả <span lang="zh">北京环球度假区网约车上下客区</span>. Giờ về đặt xe tại điểm app chỉ định. ${link(amapUrl({zh:'北京环球度假区网约车上下客区'}),'Mở điểm DiDi trên AMap')} · ${link(u.ride,'Hướng dẫn đón trả xe')}.</span></li>
-    <li><b>Sáng · Jurassic World → Transformers</b><span>Jurassic World Adventure trước khi hàng thường dài, rồi Battle for the AllSpark. Flyers và Decepticoaster dành cho lúc còn dư giờ và trò đang mở.</span></li>
-    <li><b>Trưa · Kung Fu Panda</b><span>Ăn ở ${link('https://www.universalbeijingresort.com/en/restaurant/mr-pings-noodle-house','Mr. Ping’s Noodle House')}; chơi Journey of the Dragon Warrior nếu chờ hợp lý. Ghé WaterWorld nếu app có suất vừa khớp tuyến.</span></li>
-    <li><b>Chiều · Harry Potter → Minion Land</b><span>Forbidden Journey, Hogsmeade và ảnh Hogwarts. Ăn hoặc nghỉ tại ${link('https://www.universalbeijingresort.com/en/restaurant/three-broomstickstm','Three Broomsticks')} nếu muốn. Chuyển sang Minion Mayhem nếu chưa sát suất Hogwarts.</span></li>
-    <li><b>Tối · Hogwarts → Hollywood → CityWalk</b><span>Ưu tiên suất ánh sáng Hogwarts phù hợp đầu tối, rồi xem cây thông và Santa’s Village trên đường ra. Chương trình mùa đông công bố đến <b>03/01/2027</b>. Ăn tối ở CityWalk và đặt DiDi về. ${link(u.winter,'Thông tin lễ hội')}.</span></li>
-   </ol>
-   <p><b>Khi đông hoặc lạnh:</b> giữ Jurassic, AllSpark, Forbidden Journey và một show tối. Bỏ coaster phụ khi hàng chờ dài, chọn trò trong nhà và đặt báo thức cho suất Hogwarts theo app. Chuẩn bị áo ấm, giày đi bộ và pin dự phòng.</p>
-  </section>
- </div>`);
- const base=$('ubrBasePrice'),pack=$('ubrPackPrice'),total=$('ubrBudgetTotal');
- function updateBudget(){
-  const ticket=base.valueAsNumber,combo=pack.valueAsNumber;
-  total.textContent=[Number.isFinite(ticket)&&ticket>=0?'Hai vé thường '+money(ticket*2):'',
-   Number.isFinite(combo)&&combo>=0?'Hai combo '+money(combo*2):''].filter(Boolean).join(' · ');
- }
- base.oninput=pack.oninput=updateBudget;updateBudget();
+ location.assign('./universal.html');
 }
 
 function planNote17(){
@@ -4981,7 +4907,7 @@ const actions9={menu,saved11:()=>{
  $('exploreSearch').value='';$('exploreAccess').value=$('exploreArea').value='all'
  $('exploreStatus').value='saved';$('nearbyToggle').setAttribute('aria-pressed','false');$('nearbyToggle').textContent='Gần tôi'
  controls.classList.remove('expanded');$('showFilters').setAttribute('aria-expanded','false');filterLabel();openView('explore',true)
-},universal:showUniversalGuide,universalPlace:()=>catalogDetails('universal17',undefined,true),add10:addSheet10,cover:coverPicker,phases,flight:()=>flights(),hotel:showHotel,hotelpay:hotelCharge,taxi:showTaxi,docs:()=>{
+},universal:showUniversalGuide,add10:addSheet10,cover:coverPicker,phases,flight:()=>flights(),hotel:showHotel,hotelpay:hotelCharge,taxi:showTaxi,docs:()=>{
  collection(true);$('dialogBody').insertAdjacentHTML('afterbegin',bannerStay())
 },check:checklist,proposal:()=>sample(0,true),journal:()=>journal(activeDate),collection:showAlbum,letter:()=>postEditor(),settings,backup,
 notes:()=>{openView('overview');$('notesSection').hidden=false;$('notesSection').scrollIntoView({block:'center',behavior:motionOK()?'smooth':'instant'});$('tripNotes').focus({preventScroll:true})},
