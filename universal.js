@@ -73,7 +73,7 @@
       id: 'citywalk', label: 'CityWalk', title: 'CityWalk & cổng vào', image: 'citywalk',
       x: 13, y: 67, time: '08:00–08:15', stage: 'Trước giờ mở', tag: 'An ninh',
       details: 'Đi DiDi từ khách sạn khoảng 06:45. Từ điểm trả xe, đi bộ đến an ninh CityWalk, chuẩn bị hộ chiếu và mở app xem hàng chờ, suất diễn.',
-      next: 'Qua cổng, xem hàng Jurassic World Adventure trước khi dùng Express.'
+      next: 'Qua cổng, xem thời gian chờ Jurassic World Adventure trong app.'
     },
     {
       id: 'jurassic', label: 'Jurassic', title: 'Jurassic World Isla Nublar', image: 'jurassic',
@@ -84,36 +84,30 @@
     {
       id: 'transformers', label: 'Transformers', title: 'Transformers Metrobase', image: 'transformers',
       x: 32, y: 17, time: '10:15–11:35', stage: 'Sáng', tag: 'Ưu tiên',
-      details: 'Dùng lượt Express đã chọn cho Battle for the AllSpark. Nếu còn giờ, xem Decepticoaster có mở và hợp với hai bạn không.',
+      details: 'Chơi Battle for the AllSpark, chọn theo hàng chờ thực tế. Nếu còn giờ, xem Decepticoaster có mở và hợp với hai bạn không.',
       next: 'Sang Kung Fu Panda ăn trưa sớm cho đỡ mất thời gian xếp hàng.'
     },
     {
       id: 'panda', label: 'Kung Fu Panda', title: 'Kung Fu Panda Land of Awesomeness', image: 'panda',
-      x: 60, y: 17, time: '11:40–13:00', stage: 'Trưa', tag: 'Ăn trưa',
+      x: 63, y: 17, time: '11:40–13:00', stage: 'Trưa', tag: 'Ăn trưa',
       details: 'Ăn mì hoặc cơm ở Mr. Ping’s Noodle House trong khu có mái che. Thêm Journey of the Dragon Warrior nếu hàng chờ vừa phải.',
-      next: 'Xem app có suất WaterWorld phù hợp. Nếu không, qua thẳng khu Harry Potter.'
-    },
-    {
-      id: 'waterworld', label: 'WaterWorld', title: 'WaterWorld', optional: true,
-      x: 85, y: 33, time: 'Khoảng 13:00', stage: 'Đầu chiều', tag: 'Nếu hợp suất',
-      details: 'Show hành động ngoài trời. Chỉ ghé nếu app có suất phù hợp và vẫn còn đủ thời gian cho Forbidden Journey. Trời lạnh, chọn ghế khô theo biển chỉ dẫn tại chỗ.',
-      next: 'Sang Hogsmeade sau show.'
+      next: 'Qua khu Harry Potter sau bữa trưa, xem hàng chờ và giờ chiếu Hogwarts trong app.'
     },
     {
       id: 'harry', label: 'Harry Potter', title: 'Harry Potter & Hogsmeade', image: 'harry',
-      x: 85, y: 61, time: '14:00–16:15', stage: 'Chiều', tag: 'Ưu tiên',
-      details: 'Dùng Express cho Forbidden Journey nếu đã chọn, rồi chụp Hogwarts và đi dạo Hogsmeade. Nghỉ ở Three Broomsticks nếu muốn uống Butterbeer hoặc ăn thêm.',
+      x: 85, y: 49, time: '14:00–16:15', stage: 'Chiều', tag: 'Ưu tiên',
+      details: 'Chơi Forbidden Journey, rồi chụp Hogwarts và đi dạo Hogsmeade. Nghỉ ở Three Broomsticks nếu muốn uống Butterbeer hoặc ăn thêm.',
       next: 'Kiểm tra suất Hogwarts. Nếu suất đã gần, ở lại Hogsmeade và bỏ vòng Minion.'
     },
     {
       id: 'minion', label: 'Minion Land', title: 'Minion Land', image: 'minion', optional: true,
-      x: 62, y: 79, time: '16:15–17:15', stage: 'Cuối chiều', tag: 'Nếu còn giờ',
-      details: 'Chơi Despicable Me Minion Mayhem nếu hàng chờ hợp lý hoặc gói Express có lượt cho trò này. Chừa đủ thời gian quay về Hogwarts trước suất.',
+      x: 70, y: 79, time: '16:15–17:15', stage: 'Cuối chiều', tag: 'Nếu còn giờ',
+      details: 'Chơi Despicable Me Minion Mayhem nếu hàng chờ hợp lý. Chừa đủ thời gian quay về Hogwarts trước suất.',
       next: 'Quay lại Hogwarts theo giờ trong app, hoặc ra Hollywood nếu hôm đó không có show.'
     },
     {
       id: 'night', label: 'Hogwarts tối', title: 'Hogwarts lên đèn → CityWalk', image: 'hogwarts',
-      x: 36, y: 79, time: 'Theo suất trong app', stage: 'Tối', tag: 'Show & ăn tối',
+      x: 39, y: 79, time: 'Theo suất trong app', stage: 'Tối', tag: 'Show & ăn tối',
       details: 'Chọn suất ánh sáng Hogwarts đầu tối nếu có. Đi qua Hollywood xem cây thông và Santa’s Village nếu đang mở, rồi ăn tối ở CityWalk và đặt DiDi về.',
       next: 'Ra khu đón xe app chỉ định. Đối chiếu vị trí tài xế và biển số trước khi rời CityWalk.'
     }
@@ -122,7 +116,7 @@
   const food = [
     {
       title: 'Mr. Ping’s Noodle House', when: '11:40 · Kung Fu Panda', image: 'panda',
-      details: 'Mì hoặc cơm nóng cho bữa trưa. Hợp để nghỉ trong nhà rồi đi tiếp sang WaterWorld hoặc Hogsmeade.',
+      details: 'Mì hoặc cơm nóng cho bữa trưa. Hợp để nghỉ trong nhà rồi đi tiếp sang Hogsmeade.',
       url: 'https://www.universalbeijingresort.com/en/restaurant/mr-pings-noodle-house', link: 'Xem nhà hàng'
     },
     {
@@ -152,7 +146,7 @@
       button.setAttribute('aria-pressed', String(i === index));
     });
     inspector.innerHTML = `
-      ${stop.image ? photo(stop.image) : '<div class="ubr-inspector-placeholder" aria-hidden="true">WaterWorld</div>'}
+      ${photo(stop.image)}
       <div class="ubr-inspector-body">
         <div class="ubr-meta">Điểm ${index + 1} · ${stop.stage} · ${stop.time}</div>
         <h3>${stop.title}</h3>
@@ -219,7 +213,7 @@
 
   document.querySelector('#ubr-timeline').innerHTML = stops.map((stop, index) => `
     <article id="ubr-stop-${stop.id}" class="ubr-timeline-item">
-      ${stop.image ? photo(stop.image) : '<div class="ubr-timeline-placeholder" aria-hidden="true">Show<br>ngoài trời</div>'}
+      ${photo(stop.image)}
       <div>
         <div class="ubr-meta"><span>${index + 1} · ${stop.time}</span><b class="ubr-tag">${stop.tag}</b></div>
         <h3>${stop.title}</h3>
@@ -247,9 +241,9 @@
     const price = base.valueAsNumber;
     const combo = pack.valueAsNumber;
     const amounts = [];
-    if (price >= 0) amounts.push(`Hai vé thường ¥${format.format(2 * price)}`);
-    if (combo >= 0) amounts.push(`Hai combo ¥${format.format(2 * combo)}`);
-    if (price >= 0 && combo >= price) amounts.push(`Thêm ¥${format.format(2 * (combo - price))} cho Express`);
+    if (price >= 0) amounts.push(`Hai vé thường ${format.format(2 * price)}₫`);
+    if (combo >= 0) amounts.push(`Hai combo ${format.format(2 * combo)}₫`);
+    if (price >= 0 && combo >= price) amounts.push(`Thêm ${format.format(2 * (combo - price))}₫ cho Express`);
     total.textContent = amounts.join(' · ');
   }
   base.addEventListener('input', updateTotal);

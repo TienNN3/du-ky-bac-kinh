@@ -44,9 +44,7 @@
 .ubr-map-note{color:var(--ubr-muted);font-size:.73rem;margin:0;padding:11px 14px}
 .ubr-optional-line{display:inline-block;vertical-align:middle;width:20px;margin-right:4px;border-top:2px dashed #478b78}
 .ubr-map-inspector{display:flex;flex-direction:column}
-.ubr-map-inspector img,.ubr-inspector-placeholder{width:100%;height:clamp(143px,16vw,189px);object-fit:cover}
-.ubr-inspector-placeholder,.ubr-timeline-placeholder{display:grid;place-items:center;text-align:center;color:#254b47;background:repeating-radial-gradient(ellipse at bottom,#e7f0e8 0 18px,#cedfd7 19px 20px,#e7f0e8 21px 38px);font:700 1.4rem Lora,Georgia,serif}
-.ubr-timeline-placeholder{font:600 .72rem/1.27 Be Vietnam Pro,system-ui,sans-serif;border-radius:9px;align-content:center}
+.ubr-map-inspector img{width:100%;height:clamp(143px,16vw,189px);object-fit:cover}
 .ubr-inspector-body{padding:15px 17px;flex:1}
 .ubr-inspector-body h3,.ubr-timeline-item h3,.ubr-food-card h3{font-size:1.06rem;line-height:1.3;margin:5px 0 6px}
 .ubr-inspector-body p,.ubr-timeline-item p,.ubr-food-card p,.ubr-ticket p,.ubr-travel-grid p{margin:0 0 10px;font-size:.87rem;color:var(--ubr-muted)}
@@ -110,7 +108,7 @@
  .ubr-section-head>.ubr-text-link{display:inline-block;margin-top:6px}
  .ubr-route-layout,.ubr-timeline,.ubr-ticket-grid,.ubr-travel-grid{grid-template-columns:minmax(0,1fr)}
  .ubr-map-stage{aspect-ratio:1.25}
- .ubr-map-inspector img,.ubr-inspector-placeholder{height:155px}
+ .ubr-map-inspector img{height:155px}
  .ubr-food-grid{grid-template-columns:minmax(0,1fr)}
  .ubr-food-card{display:grid;grid-template-columns:minmax(84px,30%) minmax(0,1fr)}
  .ubr-food-card img{height:100%;min-height:125px}
