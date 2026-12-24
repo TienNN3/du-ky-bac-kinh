@@ -2565,9 +2565,17 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
 .banquet-inner p{margin:0 0 9px}
 .banquet-note,.banquet-address{color:var(--sub);font-size:13px}
 .banquet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.banquet-grid article{min-width:0;padding:12px;border:1px solid var(--edge);border-radius:11px}
+.banquet-grid article{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--edge);border-radius:11px}
+.banquet-photo{margin:0}
+.banquet-photo>a{display:block;background:#1d1715}
+.banquet-photo>a:focus-visible{outline-offset:-4px}
+.banquet-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:258px;object-fit:cover;color:#fff}
+.banquet-grid article:nth-child(-n+3) .banquet-photo img{object-position:center bottom}
+.banquet-photo figcaption{padding:7px 12px;border-bottom:1px solid var(--edge);color:var(--sub);font-size:12px}
+.banquet-photo figcaption a{color:var(--blue16);text-underline-offset:2px}
+.banquet-copy{display:flex;flex-direction:column;flex:1;padding:12px}
 .banquet-grid h3{margin:0 0 5px}
-.banquet-links{display:flex;flex-wrap:wrap;gap:7px 13px;font-size:13px}
+.banquet-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:7px 13px;font-size:13px}
 .banquet-links a{color:var(--blue16);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:560px){.banquet-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.banquet-guide{scroll-margin-top:112px}}
@@ -2657,39 +2665,79 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
   <p class="banquet-note">Tất cả giờ theo Bắc Kinh. Giá bằng CNY, tham khảo từ các gói và nguồn bên dưới. Suất, ghế liền nhau và giá ngày 01/01 chưa xác nhận. Chọn gói có <strong>bữa ăn + biểu diễn</strong> khi đặt. Hán phục, trang điểm và chụp ảnh tùy gói.</p>
   <div class="banquet-grid">
    <article id="banquet-qianmen">
-    <h3>Beijing Gongyan · Tiền Môn</h3>
-    <p class="banquet-address" lang="zh">北京宫宴 · 东城区前门大街50号</p>
-    <p><strong>Từ ¥550/người</strong> (bữa + show, hàng 2–4 theo gói được niêm yết) · <strong>Từ ¥1.100/2 người</strong>. Gói phòng riêng từ ¥1.088/người; hỏi số khách tối thiểu.</p>
-    <p>Suất trưa 12:10, tối 19:00, kéo dài khoảng 90 phút. Có nghi thức nhập tiệc, múa và nhạc truyền thống. Hán phục và trang điểm tính theo gói. Tiện nhất sau khi dạo Đại Sách Lan và Lưu Ly Xưởng.</p>
-    <div class="banquet-links"><a data-banquet-map="北京宫宴 前门大街50号" target="_blank" rel="noopener noreferrer">AMap ↗</a><a href="https://touch.piao.qunar.com/touch/detail.htm?id=1279237966" target="_blank" rel="noopener noreferrer">Giá Qunar ↗</a><a href="https://huodong.ctrip.com/ottd-activity/dest/t97762777.html" target="_blank" rel="noopener noreferrer">Giờ Ctrip ↗</a><a href="https://www.klook.com/activity/172165-beijing-imperial-banquet-a-grand-feast-of-ancient-chinese-emperors/" target="_blank" rel="noopener noreferrer">Klook &amp; ảnh ↗</a></div>
+    <figure class="banquet-photo">
+     <a href="https://res.klook.com/images/w_1200%2Ch_630%2Cc_fill%2Cq_65/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/sb786a8ru4ofiziccgdp/BeijingPalaceBanquet%C2%B7ChinaImmersiveAncientImperialFeast-KlookSingapore.jpg" aria-label="Xem ảnh lớn: Diễn viên cổ trang xếp hàng dâng tiệc tại Beijing Gongyan" target="_blank" rel="noopener noreferrer">
+      <img src="https://res.klook.com/images/w_1200%2Ch_630%2Cc_fill%2Cq_65/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/sb786a8ru4ofiziccgdp/BeijingPalaceBanquet%C2%B7ChinaImmersiveAncientImperialFeast-KlookSingapore.jpg" alt="Diễn viên cổ trang xếp hàng dâng tiệc tại Beijing Gongyan" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+     </a>
+     <figcaption>Nghi thức dâng tiệc ngay trước bàn khách · <a href="https://www.klook.com/en-SG/activity/172165-beijing-imperial-banquet-a-grand-feast-of-ancient-chinese-emperors/" target="_blank" rel="noopener noreferrer">Klook</a></figcaption>
+    </figure>
+    <div class="banquet-copy">
+     <h3>Beijing Gongyan · Tiền Môn</h3>
+     <p class="banquet-address" lang="zh">北京宫宴 · 东城区前门大街50号</p>
+     <p><strong>Từ ¥550/người</strong> (bữa + show, hàng 2–4 theo gói được niêm yết) · <strong>Từ ¥1.100/2 người</strong>. Gói phòng riêng từ ¥1.088/người; hỏi số khách tối thiểu.</p>
+     <p>Suất trưa 12:10, tối 19:00, kéo dài khoảng 90 phút. Có nghi thức nhập tiệc, múa và nhạc truyền thống. Hán phục và trang điểm tính theo gói. Tiện nhất sau khi dạo Đại Sách Lan và Lưu Ly Xưởng.</p>
+     <div class="banquet-links"><a data-banquet-map="北京宫宴 前门大街50号" target="_blank" rel="noopener noreferrer">AMap ↗</a><a href="https://touch.piao.qunar.com/touch/detail.htm?id=1279237966" target="_blank" rel="noopener noreferrer">Giá Qunar ↗</a><a href="https://huodong.ctrip.com/ottd-activity/dest/t97762777.html" target="_blank" rel="noopener noreferrer">Giờ Ctrip ↗</a><a href="https://www.klook.com/activity/172165-beijing-imperial-banquet-a-grand-feast-of-ancient-chinese-emperors/" target="_blank" rel="noopener noreferrer">Klook &amp; ảnh ↗</a></div>
+    </div>
    </article>
    <article>
-    <h3>Yongle Palace Banquet · Thập Sát Hải</h3>
-    <p class="banquet-address" lang="zh">永乐宫宴·禧宴 · 地安门外大街158号附近</p>
-    <p><strong>Từ ¥153/người</strong> cho gói có bữa và show trên Qunar · <strong>Từ ¥306/2 người</strong>.</p>
-    <p>Tiệc theo chủ đề triều Minh, có suất trưa và tối. Kiểm tra giờ đúng trên gói và chọn suất có bữa. Klook ghi số 158, Qunar ghi số 160 trên cùng phố. Dùng tên <span lang="zh">永乐宫宴·禧宴</span> trên DiDi và đối chiếu lối vào trên voucher.</p>
-    <div class="banquet-links"><a data-banquet-map="永乐宫宴禧宴 地安门外大街" target="_blank" rel="noopener noreferrer">AMap ↗</a><a href="https://touch.piao.qunar.com/touch/detail_1690562926.html?st=a3clM0QlRTUlOEMlOTclRTQlQkElQUMlMjZpZCUzRDcwNTQzOSUyNnR5cGUlM0QwJTI2aWR4JTNEMzc2JTI2cXQlM0RudWxsJTI2YXBrJTNEMyUyNnNjJTNEVE9VQ0glMjZ1ciUzRCVFNSVBNCVBOSVFNiVCNCVBNSUyNmxyJTNEJUU1JUE0JUE5JUU0JUE1JTI2ZnQlM0QlN0IlN0Q%3D" target="_blank" rel="noopener noreferrer">Giá Qunar ↗</a><a href="https://www.klook.com/zh-CN/activity/229493-beijing-yongle-imperial-feast-xi-banquet/" target="_blank" rel="noopener noreferrer">Klook &amp; ảnh ↗</a></div>
+    <figure class="banquet-photo">
+     <a href="https://res.klook.com/images/fl_lossy.progressive%2Cq_65/c_fill%2Cw_1295%2Ch_946/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/vremducdlp2wy7k9bg9w/%E5%8C%97%E4%BA%AC%E6%B0%B8%E4%B9%90%E5%AE%AB%E5%AE%B4%C2%B7%E7%A6%A7%E5%AE%B4.webp" aria-label="Xem ảnh lớn: Sảnh Yongle với đèn lồng đỏ, dãy bàn tiệc và lối diễn chạy dọc sảnh" target="_blank" rel="noopener noreferrer">
+      <img src="https://res.klook.com/images/fl_lossy.progressive%2Cq_65/c_fill%2Cw_1295%2Ch_946/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/vremducdlp2wy7k9bg9w/%E5%8C%97%E4%BA%AC%E6%B0%B8%E4%B9%90%E5%AE%AB%E5%AE%B4%C2%B7%E7%A6%A7%E5%AE%B4.webp" alt="Sảnh Yongle với đèn lồng đỏ, dãy bàn tiệc và lối diễn chạy dọc sảnh" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+     </a>
+     <figcaption>Sảnh đèn lồng và lối diễn giữa hai dãy bàn · <a href="https://www.klook.com/zh-CN/activity/229493-beijing-yongle-imperial-feast-xi-banquet/" target="_blank" rel="noopener noreferrer">Klook</a></figcaption>
+    </figure>
+    <div class="banquet-copy">
+     <h3>Yongle Palace Banquet · Thập Sát Hải</h3>
+     <p class="banquet-address" lang="zh">永乐宫宴·禧宴 · 地安门外大街158号附近</p>
+     <p><strong>Từ ¥153/người</strong> cho gói có bữa và show trên Qunar · <strong>Từ ¥306/2 người</strong>.</p>
+     <p>Tiệc theo chủ đề triều Minh, có suất trưa và tối. Kiểm tra giờ đúng trên gói và chọn suất có bữa. Klook ghi số 158, Qunar ghi số 160 trên cùng phố. Dùng tên <span lang="zh">永乐宫宴·禧宴</span> trên DiDi và đối chiếu lối vào trên voucher.</p>
+     <div class="banquet-links"><a data-banquet-map="永乐宫宴禧宴 地安门外大街" target="_blank" rel="noopener noreferrer">AMap ↗</a><a href="https://touch.piao.qunar.com/touch/detail_1690562926.html?st=a3clM0QlRTUlOEMlOTclRTQlQkElQUMlMjZpZCUzRDcwNTQzOSUyNnR5cGUlM0QwJTI2aWR4JTNEMzc2JTI2cXQlM0RudWxsJTI2YXBrJTNEMyUyNnNjJTNEVE9VQ0glMjZ1ciUzRCVFNSVBNCVBOSVFNiVCNCVBNSUyNmxyJTNEJUU1JUE0JUE5JUU0JUE1JTI2ZnQlM0QlN0IlN0Q%3D" target="_blank" rel="noopener noreferrer">Giá Qunar ↗</a><a href="https://www.klook.com/zh-CN/activity/229493-beijing-yongle-imperial-feast-xi-banquet/" target="_blank" rel="noopener noreferrer">Klook &amp; ảnh ↗</a></div>
+    </div>
    </article>
    <article>
-    <h3>Yuxiandu · Bảo tàng Ẩm thực Hoàng gia</h3>
-    <p class="banquet-address" lang="zh">御仙都皇家菜博物馆 · 海淀区西四环北路117号</p>
-    <p><strong>Trưa khoảng ¥398–698, tối ¥498–798/người</strong> theo hàng ghế · <strong>¥996–1.596/2 người cho suất tối</strong>.</p>
-    <p>Ghép tham quan bảo tàng với tiệc và sân khấu lớn. Suất thường gặp khoảng 12:00–12:10 và 18:38; giờ có thể khác theo sảnh. Đi DiDi xa hơn từ Tiền Môn. Nếu chọn suất tối, dành thời gian đến trước giờ kiểm vé.</p>
-    <div class="banquet-links"><a data-banquet-map="御仙都皇家菜博物馆 西四环北路117号" target="_blank" rel="noopener noreferrer">AMap ↗</a><a href="https://huodong.ctrip.com/ottd-activity/dest/t101021116.html" target="_blank" rel="noopener noreferrer">Giờ &amp; gói Ctrip ↗</a><a href="https://hk.trip.com/moments/poi-yuxiandouhuangjiacai-museum-15155561/" target="_blank" rel="noopener noreferrer">Giá tham khảo ↗</a><a href="https://www.klook.com/activity/137709-yuxiandu-royal-cuisine-museum-luxurious-emperor-ancient-costume/" target="_blank" rel="noopener noreferrer">Klook &amp; ảnh ↗</a></div>
+    <figure class="banquet-photo">
+     <a href="https://res.klook.com/images/w_1200%2Ch_630%2Cc_fill%2Cq_65/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/um7y56o6tmvlx9f3xqjw/BeijingRoyalCuisineMuseumExperience%28ImperialLuxury%2BAncientChineseFolkDancePerformance%2BCourtBanquet%2BAncientCostumeExperience%2BMuseumVisit%29-KlookUnitedKingdom.jpg" aria-label="Xem ảnh lớn: Đại sảnh Yuxiandu với hàng đèn lồng đỏ và lối đi chiếu hiệu ứng ánh sáng" target="_blank" rel="noopener noreferrer">
+      <img src="https://res.klook.com/images/w_1200%2Ch_630%2Cc_fill%2Cq_65/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/um7y56o6tmvlx9f3xqjw/BeijingRoyalCuisineMuseumExperience%28ImperialLuxury%2BAncientChineseFolkDancePerformance%2BCourtBanquet%2BAncientCostumeExperience%2BMuseumVisit%29-KlookUnitedKingdom.jpg" alt="Đại sảnh Yuxiandu với hàng đèn lồng đỏ và lối đi chiếu hiệu ứng ánh sáng" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+     </a>
+     <figcaption>Đại sảnh lớn với lối đi chiếu hiệu ứng ánh sáng · <a href="https://www.klook.com/en-GB/activity/137709-yuxiandu-royal-cuisine-museum-luxurious-emperor-ancient-costume/" target="_blank" rel="noopener noreferrer">Klook</a></figcaption>
+    </figure>
+    <div class="banquet-copy">
+     <h3>Yuxiandu · Bảo tàng Ẩm thực Hoàng gia</h3>
+     <p class="banquet-address" lang="zh">御仙都皇家菜博物馆 · 海淀区西四环北路117号</p>
+     <p><strong>Trưa khoảng ¥398–698, tối ¥498–798/người</strong> theo hàng ghế · <strong>¥996–1.596/2 người cho suất tối</strong>.</p>
+     <p>Ghép tham quan bảo tàng với tiệc và sân khấu lớn. Suất thường gặp khoảng 12:00–12:10 và 18:38; giờ có thể khác theo sảnh. Đi DiDi xa hơn từ Tiền Môn. Nếu chọn suất tối, dành thời gian đến trước giờ kiểm vé.</p>
+     <div class="banquet-links"><a data-banquet-map="御仙都皇家菜博物馆 西四环北路117号" target="_blank" rel="noopener noreferrer">AMap ↗</a><a href="https://huodong.ctrip.com/ottd-activity/dest/t101021116.html" target="_blank" rel="noopener noreferrer">Giờ &amp; gói Ctrip ↗</a><a href="https://hk.trip.com/moments/poi-yuxiandouhuangjiacai-museum-15155561/" target="_blank" rel="noopener noreferrer">Giá tham khảo ↗</a><a href="https://www.klook.com/activity/137709-yuxiandu-royal-cuisine-museum-luxurious-emperor-ancient-costume/" target="_blank" rel="noopener noreferrer">Klook &amp; ảnh ↗</a></div>
+    </div>
    </article>
    <article>
-    <h3>Yanwaiyan · Hồng Lâu Di Mộng</h3>
-    <p class="banquet-address" lang="zh">宴外宴·红楼遗梦 · 朝阳区高碑店乡西店记忆文创小镇</p>
-    <p><strong>Khoảng ¥328–598/người</strong> theo suất và hạng ghế · <strong>¥656–1.196/2 người</strong>.</p>
-    <p>Bữa ăn theo các cảnh trong <cite>Hồng Lâu Mộng</cite>, diễn viên tương tác quanh bàn. Suất tham khảo 12:00 và 19:00, khoảng 140 phút. KKday yêu cầu đặt lại ngày với nhà hàng sau khi mua. Hai nguồn ghi tòa D8 và D9 khác nhau, dùng tên quán và vị trí trên voucher.</p>
-    <div class="banquet-links"><a data-banquet-map="宴外宴 红楼遗梦 西店记忆文创小镇" target="_blank" rel="noopener noreferrer">AMap ↗</a><a href="https://www.kkday.com/zh-my/product/536035" target="_blank" rel="noopener noreferrer">Đặt chỗ &amp; điều kiện ↗</a><a href="https://hk.trip.com/moments/poi-yanwaiyan-152950405/" target="_blank" rel="noopener noreferrer">Giá tham khảo &amp; ảnh ↗</a></div>
+    <figure class="banquet-photo">
+     <a href="https://cassette.sphdigital.com.sg/image/thinkchina/f2f3e8f92a744e51108c480fa38280864824ac412c77a5833191e6f012e13a12?dpr=2&amp;f=webp&amp;q=80&amp;w=960" aria-label="Xem ảnh lớn: Diễn viên Hồng Lâu Mộng biểu diễn giữa cột gỗ và bàn ăn ở Yanwaiyan" target="_blank" rel="noopener noreferrer">
+      <img src="https://cassette.sphdigital.com.sg/image/thinkchina/f2f3e8f92a744e51108c480fa38280864824ac412c77a5833191e6f012e13a12?dpr=2&amp;f=webp&amp;q=80&amp;w=960" alt="Diễn viên Hồng Lâu Mộng biểu diễn giữa cột gỗ và bàn ăn ở Yanwaiyan" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+     </a>
+     <figcaption>Cảnh Hồng Lâu Mộng diễn ngay giữa bàn ăn · <a href="https://www.thinkchina.sg/society/video-why-young-chinese-are-paying-time-travel-dinner" target="_blank" rel="noopener noreferrer">ThinkChina</a></figcaption>
+    </figure>
+    <div class="banquet-copy">
+     <h3>Yanwaiyan · Hồng Lâu Di Mộng</h3>
+     <p class="banquet-address" lang="zh">宴外宴·红楼遗梦 · 朝阳区高碑店乡西店记忆文创小镇</p>
+     <p><strong>Khoảng ¥328–598/người</strong> theo suất và hạng ghế · <strong>¥656–1.196/2 người</strong>.</p>
+     <p>Bữa ăn theo các cảnh trong <cite>Hồng Lâu Mộng</cite>, diễn viên tương tác quanh bàn. Suất tham khảo 12:00 và 19:00, khoảng 140 phút. KKday yêu cầu đặt lại ngày với nhà hàng sau khi mua. Hai nguồn ghi tòa D8 và D9 khác nhau, dùng tên quán và vị trí trên voucher.</p>
+     <div class="banquet-links"><a data-banquet-map="宴外宴 红楼遗梦 西店记忆文创小镇" target="_blank" rel="noopener noreferrer">AMap ↗</a><a href="https://www.kkday.com/zh-my/product/536035" target="_blank" rel="noopener noreferrer">Đặt chỗ &amp; điều kiện ↗</a><a href="https://hk.trip.com/moments/poi-yanwaiyan-152950405/" target="_blank" rel="noopener noreferrer">Giá tham khảo &amp; ảnh ↗</a></div>
+    </div>
    </article>
    <article>
-    <h3>Hefang Garden · gần Bạch Tháp Tự</h3>
-    <p class="banquet-address" lang="zh">和芳苑 · 西城区阜成门内大街162号</p>
-    <p><strong>Khoảng ¥498/người</strong> theo mức chi tiêu Ctrip · <strong>Khoảng ¥996/2 người</strong>.</p>
-    <p>Ẩm thực kiểu cung đình trong sân tứ hợp viện, có chương trình sân khấu tùy gói. Hợp nếu muốn một chỗ ngồi yên tĩnh hơn. Khung mở cửa thường 11:00–22:00, hỏi suất biểu diễn riêng cho ngày 01/01.</p>
-    <div class="banquet-links"><a data-banquet-map="和芳苑 阜成门内大街162号" target="_blank" rel="noopener noreferrer">AMap ↗</a><a href="https://gs.ctrip.com/html5/you/foods/fooddetail/1/20370563.html" target="_blank" rel="noopener noreferrer">Giá, thực đơn &amp; ảnh ↗</a></div>
+    <figure class="banquet-photo">
+     <a href="https://www.021bolang.com/upload/202403/28/202403282056220529.jpg" aria-label="Xem ảnh lớn: Hành lang kính chạy dọc sân tứ hợp viện tại Hefang Garden" target="_blank" rel="noopener noreferrer">
+      <img src="https://www.021bolang.com/upload/202403/28/202403282056220529.jpg" alt="Hành lang kính chạy dọc sân tứ hợp viện tại Hefang Garden" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+     </a>
+     <figcaption>Sân tứ hợp viện và hành lang kính · <a href="https://www.021bolang.com/news/sjfs/show-4688.html" target="_blank" rel="noopener noreferrer">Bolang Design</a></figcaption>
+    </figure>
+    <div class="banquet-copy">
+     <h3>Hefang Garden · gần Bạch Tháp Tự</h3>
+     <p class="banquet-address" lang="zh">和芳苑 · 西城区阜成门内大街162号</p>
+     <p><strong>Khoảng ¥498/người</strong> theo mức chi tiêu Ctrip · <strong>Khoảng ¥996/2 người</strong>.</p>
+     <p>Ẩm thực kiểu cung đình trong sân tứ hợp viện, có chương trình sân khấu tùy gói. Hợp nếu muốn một chỗ ngồi yên tĩnh hơn. Khung mở cửa thường 11:00–22:00, hỏi suất biểu diễn riêng cho ngày 01/01.</p>
+     <div class="banquet-links"><a data-banquet-map="和芳苑 阜成门内大街162号" target="_blank" rel="noopener noreferrer">AMap ↗</a><a href="https://gs.ctrip.com/html5/you/foods/fooddetail/1/20370563.html" target="_blank" rel="noopener noreferrer">Giá, thực đơn &amp; ảnh ↗</a></div>
+    </div>
    </article>
   </div>
  </div>
