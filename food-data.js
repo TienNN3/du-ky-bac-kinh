@@ -49,7 +49,7 @@ const beijingFoodData = {
       "id": "nanmen",
       "name": "Nam Môn Xuyến Nhục · Thiên Đàn",
       "zh": "南门涮肉（天坛店）",
-      "address": "Tầng 1–2, số 13 Yongdingmen East Street Dongli, gần cổng Nam Thiên Đàn",
+      "address": "Số 1–2, tòa 13, Yongdingmen East Street Dongli, gần cổng Nam Thiên Đàn",
       "district": "Dongcheng",
       "cuisine": "Bắc Kinh",
       "group": "Lẩu",
