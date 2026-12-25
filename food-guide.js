@@ -1,0 +1,181 @@
+'use strict';
+
+{
+  const { restaurants, photos } = beijingFoodData;
+  const routes = {
+    qianmen: 'Thiên Đàn · Tiền Môn',
+    palace: 'Cố Cung · Vương Phủ Tỉnh',
+    houhai: 'Phủ Hòa Thân · Hậu Hải',
+    lama: 'Ung Hòa Cung · Đông Tứ',
+    universal: 'Universal · CityWalk',
+    niujie: 'Ngưu Nhai',
+    baita: 'Bạch Tháp Tự · Tây Tứ',
+    chaoyang: 'Quận Triều Dương'
+  };
+  const districts = {
+    Dongcheng: 'Đông Thành', Xicheng: 'Tây Thành', Chaoyang: 'Triều Dương',
+    Haidian: 'Hải Điến', Fengtai: 'Phong Đài', Tongzhou: 'Thông Châu', Shunyi: 'Thuận Nghĩa'
+  };
+  const sourceLabels = {
+    'guide.michelin.com': 'Michelin Guide',
+    'english.beijing.gov.cn': 'Cẩm nang Bắc Kinh',
+    'www.universalbeijingresort.com': 'Universal Beijing Resort'
+  };
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+  const collator = new Intl.Collator('vi');
+  const pageSize = 18;
+  const grid = document.getElementById('foodGrid');
+  const results = document.getElementById('foodResults');
+  const more = document.getElementById('foodMore');
+  const reset = document.getElementById('foodReset');
+  const routePicker = document.getElementById('foodRoutes');
+  const controls = {
+    search: document.getElementById('foodSearch'),
+    dish: document.getElementById('foodDish'),
+    cuisine: document.getElementById('foodCuisine'),
+    price: document.getElementById('foodPrice'),
+    sort: document.getElementById('foodSort')
+  };
+  let route = '';
+  let displayed = 0;
+  let filtered = [];
+
+  function element(type, className, content) {
+    const node = document.createElement(type);
+    if (className) node.className = className;
+    if (content) node.textContent = content;
+    return node;
+  }
+
+  function externalLink(url, label) {
+    const link = element('a', '', label);
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+  }
+
+  const searchable = new Map(restaurants.map(row => [
+    row.id,
+    normalize([row.name, row.zh, row.dish, row.group, row.cuisine, row.address, routes[row.route], districts[row.district]].join(' '))
+  ]));
+  for (const [select, field] of [[controls.dish, 'group'], [controls.cuisine, 'cuisine']]) {
+    const options = [...new Set(restaurants.map(row => row[field]))].sort(collator.compare);
+    select.append(...options.map(label => new Option(label, label)));
+  }
+  for (const [id, label] of [['', 'Mọi tuyến'], ...Object.entries(routes)]) {
+    const button = element('button', '', label);
+    button.type = 'button';
+    button.dataset.route = id;
+    button.setAttribute('aria-pressed', String(id === route));
+    routePicker.append(button);
+  }
+
+  function restaurantCard(row, eager) {
+    const article = element('article', 'food-card');
+    const photo = photos[row.photo];
+    const picture = element('figure', 'food-photo');
+    const img = element('img');
+    img.src = photo.file;
+    img.alt = photo.alt;
+    img.loading = eager ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    picture.append(img, element('figcaption', '', row.atVenue ? 'Chụp tại quán · ' + photo.alt : 'Minh họa · ' + photo.alt));
+    const copy = element('div', 'food-card-copy');
+    const meta = element('div', 'food-meta');
+    const location = row.route && row.route !== 'chaoyang' ? routes[row.route] : districts[row.district];
+    const price = row.price ? '¥'.repeat(row.price) : 'Chưa rõ giá';
+    meta.append(element('span', '', [location, row.cuisine].filter(Boolean).join(' · ')), element('span', '', price));
+    const details = element('details', 'food-details');
+    const place = element('p', 'food-place');
+    if (row.zh) {
+      const chineseName = element('span', '', row.zh);
+      chineseName.lang = 'zh';
+      place.append(chineseName);
+    }
+    place.append(document.createTextNode(row.address));
+    const links = element('div', 'food-links');
+    const query = row.zh || row.name + ' ' + row.address;
+    const map = new URL('https://uri.amap.com/search');
+    map.search = new URLSearchParams({ keyword: query, city: '北京', view: 'map', callnative: '1' });
+    const sourceLabel = sourceLabels[new URL(row.source).hostname] || 'Nguồn thông tin';
+    const award = row.award === 'bib' ? ' · Bib Gourmand' : row.award.includes('star') ? ' · ' + row.award.replace(/stars?/, 'sao') : '';
+    links.append(externalLink(map, 'Mở AMap ↗'), externalLink(row.source, sourceLabel + award + ' ↗'));
+    const credit = element('p', 'food-credit');
+    credit.append(externalLink(photo.source, photo.artist ? 'Ảnh · ' + photo.artist : 'Nguồn ảnh'));
+    credit.append(' · ', externalLink(photo.licenseUrl, photo.license), ' · thu nhỏ, cắt khung');
+    details.append(element('summary', '', 'Địa chỉ và nguồn'), place, links, credit);
+    copy.append(meta, element('h3', '', row.name), element('p', 'food-order', row.dish), details);
+    article.append(picture, copy);
+    return article;
+  }
+
+  function appendPage() {
+    const batch = filtered.slice(displayed, displayed + pageSize);
+    grid.append(...batch.map((row, index) => restaurantCard(row, displayed === 0 && index < 3)));
+    displayed += batch.length;
+    const remaining = filtered.length - displayed;
+    more.hidden = remaining <= 0;
+    more.textContent = 'Xem thêm ' + Math.min(pageSize, remaining) + ' quán';
+  }
+
+  function update() {
+    const { search, dish, cuisine, price, sort } = controls;
+    const keywords = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+    filtered = restaurants.filter(row =>
+      (!route || row.route === route) &&
+      (!dish.value || row.group === dish.value) &&
+      (!cuisine.value || row.cuisine === cuisine.value) &&
+      (!price.value || row.price === Number(price.value)) &&
+      keywords.every(word => searchable.get(row.id).includes(word))
+    );
+    if (sort.value === 'price') filtered.sort((a, b) => (a.price || 5) - (b.price || 5));
+    if (sort.value === 'name') filtered.sort((a, b) => collator.compare(a.name, b.name));
+    reset.hidden = !(route || dish.value || cuisine.value || price.value || keywords.length || sort.value !== 'recommended');
+    results.textContent = filtered.length === restaurants.length
+      ? restaurants.length + ' quán'
+      : filtered.length + ' / ' + restaurants.length + ' quán';
+    for (const button of routePicker.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.route === route));
+    }
+    displayed = 0;
+    grid.replaceChildren();
+    if (filtered.length) appendPage();
+    else {
+      more.hidden = true;
+      grid.append(element('p', 'food-empty', 'Chưa có quán phù hợp. Thử bỏ bớt bộ lọc hoặc đổi từ khóa.'));
+    }
+  }
+
+  routePicker.addEventListener('click', event => {
+    const button = event.target.closest('[data-route]');
+    if (!button) return;
+    route = button.dataset.route;
+    update();
+  });
+  controls.search.addEventListener('input', update);
+  for (const field of ['dish', 'cuisine', 'price', 'sort']) controls[field].addEventListener('change', update);
+  reset.addEventListener('click', () => {
+    route = '';
+    for (const [field, input] of Object.entries(controls)) input.value = field === 'sort' ? 'recommended' : '';
+    update();
+    controls.search.focus();
+  });
+  more.addEventListener('click', () => {
+    const firstNew = displayed;
+    appendPage();
+    const heading = grid.children[firstNew].querySelector('h3');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    heading.closest('article').scrollIntoView({ block: 'nearest' });
+  });
+  // Build cards only when this view is first opened.
+  const activation = new MutationObserver(() => {
+    if (document.body.dataset.screen === 'food') {
+      activation.disconnect();
+      update();
+    }
+  });
+  if (document.body.dataset.screen === 'food') update();
+  else activation.observe(document.body, { attributeFilter: ['data-screen'] });
+}

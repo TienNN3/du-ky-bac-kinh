@@ -2579,7 +2579,7 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
 .banquet-links a{color:var(--blue16);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:560px){.banquet-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.banquet-guide{scroll-margin-top:112px}}
-</style><link rel="stylesheet" href="./universal.css"></head>
+</style><link rel="stylesheet" href="./universal.css"><link rel="stylesheet" href="./food-guide.css"></head>
 <body class="bj v10 v11 v13" data-screen="overview"><img alt="Bản đồ Bắc Kinh" id="stillSource15" loading="lazy" src="./assets/jpeg-79313c9c219be5b1.jpeg">
 <div class="shell">
 <header class="mast">
@@ -2657,7 +2657,7 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
 <section class="view" id="view-explore">
 <div class="card explore-hero"><div><h1>Khám phá</h1></div><div class="explore-kpis"><div class="explore-stat"><b id="catalogTotal">80</b><span>Địa điểm</span></div><div class="explore-stat"><b id="catalogMust"></b><span>Nổi bật</span></div><div class="explore-stat"><b id="catalogSaved">0</b><span>Đã lưu</span></div></div></div>
 <div class="card explore-controls"><div class="explore-toolbar"><input class="field" id="exploreSearch" type="search" placeholder="Tìm địa điểm, món ăn…" aria-label="Tìm địa điểm"><select class="field" id="exploreAccess" aria-label="Loại vé"><option value="all">Tất cả chi phí</option><option value="free">Miễn phí / vào khu tự do</option><option value="paid">Có vé / dịch vụ</option><option value="food">Ăn uống</option></select><select class="field" id="exploreStatus" aria-label="Trạng thái"><option value="all">Tất cả trạng thái</option><option value="new">Địa điểm mới</option><option value="must">Đáng đi một lần</option><option value="saved">Đã lưu yêu thích</option><option value="planned">Đã vào lịch</option><option value="done">Đã đi</option></select></div><div class="explore-extra"><select id="exploreArea" class="field" aria-label="Khu vực"><option value="all">Mọi khu vực</option></select><button class="btn" id="nearbyToggle" aria-pressed="false">Gần tôi</button><button class="btn" id="catalogLayout" aria-pressed="true">Dạng thẻ</button></div><div class="explore-tabs" id="exploreTabs"></div></div>
-<div class="guides12"><button data-go="routes12"><span id="icoRoutes12"></span>Tuyến nửa ngày<span data-icon="chev"></span></button><button data-go="phrases12"><span id="icoPhrases12"></span>Câu tiếng Trung<span data-icon="chev"></span></button><button id="exploreUniversalGuide" type="button" data-go="universal"><span data-icon="tickets"></span>Hướng dẫn đi Universal<span data-icon="chev"></span></button><button type="button" data-go="banquet" aria-controls="cung-yen"><span data-icon="tickets"></span>Cung yến Bắc Kinh<span data-icon="chev"></span></button></div>
+<div class="guides12"><button data-go="routes12"><span id="icoRoutes12"></span>Tuyến nửa ngày<span data-icon="chev"></span></button><button data-go="phrases12"><span id="icoPhrases12"></span>Câu tiếng Trung<span data-icon="chev"></span></button><button id="exploreUniversalGuide" type="button" data-go="universal"><span data-icon="tickets"></span>Hướng dẫn đi Universal<span data-icon="chev"></span></button><button type="button" data-go="banquet" aria-controls="cung-yen"><span data-icon="tickets"></span>Cung yến Bắc Kinh<span data-icon="chev"></span></button><button id="exploreFoodGuide" type="button" data-go="food"><span data-icon="food"></span>Ăn gì ở Bắc Kinh?<span data-icon="chev"></span></button></div>
 <details class="banquet-guide" id="cung-yen" data-fixed lang="vi">
  <summary id="banquet-heading">Cung yến Bắc Kinh · 01/01/2027</summary>
  <div class="banquet-inner">
@@ -2755,6 +2755,40 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
 <div class="card explore-source"><b>Thông tin và hình ảnh</b><br>Tham khảo giá vé người lớn. Kiểm tra lại giờ mở cửa và quy định đặt vé dịp Tết Dương lịch 2027. Chỉ hiển thị điểm có tọa độ khi bật Gần tôi. Ảnh lưu trong tệp. Chạm ảnh ở phần Chi tiết để phóng to, xem thêm góc chụp và nguồn. Ảnh món ăn hoặc thương hiệu có thể được chụp ở chi nhánh khác. Mùa và thời tiết trong ảnh có thể khác ngày đi. <a href="https://english.beijing.gov.cn/specials/ticketing/" target="_blank" rel="noopener">Cổng vé Visit Beijing</a> · <a href="https://english.beijing.gov.cn/travellinginbeijing/" target="_blank" rel="noopener">Du lịch Bắc Kinh</a>.</div>
 </section>
 
+<section class="view food-guide" id="view-food" aria-labelledby="food-title" data-fixed lang="vi">
+ <button class="food-back" type="button" data-view="explore">‹ Khám phá</button>
+ <header class="food-header">
+  <div>
+   <h1 id="food-title" tabindex="-1">Ăn gì ở Bắc Kinh?</h1>
+   <p>Quán đáng thử theo món và theo tuyến đi. Mở địa chỉ tiếng Trung để tìm quán trên DiDi.</p>
+  </div>
+  <a href="?guide=banquet">Xem các chỗ ăn cung yến <span aria-hidden="true">↗</span></a>
+ </header>
+ <div class="food-controls">
+  <div class="food-routes" id="foodRoutes" role="group" aria-label="Lọc theo tuyến tham quan"></div>
+  <div class="food-filters">
+   <label class="food-search">Tìm quán hoặc món<input type="search" id="foodSearch" placeholder="Vịt quay, lẩu cừu, 四季民福…"></label>
+   <label>Nhóm món<select id="foodDish"><option value="">Tất cả nhóm món</option></select></label>
+   <label>Ẩm thực<select id="foodCuisine"><option value="">Tất cả ẩm thực</option></select></label>
+   <label>Mức chi<select id="foodPrice"><option value="">Tất cả mức chi</option><option value="1">¥ · Bình dân</option><option value="2">¥¥ · Tầm trung</option><option value="3">¥¥¥ · Cao cấp</option><option value="4">¥¥¥¥ · Rất cao</option></select></label>
+   <label>Sắp xếp<select id="foodSort"><option value="recommended">Nên thử trước</option><option value="price">Mức chi thấp trước</option><option value="name">Tên A–Z</option></select></label>
+  </div>
+ </div>
+ <div class="food-list-head">
+  <div>
+   <h2 id="foodResults" role="status"></h2>
+   <p>Ưu tiên đặc sản và quán tiện ghé trong lịch. Ký hiệu ¥ là mức chi tương đối.</p>
+  </div>
+  <button class="food-back" id="foodReset" type="button" hidden>Xóa bộ lọc</button>
+ </div>
+ <div class="food-grid" id="foodGrid"></div>
+ <div class="food-pagination"><button id="foodMore" class="food-more" type="button" hidden>Xem thêm quán</button></div>
+ <footer class="food-credits">
+  <p>Mở <b>Địa chỉ và nguồn</b> trên từng thẻ để xem hồ sơ quán và ghi công ảnh. Ảnh minh họa có ghi tên món trong ảnh.</p>
+  <a href="https://guide.michelin.com/en/article/michelin-guide-ceremony/michelin-guide-beijing-tianjin-2027" target="_blank" rel="noopener noreferrer">Michelin Guide Bắc Kinh 2027</a>
+  <a href="https://english.beijing.gov.cn/beijinginfo/videos/202606/t20260608_4691225.html" target="_blank" rel="noopener noreferrer">Cẩm nang ẩm thực Bắc Kinh</a>
+ </footer>
+</section>
 <section class="view" id="view-universal" aria-labelledby="ubr-title" data-fixed lang="vi">
   <section class="ubr-hero" aria-labelledby="ubr-title">
    <img class="ubr-hero-photo" src="./assets/ubr-hogwarts.webp" alt="Lâu đài Hogwarts lên đèn tại Universal Bắc Kinh trong một buổi diễn trước đây" width="1280" height="853" loading="lazy">
@@ -3683,16 +3717,18 @@ document.addEventListener('keydown',e=>{if(!$('modal').classList.contains('open'
  window.visualViewport?.addEventListener('resize',size);window.visualViewport?.addEventListener('scroll',size);size()
 }
 const viewScroll={}
+const standaloneGuide=v=>['universal','food'].includes(v)?v:null
 function openView(v,reset=false){
  if(!closeModal())return
  if(fullMapOpen&&v!=='map')setFullMap(false)
  const was=currentView
  if(was!==v)viewScroll[was]=scrollY
  const url=new URL(location.href)
- const guide=url.searchParams.get('guide')==='universal'
- if((v==='universal')!==guide&&/^https?:$/.test(url.protocol)){
+ const guide=standaloneGuide(url.searchParams.get('guide'))
+ const nextGuide=standaloneGuide(v)
+ if(guide!==nextGuide&&/^https?:$/.test(url.protocol)){
   history.replaceState({...history.state,duKyView:was},'')
-  if(v==='universal')url.searchParams.set('guide','universal')
+  if(nextGuide)url.searchParams.set('guide',nextGuide)
   else{
    url.searchParams.delete('guide')
    if(url.hash.startsWith('#ubr-'))url.hash=''
@@ -3709,7 +3745,7 @@ function openView(v,reset=false){
  if(v==='overview'||v==='wallet')renderOverview()
  window.scrollTo({top:reset||was===v?0:viewScroll[v]||0,behavior:'instant'})
  if(was!==v){
- const tabs=['overview','planner','explore','map','wallet','universal']
+ const tabs=['overview','planner','explore','map','wallet','universal','food']
  const dx=tabs.indexOf(v)>tabs.indexOf(was)?9:-9
  play9($('view-'+v),[{opacity:.58,transform:'translate3d('+dx+'px,0,0)'},{opacity:1,transform:'none'}],185)
 }
@@ -5197,7 +5233,7 @@ const actions9={menu,saved11:()=>{
  $('exploreSearch').value='';$('exploreAccess').value=$('exploreArea').value='all'
  $('exploreStatus').value='saved';$('nearbyToggle').setAttribute('aria-pressed','false');$('nearbyToggle').textContent='Gần tôi'
  controls.classList.remove('expanded');$('showFilters').setAttribute('aria-expanded','false');filterLabel();openView('explore',true)
-},universal:showUniversalGuide,banquet:showBanquetGuide,add10:addSheet10,cover:coverPicker,phases,flight:()=>flights(),hotel:showHotel,hotelpay:hotelCharge,taxi:showTaxi,docs:()=>{
+},universal:showUniversalGuide,food:()=>{openView('food',true);if(currentView==='food')$('food-title').focus({preventScroll:true})},banquet:showBanquetGuide,add10:addSheet10,cover:coverPicker,phases,flight:()=>flights(),hotel:showHotel,hotelpay:hotelCharge,taxi:showTaxi,docs:()=>{
  collection(true);$('dialogBody').insertAdjacentHTML('afterbegin',bannerStay())
 },check:checklist,proposal:()=>sample(0,true),journal:()=>journal(activeDate),collection:showAlbum,letter:()=>postEditor(),settings,backup,
 notes:()=>{openView('overview');$('notesSection').hidden=false;$('notesSection').scrollIntoView({block:'center',behavior:motionOK()?'smooth':'instant'});$('tripNotes').focus({preventScroll:true})},
@@ -5668,7 +5704,7 @@ function grabAlbumCover(){
 function setup(){
  syncTrip16()
  const side=document.querySelector('.side-cover');if(side){side.src=PHOTOS.temple.data;side.alt='Thiên Đàn'}
- const start=new URLSearchParams(location.search).get('guide')==='universal'?'universal':'overview'
+ const start=standaloneGuide(new URLSearchParams(location.search).get('guide'))||'overview'
  renderSuggestions();openView(start,true);tick()
  setInterval(tick,30000);document.addEventListener('visibilitychange',tick);window.addEventListener('pageshow',tick)
 }
@@ -5836,9 +5872,9 @@ $('searchIcon13').innerHTML='<svg class="icon" viewBox="0 0 24 24" fill="none" s
 $('icoRoutes12').innerHTML=icon('route12');$('icoPhrases12').innerHTML=icon('translate12');setup();localize12();gpsUI()
 if(new URLSearchParams(location.search).get('guide')==='banquet')showBanquetGuide()
 window.addEventListener('popstate',event=>{
- const guide=new URLSearchParams(location.search).get('guide')==='universal'
- if(guide&&currentView!=='universal')openView('universal')
- if(!guide&&currentView==='universal')openView(event.state?.duKyView||'overview')
+ const guide=standaloneGuide(new URLSearchParams(location.search).get('guide'))
+ if(guide&&currentView!==guide)openView(guide)
+ if(!guide&&standaloneGuide(currentView))openView(event.state?.duKyView||'overview')
 })
 
-</script><script src="./cloud.js"></script><script defer src="./universal.js"></script></body></html>
+</script><script src="./cloud.js"></script><script defer src="./universal.js"></script><script defer src="./food-data.js"></script><script defer src="./food-guide.js"></script></body></html>
