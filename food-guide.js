@@ -1,7 +1,7 @@
 'use strict';
 
 {
-  const { restaurants, photos } = beijingFoodData;
+  const { restaurants } = beijingFoodData;
   const routes = {
     qianmen: 'Thiên Đàn · Tiền Môn',
     palace: 'Cố Cung · Vương Phủ Tỉnh',
@@ -73,14 +73,20 @@
 
   function restaurantCard(row, eager) {
     const article = element('article', 'food-card');
-    const photo = photos[row.photo];
-    const picture = element('figure', 'food-photo');
-    const img = element('img');
-    img.src = photo.file;
-    img.alt = photo.alt;
-    img.loading = eager ? 'eager' : 'lazy';
-    img.decoding = 'async';
-    picture.append(img, element('figcaption', '', row.atVenue ? 'Chụp tại quán · ' + photo.alt : 'Minh họa · ' + photo.alt));
+    const photo = row.photo;
+    if (photo) {
+      const picture = element('figure', 'food-photo');
+      const img = element('img');
+      const caption = element('figcaption', '', photo.alt);
+      caption.append(' · ', externalLink(photo.source, photo.credit));
+      img.alt = photo.alt;
+      img.loading = eager ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => picture.remove(), { once: true });
+      img.src = photo.file;
+      picture.append(img, caption);
+      article.append(picture);
+    }
     const copy = element('div', 'food-card-copy');
     const meta = element('div', 'food-meta');
     const location = row.route && row.route !== 'chaoyang' ? routes[row.route] : districts[row.district];
@@ -101,12 +107,21 @@
     const sourceLabel = sourceLabels[new URL(row.source).hostname] || 'Nguồn thông tin';
     const award = row.award === 'bib' ? ' · Bib Gourmand' : row.award.includes('star') ? ' · ' + row.award.replace(/stars?/, 'sao') : '';
     links.append(externalLink(map, 'Mở AMap ↗'), externalLink(row.source, sourceLabel + award + ' ↗'));
-    const credit = element('p', 'food-credit');
-    credit.append(externalLink(photo.source, photo.artist ? 'Ảnh · ' + photo.artist : 'Nguồn ảnh'));
-    credit.append(' · ', externalLink(photo.licenseUrl, photo.license), ' · thu nhỏ, cắt khung');
-    details.append(element('summary', '', 'Địa chỉ và nguồn'), place, links, credit);
-    copy.append(meta, element('h3', '', row.name), element('p', 'food-order', row.dish), details);
-    article.append(picture, copy);
+    if (photo?.licenseUrl) {
+      const credit = element('p', 'food-credit');
+      credit.append(externalLink(photo.source, photo.credit), ' · ', externalLink(photo.licenseUrl, photo.license));
+      if (photo.edited) credit.append(' · đã thu nhỏ');
+      details.append(credit);
+    }
+    details.prepend(element('summary', '', 'Địa chỉ và nguồn'), place, links);
+    copy.append(meta, element('h3', '', row.name), element('p', 'food-order', row.dish));
+    if (row.gallery) {
+      const gallery = externalLink(row.gallery, 'Xem ảnh món tại quán ↗');
+      gallery.className = 'food-gallery-link';
+      copy.append(gallery);
+    }
+    copy.append(details);
+    article.append(copy);
     return article;
   }
 

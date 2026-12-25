@@ -1,4 +1,4 @@
-/* Beijing restaurant guide. Each entry links to its research source. */
+/* Beijing restaurant guide with individually sourced image credits. */
 const beijingFoodData = {
   "restaurants": [
     {
@@ -11,11 +11,10 @@ const beijingFoodData = {
       "group": "Vịt quay",
       "route": "palace",
       "price": 2,
-      "photo": "duck",
       "dish": "Vịt quay treo lò, da giòn, cuốn bánh mỏng với hành và dưa leo",
       "source": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html#:~:text=Siji%20Minfu"
     },
     {
       "id": "no-69-fangzhuanchang-zhajiangmian",
@@ -27,11 +26,10 @@ const beijingFoodData = {
       "group": "Mì và bún",
       "route": "houhai",
       "price": 1,
-      "photo": "zhajiang",
       "dish": "Mì tương thịt heo Bắc Kinh với dưa leo, củ cải và rau",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/no-69-fangzhuanchang-zhajiangmian",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://www.flickr.com/photos/pandamak/55178694927/"
     },
     {
       "id": "nanmen",
@@ -43,11 +41,10 @@ const beijingFoodData = {
       "group": "Lẩu",
       "route": "qianmen",
       "price": 2,
-      "photo": "hotpot",
       "dish": "Lẩu cừu nồi đồng nước trong, chấm sốt mè",
       "source": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html#:~:text=Nanmen%20Shuanrou"
     },
     {
       "id": "kaorouji",
@@ -59,11 +56,10 @@ const beijingFoodData = {
       "group": "Thịt quay và nướng",
       "route": "houhai",
       "price": 2,
-      "photo": "lamb",
       "dish": "Thịt nướng kiểu Bắc Kinh bên cầu Ngân Đĩnh, thêm bánh đậu vàng",
       "source": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html#:~:text=Kao%20Rou%20Ji%20Restaurant"
     },
     {
       "id": "huguosi",
@@ -75,11 +71,10 @@ const beijingFoodData = {
       "group": "Bánh, trà và đồ ngọt",
       "route": "houhai",
       "price": 1,
-      "photo": "douzhi",
       "dish": "Bánh đậu vàng, bánh nếp cuộn đậu, đậu trấp và quẩy vòng",
       "source": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://www.beijing.gov.cn/renwen/rwzyd/xltj/202602/t20260222_4532496.html#:~:text=%E6%8A%A4%E5%9B%BD%E5%AF%BA%E5%B0%8F%E5%90%83%E5%BA%97"
     },
     {
       "id": "niujie-halal-man-heng-ji",
@@ -91,11 +86,10 @@ const beijingFoodData = {
       "group": "Lẩu",
       "route": "houhai",
       "price": 2,
-      "photo": "hotpot",
       "dish": "Lẩu cừu Mông Cổ nồi đồng, bánh mè ngọt",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/niujie-halal-man-heng-ji",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/niujie-halal-man-heng-ji"
     },
     {
       "id": "jingyi",
@@ -107,11 +101,10 @@ const beijingFoodData = {
       "group": "Canh và món hầm",
       "route": "qianmen",
       "price": 1,
-      "photo": "soup",
       "dish": "Canh sườn củ sen hầm nồi đất hoặc đậu phụ kho trứng cá",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/jingyi",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/jingyi"
     },
     {
       "id": "bianyifang",
@@ -123,11 +116,10 @@ const beijingFoodData = {
       "group": "Vịt quay",
       "route": "qianmen",
       "price": 2,
-      "photo": "duck",
       "dish": "Vịt quay lò kín kiểu truyền thống, thử vị ướp hương hoa nếu có",
       "source": "https://english.beijing.gov.cn/latest/news/202510/t20251005_4215848.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202510/t20251005_4215848.html#:~:text=Bianyifang%20Roast%20Duck"
     },
     {
       "id": "fuhuazhai",
@@ -139,11 +131,16 @@ const beijingFoodData = {
       "group": "Bánh, trà và đồ ngọt",
       "route": "houhai",
       "price": 1,
-      "photo": "baozi",
       "dish": "Bánh cung đình làm tay, gọi một phần nhỏ để thử nhiều loại",
       "source": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html#:~:text=Fuhuazhai%20Pastry%20Store",
+      "photo": {
+        "file": "./assets/food/venues/fuhuazhai.jpg",
+        "alt": "Bánh cung đình tại Phúc Hoa Trai phố Hộ Quốc Tự",
+        "source": "https://www.beijing.gov.cn/renwen/rwzyd/xltj/202602/t20260222_4532496.html",
+        "credit": "Nguồn: beijing.gov.cn · 文化西城"
+      }
     },
     {
       "id": "pang-mei-noodles",
@@ -155,11 +152,10 @@ const beijingFoodData = {
       "group": "Mì và bún",
       "route": "lama",
       "price": 1,
-      "photo": "zhajiang",
       "dish": "Mì bò cay kiểu Trùng Khánh, chọn độ cay, thêm thạch đường nâu",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/pang-mei-noodles",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/pang-mei-noodles"
     },
     {
       "id": "bao-yuan",
@@ -171,11 +167,10 @@ const beijingFoodData = {
       "group": "Bánh bao và sủi cảo",
       "route": "chaoyang",
       "price": 1,
-      "photo": "jiaozi",
       "dish": "Sủi cảo heo thì là hoặc sủi cảo nhiều màu",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/bao-yuan",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/bao-yuan"
     },
     {
       "id": "donglaishun",
@@ -187,11 +182,10 @@ const beijingFoodData = {
       "group": "Lẩu",
       "route": "palace",
       "price": 2,
-      "photo": "hotpot",
       "dish": "Lẩu cừu xắt mỏng và chấm mè kiểu Bắc Kinh",
       "source": "https://english.beijing.gov.cn/latest/news/202602/t20260212_4511467.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260212_4511467.html#:~:text=Beef%20and%20Mutton%20Cooking%20Techniques"
     },
     {
       "id": "huda",
@@ -203,11 +197,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "lama",
       "price": 2,
-      "photo": "seafood",
       "dish": "Tôm hùm đất sốt tê cay",
       "source": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html#:~:text=Huda%20Restaurant"
     },
     {
       "id": "quanjude",
@@ -219,11 +212,16 @@ const beijingFoodData = {
       "group": "Vịt quay",
       "route": "qianmen",
       "price": 3,
-      "photo": "duck",
       "dish": "Vịt quay lò treo, có tiệc nhiều món từ vịt",
       "source": "https://english.beijing.gov.cn/latest/news/202503/t20250330_4049026.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260212_4511467.html#:~:text=Making%20Technique%20of%20Roast%20Duck",
+      "photo": {
+        "file": "./assets/food/venues/quanjude.jpg",
+        "alt": "Vịt quay thái lát tại Toàn Tụ Đức Tiền Môn",
+        "source": "https://english.beijing.gov.cn/latest/news/202602/t20260212_4511467.html",
+        "credit": "Nguồn: english.beijing.gov.cn · Cục Văn hóa và Du lịch Bắc Kinh"
+      }
     },
     {
       "id": "jubaoyuan",
@@ -235,11 +233,16 @@ const beijingFoodData = {
       "group": "Lẩu",
       "route": "niujie",
       "price": 2,
-      "photo": "hotpot",
       "dish": "Lẩu cừu halal, chọn phần cừu thái tay",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Jubaoyuan",
+      "photo": {
+        "file": "./assets/food/venues/jubaoyuan.jpg",
+        "alt": "Thịt cừu thái thành cuộn để nhúng lẩu tại Tụ Bảo Nguyên Ngưu Nhai",
+        "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
+        "credit": "Nguồn: english.beijing.gov.cn"
+      }
     },
     {
       "id": "chen-ji-lu-zhu-xiao-chang",
@@ -251,11 +254,10 @@ const beijingFoodData = {
       "group": "Canh và món hầm",
       "route": "qianmen",
       "price": 1,
-      "photo": "pork",
       "dish": "Lòng heo hầm với đậu phụ và bánh bột mì cắt miếng",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/chen-ji-lu-zhu-xiao-chang",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/chen-ji-lu-zhu-xiao-chang"
     },
     {
       "id": "zhong",
@@ -267,11 +269,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "houhai",
       "price": 2,
-      "photo": "seafood",
       "dish": "Khai vị hải sản ủ men rượu và lươn thái sợi xào kiểu Dương Châu",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/zhong",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/zhong"
     },
     {
       "id": "fengzeyuan",
@@ -283,11 +284,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "qianmen",
       "price": 2,
-      "photo": "seacucumber",
       "dish": "Hải sâm om hành, thịt viên chiên hoặc lòng om sốt nâu",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Fengzeyuan"
     },
     {
       "id": "yu-de-fu",
@@ -299,11 +299,10 @@ const beijingFoodData = {
       "group": "Lẩu",
       "route": "lama",
       "price": 2,
-      "photo": "hotpot",
       "dish": "Lẩu than nồi đồng với bốn phần thịt cừu và bánh nướng mè",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/yu-de-fu",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/yu-de-fu"
     },
     {
       "id": "tianxingju",
@@ -315,11 +314,10 @@ const beijingFoodData = {
       "group": "Bánh bao và sủi cảo",
       "route": "qianmen",
       "price": 1,
-      "photo": "baozi",
       "dish": "Gan hầm kiểu Bắc Kinh chao gan và bánh bao nhân thịt",
       "source": "https://english.beijing.gov.cn/latest/news/202510/t20251005_4215848.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202510/t20251005_4215848.html#:~:text=Tianxingju%20Restaurant"
     },
     {
       "id": "huifeng",
@@ -331,11 +329,10 @@ const beijingFoodData = {
       "group": "Bánh bao và sủi cảo",
       "route": "houhai",
       "price": 1,
-      "photo": "baozi",
       "dish": "Bánh thịt đinh cửa vỏ nướng, thử nhân nấm hoặc tôm trứng nếu còn",
       "source": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html#:~:text=Huifeng%20Mending%20Meat%20Pie%20Restaurant"
     },
     {
       "id": "king-s-joy",
@@ -347,11 +344,10 @@ const beijingFoodData = {
       "group": "Món chay",
       "route": "lama",
       "price": 4,
-      "photo": "tofu",
       "dish": "Thực đơn chay nhiều món, có thể yêu cầu thuần chay",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/king-s-joy",
       "award": "2 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/king-s-joy"
     },
     {
       "id": "laoxian",
@@ -363,11 +359,10 @@ const beijingFoodData = {
       "group": "Canh và món hầm",
       "route": "houhai",
       "price": 1,
-      "photo": "soup",
       "dish": "Canh cừu bánh xé paomo, mì lạnh liangpi hoặc xiên nướng",
       "source": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html#:~:text=Old%20Xi%E2%80%99an%20Restaurant"
     },
     {
       "id": "ping",
@@ -379,11 +374,10 @@ const beijingFoodData = {
       "group": "Mì và bún",
       "route": "universal",
       "price": 0,
-      "photo": "zhajiang",
       "dish": "Mì tương Bắc Kinh hoặc mì kéo tay nước dùng bò",
       "source": "https://www.universalbeijingresort.com/en/restaurant/mr-pings-noodle-house",
       "award": "",
-      "atVenue": false
+      "gallery": "https://www.universalbeijingresort.com/en/restaurant/mr-pings-noodle-house#:~:text=Signature%20dishes"
     },
     {
       "id": "heiyao",
@@ -395,11 +389,10 @@ const beijingFoodData = {
       "group": "Ăn sáng và quà vặt",
       "route": "niujie",
       "price": 1,
-      "photo": "dough",
       "dish": "Bánh đường chiên, tào phớ hoặc canh lòng cừu cho bữa sáng",
       "source": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html#:~:text=Heiyaochang%20Fried%20Sweet%20Pancakes"
     },
     {
       "id": "yibin",
@@ -411,11 +404,10 @@ const beijingFoodData = {
       "group": "Mì và bún",
       "route": "baita",
       "price": 1,
-      "photo": "zhajiang",
       "dish": "Mì Nghi Tân sốt cay với giá đỗ và thịt luộc Lý Trang",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/yibin",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/yibin"
     },
     {
       "id": "fortune-long-beijing-bean-sauce-noodles-east-xinglong-street",
@@ -427,11 +419,10 @@ const beijingFoodData = {
       "group": "Mì và bún",
       "route": "qianmen",
       "price": 1,
-      "photo": "zhajiang",
       "dish": "Mì tương Bắc Kinh làm tại quán, có thể gọi thêm dạ dày chần sốt mè",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fortune-long-beijing-bean-sauce-noodles-east-xinglong-street",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fortune-long-beijing-bean-sauce-noodles-east-xinglong-street"
     },
     {
       "id": "threebroom",
@@ -443,11 +434,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "universal",
       "price": 0,
-      "photo": "seafood",
       "dish": "Cá chiên khoai tây, đĩa gà và sườn, hoặc Butterbeer",
       "source": "https://www.universalbeijingresort.com/en/restaurant/three-broomstickstm",
       "award": "",
-      "atVenue": false
+      "gallery": "https://www.universalbeijingresort.com/en/restaurant/three-broomstickstm#:~:text=Signature%20dishes"
     },
     {
       "id": "fu-chun-ju",
@@ -459,11 +449,10 @@ const beijingFoodData = {
       "group": "Bánh bao và sủi cảo",
       "route": "palace",
       "price": 3,
-      "photo": "har-gow",
       "dish": "Điểm tâm Quảng Đông buổi trưa hoặc bồ câu quay",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fu-chun-ju",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fu-chun-ju"
     },
     {
       "id": "sheng-yong-xing-chaoyang",
@@ -475,11 +464,10 @@ const beijingFoodData = {
       "group": "Vịt quay",
       "route": "chaoyang",
       "price": 3,
-      "photo": "duck",
       "dish": "Vịt quay Bắc Kinh da giòn hoặc tôm Bột Hải xào trứng tôm",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/sheng-yong-xing-chaoyang",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/sheng-yong-xing-chaoyang"
     },
     {
       "id": "xiaodiao",
@@ -491,11 +479,10 @@ const beijingFoodData = {
       "group": "Bánh, trà và đồ ngọt",
       "route": "lama",
       "price": 2,
-      "photo": "candied",
       "dish": "Nước lê hầm Tiểu Điếu và vịt quay",
       "source": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html#:~:text=Xiaodiao%20Litang"
     },
     {
       "id": "huatianyanji",
@@ -507,11 +494,10 @@ const beijingFoodData = {
       "group": "Mì và bún",
       "route": "baita",
       "price": 1,
-      "photo": "cold-noodles",
       "dish": "Mì lạnh kiểu Diên Cát, nước dùng chua ngọt",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Huatian%20Yanji"
     },
     {
       "id": "la-roba",
@@ -523,11 +509,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "",
       "price": 2,
-      "photo": "boiledfish",
       "dish": "Cá om đu đủ muối kiểu Đại Lý hoặc bánh đậu Hà Lan nhiều lớp",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/la-roba",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/la-roba"
     },
     {
       "id": "xiang-lin-tian-xia",
@@ -539,11 +524,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 2,
-      "photo": "boiledfish",
       "dish": "Đầu cá hấp ớt Tương Đàm hoặc đậu phụ thối chiên",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/xiang-lin-tian-xia",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/xiang-lin-tian-xia"
     },
     {
       "id": "xingyuan",
@@ -555,11 +539,10 @@ const beijingFoodData = {
       "group": "Mì và bún",
       "route": "baita",
       "price": 1,
-      "photo": "zhajiang",
       "dish": "Mì dao thái thịt kho, thịt heo chua ngọt hoặc viên chiên",
       "source": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://hk.trip.com/restaurant/china/beijing/detail/xingyuan-restaurant-15178694/"
     },
     {
       "id": "qingfeng",
@@ -571,11 +554,10 @@ const beijingFoodData = {
       "group": "Bánh bao và sủi cảo",
       "route": "houhai",
       "price": 1,
-      "photo": "baozi",
       "dish": "Bánh bao hấp và gan hầm kiểu Bắc Kinh",
       "source": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://hk.trip.com/restaurant/china/beijing/detail/restaurant-136367669/"
     },
     {
       "id": "lili",
@@ -587,11 +569,10 @@ const beijingFoodData = {
       "group": "Mì và bún",
       "route": "qianmen",
       "price": 1,
-      "photo": "zhajiang",
       "dish": "Mì Dan Dan, mì lạnh Tứ Xuyên hoặc hoành thánh Long Chao Shou",
       "source": "https://english.beijing.gov.cn/specials/beijingmagazine/list/202603/P020260330589619504298.pdf#page=24",
       "award": "",
-      "atVenue": false
+      "gallery": "https://www.dianping.com/shop/H98VtKiaPpBekbxY/photos"
     },
     {
       "id": "weidairy",
@@ -603,11 +584,16 @@ const beijingFoodData = {
       "group": "Bánh, trà và đồ ngọt",
       "route": "niujie",
       "price": 1,
-      "photo": "tofu-pudding",
       "dish": "Sữa lên men kiểu Bắc Kinh, thoảng hương rượu gạo",
       "source": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html#:~:text=Wei%E2%80%99s%20Fermented%20Dairy%20Flagship%20Store",
+      "photo": {
+        "file": "./assets/food/venues/weidairy.png",
+        "alt": "Bánh sữa cuộn tại Ngụy Ký Ngưu Nhai",
+        "source": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html",
+        "credit": "Nguồn: english.beijing.gov.cn · Cục Thương mại Bắc Kinh"
+      }
     },
     {
       "id": "eryouju",
@@ -619,11 +605,10 @@ const beijingFoodData = {
       "group": "Bánh bao và sủi cảo",
       "route": "baita",
       "price": 1,
-      "photo": "baozi",
       "dish": "Bánh thịt bò hoặc heo áp chảo, có bánh bao và món nóng",
       "source": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html#:~:text=Eryouju%20Meat%20Pie%20Restaurant"
     },
     {
       "id": "juqi",
@@ -635,11 +620,10 @@ const beijingFoodData = {
       "group": "Vịt quay",
       "route": "qianmen",
       "price": 2,
-      "photo": "duck",
       "dish": "Vịt quay và món Bắc Kinh trình bày hiện đại",
       "source": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html#:~:text=Juqi"
     },
     {
       "id": "dadi",
@@ -651,11 +635,10 @@ const beijingFoodData = {
       "group": "Canh và món hầm",
       "route": "baita",
       "price": 2,
-      "photo": "borscht",
       "dish": "Súp củ dền, thịt đút lò hoặc trà chiều kiểu Nga",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Huatian%20Dadi"
     },
     {
       "id": "meiweizhai",
@@ -667,11 +650,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "niujie",
       "price": 2,
-      "photo": "pork",
       "dish": "Sườn chua ngọt hoặc bánh gạo xào cua kiểu Thượng Hải",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Meiweizhai"
     },
     {
       "id": "nanlaishun",
@@ -683,11 +665,10 @@ const beijingFoodData = {
       "group": "Lẩu",
       "route": "niujie",
       "price": 2,
-      "photo": "hotpot",
       "dish": "Lẩu cừu halal hoặc mâm quà vặt kiểu Bắc Kinh",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Nanlaishun"
     },
     {
       "id": "emei",
@@ -699,11 +680,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "houhai",
       "price": 2,
-      "photo": "kungpao",
       "dish": "Gà Cung Bảo kiểu Tứ Xuyên",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://www.dianping.com/shop/3670741/photos?pg=2"
     },
     {
       "id": "yaerliji",
@@ -715,11 +695,10 @@ const beijingFoodData = {
       "group": "Lẩu",
       "route": "houhai",
       "price": 2,
-      "photo": "hotpot",
       "dish": "Lẩu cừu và quà vặt halal kiểu Bắc Kinh",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Ya%E2%80%99er%20Liji"
     },
     {
       "id": "shaguoju",
@@ -731,11 +710,10 @@ const beijingFoodData = {
       "group": "Lẩu",
       "route": "baita",
       "price": 2,
-      "photo": "hotpot",
       "dish": "Món hầm nồi đất kiểu Bắc Kinh",
       "source": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html#:~:text=Shaguoju%20Gangwashi%20Flagship%20Outlet"
     },
     {
       "id": "xilaishun",
@@ -747,11 +725,10 @@ const beijingFoodData = {
       "group": "Vịt quay",
       "route": "qianmen",
       "price": 2,
-      "photo": "duck",
       "dish": "Vịt quay kiểu Mã Liên Lương hoặc cừu cay",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Xilaishun"
     },
     {
       "id": "fangshan",
@@ -763,11 +740,10 @@ const beijingFoodData = {
       "group": "Thực đơn nhiều món",
       "route": "houhai",
       "price": 3,
-      "photo": "duck",
       "dish": "Ẩm thực cung đình, hỏi thực đơn Mãn Hán và giá trước khi đặt",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "atVenue": false
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Fangshan"
     },
     {
       "id": "redoven",
@@ -779,11 +755,10 @@ const beijingFoodData = {
       "group": "Pizza",
       "route": "universal",
       "price": 0,
-      "photo": "pizza",
       "dish": "Pizza nướng, ghé ăn tối ở CityWalk sau khi ra cổng",
       "source": "https://www.universalbeijingresort.com/en/node/788",
       "award": "",
-      "atVenue": false
+      "gallery": "https://www.universalbeijingresort.com/en/node/788#:~:text=CityWalk%20Red%20Oven%20Pizza%20Bakery"
     },
     {
       "id": "bao-du-jin-sheng-long",
@@ -795,11 +770,10 @@ const beijingFoodData = {
       "group": "Canh và món hầm",
       "route": "lama",
       "price": 2,
-      "photo": "hotpot",
       "dish": "Dạ dày bò và cừu chần nhiều phần, kèm sốt chấm",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/bao-du-jin-sheng-long",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/bao-du-jin-sheng-long"
     },
     {
       "id": "pan-zhi-hua-yin-xiang",
@@ -811,11 +785,10 @@ const beijingFoodData = {
       "group": "Món chay",
       "route": "baita",
       "price": 2,
-      "photo": "tofu",
       "dish": "Canh đậu nành non, bí đỏ và giăm bông hoặc nộm hoa gạo đỏ",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/pan-zhi-hua-yin-xiang",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/pan-zhi-hua-yin-xiang"
     },
     {
       "id": "1949-duck-de-chine",
@@ -827,11 +800,10 @@ const beijingFoodData = {
       "group": "Vịt quay",
       "route": "palace",
       "price": 2,
-      "photo": "duck",
       "dish": "Vịt quay Bắc Kinh lò củi táo đỏ, mề vịt mù tạt",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/1949-duck-de-chine",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://bespoketravelcompany.com/urbanedit/duckdechine-1949/"
     },
     {
       "id": "qiao-dong-bei",
@@ -843,11 +815,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "palace",
       "price": 2,
-      "photo": "pork",
       "dish": "Thịt heo chiên chua ngọt và thịt hầm cải chua kiểu Đông Bắc",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/qiao-dong-bei",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/qiao-dong-bei"
     },
     {
       "id": "brasserie-1893",
@@ -859,11 +830,10 @@ const beijingFoodData = {
       "group": "Thực đơn nhiều món",
       "route": "palace",
       "price": 3,
-      "photo": "french",
       "dish": "Bồ câu hun trà hoặc thực đơn Deluxe Degustation",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/brasserie-1893",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/brasserie-1893"
     },
     {
       "id": "granary",
@@ -875,11 +845,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "lama",
       "price": 3,
-      "photo": "huaiyang",
       "dish": "Thịt viên đầu sư tử với gạch cua và nấm tùng nhung",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/granary",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/granary"
     },
     {
       "id": "curvy-corridor-courtyard",
@@ -891,11 +860,10 @@ const beijingFoodData = {
       "group": "Thực đơn nhiều món",
       "route": "lama",
       "price": 3,
-      "photo": "tasting",
       "dish": "Thực đơn sáng tạo dùng nguyên liệu địa phương, kèm rượu vang Trung Quốc",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/curvy-corridor-courtyard",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/curvy-corridor-courtyard"
     },
     {
       "id": "rive-gauche-1186760",
@@ -907,11 +875,10 @@ const beijingFoodData = {
       "group": "Thực đơn nhiều món",
       "route": "palace",
       "price": 3,
-      "photo": "tasting",
       "dish": "Mousse gan ngỗng trong vỏ tart hồ trăn hoặc ravioli tôm",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/rive-gauche-1186760",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/rive-gauche-1186760"
     },
     {
       "id": "zhiguan",
@@ -923,11 +890,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "palace",
       "price": 3,
-      "photo": "seafood",
       "dish": "Đậu phụ cua ruộng hoặc ốc biển xào hành kiểu Liêu Ninh",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/zhiguan",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/zhiguan"
     },
     {
       "id": "zijin-mansion",
@@ -939,11 +905,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "palace",
       "price": 3,
-      "photo": "pork",
       "dish": "Sườn ba chỉ kho cải muối hoặc canh gà hầm bong bóng cá",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/zijin-mansion",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/zijin-mansion"
     },
     {
       "id": "mansion-cuisine-by-jingyan",
@@ -955,11 +920,10 @@ const beijingFoodData = {
       "group": "Vịt quay",
       "route": "lama",
       "price": 4,
-      "photo": "duck",
       "dish": "Vịt quay củi táo đỏ và hải sâm áp chảo với hành Chương Khâu",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/mansion-cuisine-by-jingyan",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/mansion-cuisine-by-jingyan"
     },
     {
       "id": "the-georg",
@@ -971,11 +935,10 @@ const beijingFoodData = {
       "group": "Thực đơn nhiều món",
       "route": "palace",
       "price": 4,
-      "photo": "tasting",
       "dish": "Thực đơn kiểu Bắc Âu với nguyên liệu muối, hun khói và ủ chua",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/the-georg",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://gs.ctrip.com/html5/you/foods/fooddetail/1/143172014.html"
     },
     {
       "id": "trb-hutong",
@@ -987,11 +950,10 @@ const beijingFoodData = {
       "group": "Thực đơn nhiều món",
       "route": "palace",
       "price": 4,
-      "photo": "tasting",
       "dish": "Thực đơn Pháp theo mùa và phần tráng miệng Le Grand Dessert",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/trb-hutong",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/trb-hutong"
     },
     {
       "id": "yan-garden-by-chef-fei",
@@ -1003,11 +965,10 @@ const beijingFoodData = {
       "group": "Thịt quay và nướng",
       "route": "qianmen",
       "price": 4,
-      "photo": "goose",
       "dish": "Chân ngỗng rút xương ướp Triều Châu hoặc bong bóng cá xào sốt XO",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/yan-garden-by-chef-fei",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/yan-garden-by-chef-fei"
     },
     {
       "id": "liu-ma-ma-dumplings-chaoyang",
@@ -1019,11 +980,10 @@ const beijingFoodData = {
       "group": "Bánh bao và sủi cảo",
       "route": "chaoyang",
       "price": 1,
-      "photo": "jiaozi",
       "dish": "Sủi cảo cá thu và hẹ, hoặc các loại nhân hải sản Sơn Đông",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/liu-ma-ma-dumplings-chaoyang",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/liu-ma-ma-dumplings-chaoyang"
     },
     {
       "id": "tianchumiaoxiang-vegetarian-chaoyang",
@@ -1035,11 +995,10 @@ const beijingFoodData = {
       "group": "Món chay",
       "route": "chaoyang",
       "price": 1,
-      "photo": "mushroom",
       "dish": "Nấm đầu khỉ xào kiểu Cung Bảo với lạc và măng",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/tianchumiaoxiang-vegetarian-chaoyang",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/tianchumiaoxiang-vegetarian-chaoyang"
     },
     {
       "id": "wan-hong-lu-yang-tang-shao-bing-dian",
@@ -1051,11 +1010,10 @@ const beijingFoodData = {
       "group": "Ăn sáng và quà vặt",
       "route": "chaoyang",
       "price": 1,
-      "photo": "dough",
       "dish": "Canh cừu ninh với bánh nướng mè vừa ra lò",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/wan-hong-lu-yang-tang-shao-bing-dian",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/wan-hong-lu-yang-tang-shao-bing-dian"
     },
     {
       "id": "bao-bao-hao",
@@ -1067,11 +1025,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "chaoyang",
       "price": 2,
-      "photo": "pork",
       "dish": "Gà gừng cát nướng trong nồi đất kiểu Quảng Châu",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/bao-bao-hao",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/bao-bao-hao"
     },
     {
       "id": "fragrant-kitchen-chaoyang",
@@ -1083,11 +1040,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "chaoyang",
       "price": 2,
-      "photo": "pork",
       "dish": "Ba chỉ om nồi đất kiểu Sơn Đông và trà bát bảo",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fragrant-kitchen-chaoyang",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fragrant-kitchen-chaoyang"
     },
     {
       "id": "fujian-cuisine-dongsanhuan-north-road",
@@ -1099,11 +1055,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 2,
-      "photo": "seafood",
       "dish": "Món hải sản kiểu Hạ Môn, tráng miệng khoai môn nghiền",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fujian-cuisine-dongsanhuan-north-road",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fujian-cuisine-dongsanhuan-north-road"
     },
     {
       "id": "fujian-yu-shan-tang",
@@ -1115,11 +1070,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "",
       "price": 2,
-      "photo": "oyster",
       "dish": "Chả giò lấy cảm hứng từ hàu chiên trứng Phúc Kiến",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fujian-yu-shan-tang",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fujian-yu-shan-tang"
     },
     {
       "id": "hong-fan-qie-yuyuantan-south-road",
@@ -1131,11 +1085,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "",
       "price": 2,
-      "photo": "boiledfish",
       "dish": "Cá trê nấu cà chua kiểu Hồ Bắc, thực đơn theo tiết khí",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/hong-fan-qie-yuyuantan-south-road",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/hong-fan-qie-yuyuantan-south-road"
     },
     {
       "id": "hua-sheng-feng-dongsanhuan-south-road",
@@ -1147,11 +1100,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 2,
-      "photo": "seafood",
       "dish": "Ốc bùn trộn dầu hành hoặc canh bao tử gừng và trứng kiểu Ôn Châu",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/hua-sheng-feng-dongsanhuan-south-road",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/hua-sheng-feng-dongsanhuan-south-road"
     },
     {
       "id": "jing-hua-lou",
@@ -1163,11 +1115,10 @@ const beijingFoodData = {
       "group": "Bánh, trà và đồ ngọt",
       "route": "chaoyang",
       "price": 2,
-      "photo": "baozi",
       "dish": "Món Bắc Kinh thời Thanh, bánh hoa hồng hoặc bánh đậu vàng",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/jing-hua-lou",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/jing-hua-lou"
     },
     {
       "id": "lao-chuan-ban",
@@ -1179,11 +1130,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "",
       "price": 2,
-      "photo": "kungpao",
       "dish": "Gà sốt cay đậu phộng và mè kiểu Tứ Xuyên",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/lao-chuan-ban",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/lao-chuan-ban"
     },
     {
       "id": "louyau",
@@ -1195,11 +1145,10 @@ const beijingFoodData = {
       "group": "Bánh bao và sủi cảo",
       "route": "chaoyang",
       "price": 2,
-      "photo": "har-gow",
       "dish": "Điểm tâm thủ công, thịt quay và súp hầm kiểu Quảng Đông",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/louyau",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/louyau"
     },
     {
       "id": "mingyuan-restaurant",
@@ -1211,11 +1160,10 @@ const beijingFoodData = {
       "group": "Mì và bún",
       "route": "",
       "price": 2,
-      "photo": "zhajiang",
       "dish": "Mì tương nhà làm hoặc thịt viên chiên sốt chua ngọt",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/mingyuan-restaurant",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/mingyuan-restaurant"
     },
     {
       "id": "my-soup",
@@ -1227,11 +1175,10 @@ const beijingFoodData = {
       "group": "Canh và món hầm",
       "route": "chaoyang",
       "price": 2,
-      "photo": "soup",
       "dish": "Canh gà hầm bong bóng cá hoặc canh xương luân phiên",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/my-soup",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/my-soup"
     },
     {
       "id": "qiantang-garden",
@@ -1243,11 +1190,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "",
       "price": 2,
-      "photo": "seafood",
       "dish": "Tôm sông chần dầu trộn giấm hoặc hải sản kiểu Ninh Ba",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/qiantang-garden",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/qiantang-garden"
     },
     {
       "id": "rong-cuisine-baiziwan-south-er-road",
@@ -1259,11 +1205,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 2,
-      "photo": "seafood",
       "dish": "Cá đù vàng kiểu Đài Châu, có phần nhỏ để thử nhiều món",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/rong-cuisine-baiziwan-south-er-road",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/rong-cuisine-baiziwan-south-er-road"
     },
     {
       "id": "tan-1218718",
@@ -1275,11 +1220,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "chaoyang",
       "price": 2,
-      "photo": "tofu",
       "dish": "Đậu phụ Ma Bà với tủy bò",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/tan-1218718",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/tan-1218718"
     },
     {
       "id": "tong-he-ju-yuetan-south-street",
@@ -1291,11 +1235,18 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "",
       "price": 2,
-      "photo": "seafood",
       "dish": "Cá tuyết sốt hèm rượu hoặc trứng mực om chua cay",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/tong-he-ju-yuetan-south-street",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/tong-he-ju-yuetan-south-street",
+      "photo": {
+        "file": "./assets/food/venues/tong-he-ju-yuetan-south-street.jpg",
+        "alt": "Cá thái lát sốt hèm rượu tại Tong He Ju, phố Yuetan South",
+        "source": "https://commons.wikimedia.org/wiki/File:Stewed_sliced_fish_in_rice_wine_sauce_at_Tongheju_%2820220112175306%29.jpg",
+        "credit": "N509FZ · Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     },
     {
       "id": "xiang-bin-xuan-huayuan-road",
@@ -1307,11 +1258,10 @@ const beijingFoodData = {
       "group": "Món chay",
       "route": "",
       "price": 2,
-      "photo": "stinky",
       "dish": "Đậu phụ thối kiểu Hồ Nam hoặc bánh bột lá ngải",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/xiang-bin-xuan-huayuan-road",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/xiang-bin-xuan-huayuan-road"
     },
     {
       "id": "yu-hua-tai-xicheng",
@@ -1323,11 +1273,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "",
       "price": 2,
-      "photo": "seafood",
       "dish": "Lươn áp chảo với tỏi và xì dầu kiểu Hoài Dương",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/yu-hua-tai-xicheng",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/yu-hua-tai-xicheng"
     },
     {
       "id": "zhe-xian-xiao-chu-chaoyang",
@@ -1339,11 +1288,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 2,
-      "photo": "seafood",
       "dish": "Hải sản Đài Châu trong bể, hỏi cá đổng vàng nếu có",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/zhe-xian-xiao-chu-chaoyang",
       "award": "bib",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/zhe-xian-xiao-chu-chaoyang"
     },
     {
       "id": "beef-dumplings",
@@ -1355,11 +1303,10 @@ const beijingFoodData = {
       "group": "Bánh bao và sủi cảo",
       "route": "chaoyang",
       "price": 1,
-      "photo": "jiaozi",
       "dish": "Sủi cảo bò cà rốt mới gói hoặc bắp bò kho gia vị",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/beef-dumplings",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/beef-dumplings"
     },
     {
       "id": "baiweiyuan-dumpling",
@@ -1371,11 +1318,10 @@ const beijingFoodData = {
       "group": "Bánh bao và sủi cảo",
       "route": "chaoyang",
       "price": 1,
-      "photo": "jiaozi",
       "dish": "Sủi cảo nhân tôm thịt rau, ăn nước hoặc áp chảo",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/baiweiyuan-dumpling",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/baiweiyuan-dumpling"
     },
     {
       "id": "bad-ass-lamb-hot-pot-maizidian-west-street",
@@ -1387,11 +1333,10 @@ const beijingFoodData = {
       "group": "Lẩu",
       "route": "chaoyang",
       "price": 2,
-      "photo": "hotpot",
       "dish": "Lẩu cừu Bắc Kinh với nhiều phần thịt để chọn",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/bad-ass-lamb-hot-pot-maizidian-west-street",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/bad-ass-lamb-hot-pot-maizidian-west-street"
     },
     {
       "id": "bistro-strong",
@@ -1403,11 +1348,10 @@ const beijingFoodData = {
       "group": "Thịt quay và nướng",
       "route": "chaoyang",
       "price": 2,
-      "photo": "steak",
       "dish": "Bò và cừu Nội Mông ủ tại quán",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/bistro-strong",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/bistro-strong"
     },
     {
       "id": "ding-sheng-xin",
@@ -1419,11 +1363,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 2,
-      "photo": "squirrelfish",
       "dish": "Cá chiên xòe đuôi, ba chỉ kho hoặc mì cá đù vàng",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/ding-sheng-xin",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/ding-sheng-xin"
     },
     {
       "id": "fu-man-yuan-xinyuanli",
@@ -1435,11 +1378,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "chaoyang",
       "price": 2,
-      "photo": "pork",
       "dish": "Món Bắc Kinh kiểu gia đình, hỏi các món đang làm trong ngày",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fu-man-yuan-xinyuanli",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fu-man-yuan-xinyuanli"
     },
     {
       "id": "hong-0871-1203720",
@@ -1451,11 +1393,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 2,
-      "photo": "boiledfish",
       "dish": "Cá nấu chua cay với cà chua thân gỗ và mơ kiểu Vân Nam",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/hong-0871-1203720",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/hong-0871-1203720"
     },
     {
       "id": "huaiyang-fu",
@@ -1467,11 +1408,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "",
       "price": 2,
-      "photo": "pork",
       "dish": "Ba chỉ kho củ dong hoặc lươn xào sốt tiêu kiểu Hoài Dương",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/huaiyang-fu",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/huaiyang-fu"
     },
     {
       "id": "ji-chuan",
@@ -1483,11 +1423,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "chaoyang",
       "price": 2,
-      "photo": "tofu",
       "dish": "Đậu phụ Ma Bà với bò vân mỡ hoặc ớt muối trộn nhân đào",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/ji-chuan",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/ji-chuan"
     },
     {
       "id": "meng-du-hui",
@@ -1499,11 +1438,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "",
       "price": 2,
-      "photo": "seafood",
       "dish": "Cá quế ủ lên men rồi om kiểu Huy Châu",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/meng-du-hui",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/meng-du-hui"
     },
     {
       "id": "poetry%E2%80%A7wine",
@@ -1515,11 +1453,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 2,
-      "photo": "seafood",
       "dish": "Đầu cá om xì dầu, tráng miệng súp khoai mỡ hoa mộc",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/poetry%E2%80%A7wine",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/poetry%E2%80%A7wine"
     },
     {
       "id": "qian-li",
@@ -1531,11 +1468,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 2,
-      "photo": "seafood",
       "dish": "Canh sệt cá đù vàng với bong bóng cá hoặc cá chim om",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/qian-li",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/qian-li"
     },
     {
       "id": "the-beijing-kitchen",
@@ -1547,11 +1483,10 @@ const beijingFoodData = {
       "group": "Bánh bao và sủi cảo",
       "route": "chaoyang",
       "price": 2,
-      "photo": "har-gow",
       "dish": "Bồ câu da giòn, dim sum hoặc chè xoài bưởi hạt sago",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/the-beijing-kitchen",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/the-beijing-kitchen"
     },
     {
       "id": "tong-chun-yuan",
@@ -1563,11 +1498,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "",
       "price": 2,
-      "photo": "squirrelfish",
       "dish": "Cá chiên xòe đuôi, lươn xào hoặc thịt viên đầu sư tử gạch cua",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/tong-chun-yuan",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/tong-chun-yuan"
     },
     {
       "id": "amico-bj",
@@ -1579,11 +1513,10 @@ const beijingFoodData = {
       "group": "Mì và bún",
       "route": "chaoyang",
       "price": 3,
-      "photo": "tasting",
       "dish": "Thực đơn Ý pha Nhật, bánh mì và sốt làm tại quán",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/amico-bj",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/amico-bj"
     },
     {
       "id": "cai-yi-xuan",
@@ -1595,11 +1528,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 3,
-      "photo": "seafood",
       "dish": "Tôm xào chảo với tỏi đen lên men và ớt khô",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/cai-yi-xuan",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/cai-yi-xuan"
     },
     {
       "id": "char-south-sanlitun-road",
@@ -1611,11 +1543,10 @@ const beijingFoodData = {
       "group": "Thịt quay và nướng",
       "route": "chaoyang",
       "price": 3,
-      "photo": "steak",
       "dish": "Bít tết, thử cùng các loại muối và mù tạt của quán",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/char-south-sanlitun-road",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/char-south-sanlitun-road"
     },
     {
       "id": "chef-1996",
@@ -1627,11 +1558,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 3,
-      "photo": "boiledfish",
       "dish": "Cá trê vàng nấu tại bàn trong nước dùng ớt và cải muối",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/chef-1996",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/chef-1996"
     },
     {
       "id": "country-kitchen",
@@ -1643,11 +1573,10 @@ const beijingFoodData = {
       "group": "Vịt quay",
       "route": "chaoyang",
       "price": 3,
-      "photo": "duck",
       "dish": "Vịt quay từ vịt ăn hạt dẻ hoặc mì cắt tay",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/country-kitchen",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/country-kitchen"
     },
     {
       "id": "everlasting-happiness",
@@ -1659,11 +1588,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "",
       "price": 3,
-      "photo": "pork",
       "dish": "Thăn heo chiên giòn hoặc lươn đồng nấu cải muối và tía tô",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/everlasting-happiness",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/everlasting-happiness"
     },
     {
       "id": "fujian-restaurant",
@@ -1675,11 +1603,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "",
       "price": 3,
-      "photo": "seafood",
       "dish": "Lươn om nấm đỏ hoặc má heo om mực khô kiểu Phúc Kiến",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fujian-restaurant",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/fujian-restaurant"
     },
     {
       "id": "furong",
@@ -1691,11 +1618,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "",
       "price": 3,
-      "photo": "boiledfish",
       "dish": "Đầu cá hấp ớt băm hoặc súp bao tử heo củ cải muối",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/furong",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/furong"
     },
     {
       "id": "huai-xiang-guo-se",
@@ -1707,11 +1633,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "chaoyang",
       "price": 3,
-      "photo": "huaiyang",
       "dish": "Thực đơn Hoài Dương theo mùa hoặc thực đơn thử món của bếp",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/huai-xiang-guo-se",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/huai-xiang-guo-se"
     },
     {
       "id": "heritage-east",
@@ -1723,11 +1648,10 @@ const beijingFoodData = {
       "group": "Món chay",
       "route": "",
       "price": 3,
-      "photo": "mushroom",
       "dish": "Nấm gan bò xào ớt nhăn vào mùa nấm hoặc thực đơn đặt trước",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/heritage-east",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/heritage-east"
     },
     {
       "id": "in-love-gongti-east-road",
@@ -1739,11 +1663,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 3,
-      "photo": "boiledfish",
       "dish": "Đầu cá mè hấp hai loại ớt muối, hỏi đặt trước nếu muốn gọi",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/in-love-gongti-east-road",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/in-love-gongti-east-road"
     },
     {
       "id": "jia",
@@ -1755,11 +1678,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 3,
-      "photo": "seafood",
       "dish": "Cá mú xào ớt xanh hoặc cuốn tàu hũ ky nhân tôm",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/jia",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/jia"
     },
     {
       "id": "exquisite-bocuse",
@@ -1771,11 +1693,10 @@ const beijingFoodData = {
       "group": "Thịt quay và nướng",
       "route": "chaoyang",
       "price": 3,
-      "photo": "charsiu",
       "dish": "Thịt quay Quảng Đông, súp hầm hoặc bào ngư xào củ cải khô",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/exquisite-bocuse",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/exquisite-bocuse"
     },
     {
       "id": "les-morilles",
@@ -1787,11 +1708,10 @@ const beijingFoodData = {
       "group": "Thực đơn nhiều món",
       "route": "chaoyang",
       "price": 3,
-      "photo": "tasting",
       "dish": "Thực đơn bữa tối nhiều món phong cách Pháp, có lựa chọn pairing",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/les-morilles",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/les-morilles"
     },
     {
       "id": "lu-style",
@@ -1803,11 +1723,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 3,
-      "photo": "seafood",
       "dish": "Hải sản Sơn Đông từ cảng Uy Hải hoặc canh thịt lừa tỏi đen",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/lu-style",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/lu-style"
     },
     {
       "id": "maison-flo",
@@ -1819,11 +1738,10 @@ const beijingFoodData = {
       "group": "Thịt quay và nướng",
       "route": "chaoyang",
       "price": 3,
-      "photo": "steak",
       "dish": "Sườn bò kiểu Pháp, đùi vịt confit hoặc crêpes Suzette",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/maison-flo",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/maison-flo"
     },
     {
       "id": "mio",
@@ -1835,11 +1753,10 @@ const beijingFoodData = {
       "group": "Mì và bún",
       "route": "chaoyang",
       "price": 3,
-      "photo": "tasting",
       "dish": "Tagliatelle nấm Vân Nam và phô mai Parmesan",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/mio",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/mio"
     },
     {
       "id": "mo-jasmine",
@@ -1851,11 +1768,10 @@ const beijingFoodData = {
       "group": "Vịt quay",
       "route": "chaoyang",
       "price": 3,
-      "photo": "duck",
       "dish": "Vịt quay gọi theo phần cá nhân, vịt nướng than với trứng cá muối",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/mo-jasmine",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/mo-jasmine"
     },
     {
       "id": "rong-pao",
@@ -1867,11 +1783,10 @@ const beijingFoodData = {
       "group": "Lẩu",
       "route": "chaoyang",
       "price": 3,
-      "photo": "hotpot",
       "dish": "Lẩu cá chạch cao nguyên với hoa tiêu xanh kiểu Nghi Tân",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/rong-pao",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/rong-pao"
     },
     {
       "id": "seventh-son-1186794",
@@ -1883,11 +1798,10 @@ const beijingFoodData = {
       "group": "Bánh bao và sủi cảo",
       "route": "chaoyang",
       "price": 3,
-      "photo": "har-gow",
       "dish": "Trứng sữa mặn ge zha chiên giòn kiểu Quảng Đông",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/seventh-son-1186794",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/seventh-son-1186794"
     },
     {
       "id": "shanghai-cuisine",
@@ -1899,11 +1813,10 @@ const beijingFoodData = {
       "group": "Món xào và món kho",
       "route": "chaoyang",
       "price": 3,
-      "photo": "pork",
       "dish": "Bò Angus áp chảo sốt tiêu Thượng Hải và món Giang Nam theo mùa",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/shanghai-cuisine",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/shanghai-cuisine"
     },
     {
       "id": "the-house-of-dynasties",
@@ -1915,11 +1828,10 @@ const beijingFoodData = {
       "group": "Thịt quay và nướng",
       "route": "chaoyang",
       "price": 3,
-      "photo": "charsiu",
       "dish": "Heo quay củi mít hoặc canh vịt hầm bong bóng cá",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/the-house-of-dynasties",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/the-house-of-dynasties"
     },
     {
       "id": "under-clouds-green",
@@ -1931,11 +1843,10 @@ const beijingFoodData = {
       "group": "Món chay",
       "route": "",
       "price": 3,
-      "photo": "mushroom",
       "dish": "Thực đơn chay Vân Nam theo mùa với nấm, hoa và rau",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/under-clouds-green",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/under-clouds-green"
     },
     {
       "id": "xiang-shang-xiang-jinhe-east-road",
@@ -1947,11 +1858,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 3,
-      "photo": "boiledfish",
       "dish": "Thực đơn Hồ Nam với nhiều giống ớt khác nhau",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/xiang-shang-xiang-jinhe-east-road",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/xiang-shang-xiang-jinhe-east-road"
     },
     {
       "id": "yue-jie-qi-yang-road",
@@ -1963,11 +1873,10 @@ const beijingFoodData = {
       "group": "Thịt quay và nướng",
       "route": "chaoyang",
       "price": 3,
-      "photo": "goose",
       "dish": "Ngỗng quay ướp rượu Phần và trần bì, hoặc súp ốc hầm",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/yue-jie-qi-yang-road",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/yue-jie-qi-yang-road"
     },
     {
       "id": "gastro-esthetics-dadong",
@@ -1979,11 +1888,10 @@ const beijingFoodData = {
       "group": "Vịt quay",
       "route": "",
       "price": 3,
-      "photo": "duck",
       "dish": "Vịt quay Đại Đổng cuốn bánh mỏng hoặc hải sâm om",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/gastro-esthetics-dadong",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/gastro-esthetics-dadong"
     },
     {
       "id": "blackswan",
@@ -1995,11 +1903,10 @@ const beijingFoodData = {
       "group": "Thực đơn nhiều món",
       "route": "",
       "price": 4,
-      "photo": "tasting",
       "dish": "Thực đơn Pháp theo mùa trong phòng ăn chủ đề thiên nga",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/blackswan",
       "award": "2 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/blackswan"
     },
     {
       "id": "chao-shang-chao",
@@ -2011,11 +1918,10 @@ const beijingFoodData = {
       "group": "Canh và món hầm",
       "route": "chaoyang",
       "price": 4,
-      "photo": "soup",
       "dish": "Bong bóng cá om củ cải khô lâu năm kiểu Triều Châu",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/chao-shang-chao",
       "award": "3 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/chao-shang-chao"
     },
     {
       "id": "giada-garden",
@@ -2027,11 +1933,10 @@ const beijingFoodData = {
       "group": "Mì và bún",
       "route": "chaoyang",
       "price": 4,
-      "photo": "tasting",
       "dish": "Agnolotti hoặc linguine làm tay, thêm bê kiểu Milan",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/giada-garden",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://www.shangri-la.com/en/beijing/chinaworld/dining/restaurants/giada-garden/"
     },
     {
       "id": "il-ristorante-niko-romito-1186723",
@@ -2043,11 +1948,10 @@ const beijingFoodData = {
       "group": "Thực đơn nhiều món",
       "route": "chaoyang",
       "price": 4,
-      "photo": "tasting",
       "dish": "Bê thái mỏng sốt cá ngừ kiểu Ý, vitello tonnato",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/il-ristorante-niko-romito-1186723",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/il-ristorante-niko-romito-1186723"
     },
     {
       "id": "jingji",
@@ -2059,11 +1963,10 @@ const beijingFoodData = {
       "group": "Canh và món hầm",
       "route": "chaoyang",
       "price": 4,
-      "photo": "soup",
       "dish": "Bong bóng cá om trong thực đơn Bắc Kinh theo mùa",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/jingji",
       "award": "2 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/jingji"
     },
     {
       "id": "l-bodhi-guanghua-road",
@@ -2075,11 +1978,10 @@ const beijingFoodData = {
       "group": "Món chay",
       "route": "chaoyang",
       "price": 4,
-      "photo": "tofu",
       "dish": "Thực đơn chay nhiều phần, có lẩu và tráng miệng",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/l-bodhi-guanghua-road",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/l-bodhi-guanghua-road"
     },
     {
       "id": "la-chansonniere",
@@ -2091,11 +1993,10 @@ const beijingFoodData = {
       "group": "Thịt quay và nướng",
       "route": "chaoyang",
       "price": 4,
-      "photo": "steak",
       "dish": "Filet bò ủ khô với khoai tây nghiền hoặc cá bọc bột nướng",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/la-chansonniere",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/la-chansonniere"
     },
     {
       "id": "lamdre",
@@ -2107,11 +2008,10 @@ const beijingFoodData = {
       "group": "Món chay",
       "route": "chaoyang",
       "price": 4,
-      "photo": "mushroom",
       "dish": "Thực đơn thuần chay theo mùa, có thể gặp nấm porcini nướng với ớt xanh",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/lamdre",
       "award": "2 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/lamdre"
     },
     {
       "id": "lu-shang-lu",
@@ -2123,11 +2023,10 @@ const beijingFoodData = {
       "group": "Vịt quay",
       "route": "chaoyang",
       "price": 4,
-      "photo": "duck",
       "dish": "Vịt quay Bắc Kinh với trứng cá muối và bánh mỏng Sơn Đông",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/lu-shang-lu",
       "award": "2 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/lu-shang-lu"
     },
     {
       "id": "monsieur-dior-by-anne-sophie-pic",
@@ -2139,11 +2038,10 @@ const beijingFoodData = {
       "group": "Thực đơn nhiều món",
       "route": "chaoyang",
       "price": 4,
-      "photo": "tasting",
       "dish": "Thực đơn Pháp nhiều món của Anne-Sophie Pic",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/monsieur-dior-by-anne-sophie-pic",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/monsieur-dior-by-anne-sophie-pic"
     },
     {
       "id": "old-tower",
@@ -2155,11 +2053,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 4,
-      "photo": "seafood",
       "dish": "Thực đơn cá và hải sản theo mùa, có thể gặp tôm hùm xanh",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/old-tower",
       "award": "1 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/old-tower"
     },
     {
       "id": "wolfgang-s-steakhouse",
@@ -2171,11 +2068,10 @@ const beijingFoodData = {
       "group": "Thịt quay và nướng",
       "route": "chaoyang",
       "price": 4,
-      "photo": "steak",
       "dish": "Bít tết Angus ủ khô hoặc bánh cua",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/wolfgang-s-steakhouse",
       "award": "plate",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/wolfgang-s-steakhouse"
     },
     {
       "id": "xin-rong-ji-xinyuan-south-road",
@@ -2187,261 +2083,10 @@ const beijingFoodData = {
       "group": "Cá và hải sản",
       "route": "chaoyang",
       "price": 4,
-      "photo": "seafood",
       "dish": "Cá đù vàng Đông Hải hoặc vịt hầm bong bóng cá với khoai môn",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/xin-rong-ji-xinyuan-south-road",
       "award": "3 star",
-      "atVenue": false
+      "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/xin-rong-ji-xinyuan-south-road"
     }
-  ],
-  "photos": {
-    "baozi": {
-      "alt": "Bánh bao hấp",
-      "artist": "Popo le Chien",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "https://commons.wikimedia.org/wiki/File:Baozi_Chengdu.JPG",
-      "file": "./assets/food/baozi.webp"
-    },
-    "boiledfish": {
-      "alt": "Cá hoặc thịt nấu dầu ớt Tứ Xuyên",
-      "artist": "Liu Nan",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Shuizhuniurou.jpg",
-      "file": "./assets/food/boiledfish.webp"
-    },
-    "borscht": {
-      "alt": "Súp củ dền kiểu Nga",
-      "artist": "liz west from Boxborough, MA",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Borscht_served.jpg",
-      "file": "./assets/food/borscht.webp"
-    },
-    "candied": {
-      "alt": "Trái cây ngào đường",
-      "artist": "Hopefully acceptable username",
-      "license": "Public domain",
-      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Candied_Fruit_-_La_Boquer%C3%ADa.jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:Candied_Fruit_-_La_Boquer%C3%ADa.jpg",
-      "file": "./assets/food/candied.webp"
-    },
-    "charsiu": {
-      "alt": "Xá xíu Quảng Đông",
-      "artist": "Simon Shek",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-      "source": "https://commons.wikimedia.org/wiki/File:Charsiu.jpg",
-      "file": "./assets/food/charsiu.webp"
-    },
-    "cold-noodles": {
-      "alt": "Mì lạnh",
-      "artist": "wjlee4284",
-      "license": "CC BY 2.5",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
-      "source": "https://commons.wikimedia.org/wiki/File:Naengmyeon_%28cold_noodles%29.jpg",
-      "file": "./assets/food/cold-noodles.webp"
-    },
-    "dough": {
-      "alt": "Quẩy chiên",
-      "artist": "Popo le Chien",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source": "https://commons.wikimedia.org/wiki/File:Youtiao.jpg",
-      "file": "./assets/food/dough.webp"
-    },
-    "douzhi": {
-      "alt": "Đậu trấp Bắc Kinh",
-      "artist": "Snowyowls",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Douzhi.JPG",
-      "file": "./assets/food/douzhi.webp"
-    },
-    "duck": {
-      "alt": "Vịt quay Bắc Kinh",
-      "artist": "City Foodsters",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Peking_Duck,_2014_(02).jpg",
-      "file": "./assets/food/duck.webp"
-    },
-    "french": {
-      "alt": "Ẩm thực Pháp",
-      "artist": "Jacques Lameloise - Editer par Arnaud 25",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-      "source": "https://commons.wikimedia.org/wiki/File:Jacques_Lameloise%2C_escab%C3%A8che_d%27%C3%A9crevisses_sur_gaspacho_d%27asperge_et_cresson.jpg",
-      "file": "./assets/food/french.webp"
-    },
-    "goose": {
-      "alt": "Ngỗng quay",
-      "artist": "Romi",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source": "https://commons.wikimedia.org/wiki/File:Roasted_goose.jpg",
-      "file": "./assets/food/goose.webp"
-    },
-    "har-gow": {
-      "alt": "Há cảo tôm",
-      "artist": "Maksym Kozlenko",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Steamed_prawn_dumplings.jpg",
-      "file": "./assets/food/har-gow.webp"
-    },
-    "hotpot": {
-      "alt": "Lẩu cừu nhúng nồi đồng",
-      "artist": "N509FZ",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Instant-boiled_mutton_hot_pot_at_Yangfang_Shengli_%2820200111153612%29.jpg",
-      "file": "./assets/food/hotpot.webp"
-    },
-    "huaiyang": {
-      "alt": "Thịt viên đầu sư tử Hoài Dương",
-      "artist": "三猎",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:%E7%8B%AE%E5%AD%90%E6%A5%BC%E7%8B%AE%E5%AD%90%E5%A4%B4.jpg",
-      "file": "./assets/food/huaiyang.webp"
-    },
-    "jiaozi": {
-      "alt": "Sủi cảo",
-      "artist": "Yeepunchmen",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou%2C_Taiwan_Caotun_dumplings.jpg",
-      "file": "./assets/food/jiaozi.webp"
-    },
-    "kungpao": {
-      "alt": "Gà Cung Bảo",
-      "artist": "Steven G. Johnson",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kung-pao-shanghai.jpg",
-      "file": "./assets/food/kungpao.webp"
-    },
-    "lamb": {
-      "alt": "Thịt cừu xiên nướng",
-      "artist": "SoHome Jacaranda Lilau",
-      "license": "Public domain",
-      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Barbecued_lamb_sticks.jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:Barbecued_lamb_sticks.jpg",
-      "file": "./assets/food/lamb.webp"
-    },
-    "mushroom": {
-      "alt": "Nấm ăn",
-      "artist": "George Chernilevsky",
-      "license": "Public domain",
-      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Edible_fungi_in_basket_2009_G1_%28cropped%29.jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:Edible_fungi_in_basket_2009_G1_%28cropped%29.jpg",
-      "file": "./assets/food/mushroom.webp"
-    },
-    "oyster": {
-      "alt": "Hàu chiên trứng",
-      "artist": "Archon6812",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Billyfoodoysteromelette.jpg",
-      "file": "./assets/food/oyster.webp"
-    },
-    "pizza": {
-      "alt": "Pizza",
-      "artist": "igorovsyannykov",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source": "https://commons.wikimedia.org/wiki/File:Pizza-3007395.jpg",
-      "file": "./assets/food/pizza.webp"
-    },
-    "pork": {
-      "alt": "Ba chỉ kho tương đỏ",
-      "artist": "FotoosVanRobin Photostream",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:%E7%B4%85%E7%87%92%E8%82%89_Braised_pork_in_brown_sauce.jpg",
-      "file": "./assets/food/pork.webp"
-    },
-    "seacucumber": {
-      "alt": "Hải sâm chế biến",
-      "artist": "Jpatokal",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Prickly_sea_cucumber_soup.jpg",
-      "file": "./assets/food/seacucumber.webp"
-    },
-    "seafood": {
-      "alt": "Hải sản",
-      "artist": "Frits Hoogesteger at nl.wikibooks",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-      "source": "https://commons.wikimedia.org/wiki/File:Plateau_van_zeevruchten.jpg",
-      "file": "./assets/food/seafood.webp"
-    },
-    "soup": {
-      "alt": "Phật nhảy tường Phúc Kiến",
-      "artist": "Photo taken by SunSuke (さんすけ)",
-      "license": "CC BY-SA 2.5",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-      "source": "https://commons.wikimedia.org/wiki/File:Buddha_soup_boul.jpg",
-      "file": "./assets/food/soup.webp"
-    },
-    "squirrelfish": {
-      "alt": "Cá chiên xòe đuôi kiểu Giang Nam",
-      "artist": "Chainwit.",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Suzhou_Squirrel_fish_%E6%9D%BE%E9%BC%A0%E9%B1%96%E9%AD%9A_-_img_01.jpg",
-      "file": "./assets/food/squirrelfish.webp"
-    },
-    "steak": {
-      "alt": "Bít tết",
-      "artist": "Jon Sullivan",
-      "license": "Public domain",
-      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Steak_with_shitaki_mushrooms.jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:Steak_with_shitaki_mushrooms.jpg",
-      "file": "./assets/food/steak.webp"
-    },
-    "stinky": {
-      "alt": "Đậu phụ thối",
-      "artist": "Pilzland",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source": "https://commons.wikimedia.org/wiki/File:Stinkender_Tofu_1.JPG",
-      "file": "./assets/food/stinky.webp"
-    },
-    "tasting": {
-      "alt": "Một phần trong thực đơn nhiều món",
-      "artist": "Schellack at English Wikipedia",
-      "license": "Public domain",
-      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rokusan-tei_first_course.JPG",
-      "source": "https://commons.wikimedia.org/wiki/File:Rokusan-tei_first_course.JPG",
-      "file": "./assets/food/tasting.webp"
-    },
-    "tofu": {
-      "alt": "Rau và đậu phụ nấu chay",
-      "artist": "FotoosVanRobin from Netherlands",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Boeddha%27s_Delight.jpg",
-      "file": "./assets/food/tofu.webp"
-    },
-    "tofu-pudding": {
-      "alt": "Tào phớ",
-      "artist": "David",
-      "license": "Public domain",
-      "licenseUrl": "https://commons.wikimedia.org/wiki/File:David_enjoying_D%C3%B2uhu%C4%81.jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:David_enjoying_D%C3%B2uhu%C4%81.jpg",
-      "file": "./assets/food/tofu-pudding.webp"
-    },
-    "zhajiang": {
-      "alt": "Mì tương đen Bắc Kinh",
-      "artist": "Archon6812",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Billyzhajiang1.jpg",
-      "file": "./assets/food/zhajiang.webp"
-    }
-  }
+  ]
 };
