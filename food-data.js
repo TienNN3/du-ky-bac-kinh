@@ -49,7 +49,7 @@ const beijingFoodData = {
       "id": "nanmen",
       "name": "Nam Môn Xuyến Nhục · Thiên Đàn",
       "zh": "南门涮肉（天坛店）",
-      "address": "Gần cổng Nam Thiên Đàn",
+      "address": "Tầng 1–2, số 13 Yongdingmen East Street Dongli, gần cổng Nam Thiên Đàn",
       "district": "Dongcheng",
       "cuisine": "Bắc Kinh",
       "group": "Lẩu",
@@ -58,7 +58,7 @@ const beijingFoodData = {
       "dish": "Lẩu cừu nồi đồng nước trong, chấm sốt mè",
       "source": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html#:~:text=Nanmen%20Shuanrou"
+      "gallery": "https://sg.trip.com/moments/poi-nan-men-hotpot-11085326/"
     },
     {
       "id": "kaorouji",
@@ -210,7 +210,7 @@ const beijingFoodData = {
       "id": "donglaishun",
       "name": "Đông Lai Thuận · Vương Phủ Tỉnh",
       "zh": "东来顺（王府井步行街店）",
-      "address": "Wangfujing Pedestrian Street",
+      "address": "Tầng 5, Beijing APM, 138 Wangfujing Street, Đông Thành",
       "district": "Dongcheng",
       "cuisine": "Bắc Kinh",
       "group": "Lẩu",
@@ -219,7 +219,13 @@ const beijingFoodData = {
       "dish": "Lẩu cừu xắt mỏng và chấm mè kiểu Bắc Kinh",
       "source": "https://english.beijing.gov.cn/latest/news/202602/t20260212_4511467.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260212_4511467.html#:~:text=Beef%20and%20Mutton%20Cooking%20Techniques"
+      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260212_4511467.html#:~:text=Beef%20and%20Mutton%20Cooking%20Techniques",
+      "photo": {
+        "file": "./assets/food/venues/donglaishun.jpg",
+        "alt": "Thịt cừu thái tay tại Đông Lai Thuận, chi nhánh chính ở Beijing APM",
+        "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241023_3926294.html",
+        "credit": "Nguồn: japanese.beijing.gov.cn"
+      }
     },
     {
       "id": "huda",
@@ -321,7 +327,13 @@ const beijingFoodData = {
       "dish": "Hải sâm om hành, thịt viên chiên hoặc lòng om sốt nâu",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Fengzeyuan"
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Fengzeyuan",
+      "photo": {
+        "file": "./assets/food/venues/fengzeyuan.jpg",
+        "alt": "Hải sâm om hành tại Phong Trạch Viên, cơ sở gốc Châu Thị Khẩu gần Tiền Môn",
+        "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202411/t20241106_3935282.html",
+        "credit": "Nguồn: japanese.beijing.gov.cn"
+      }
     },
     {
       "id": "yu-de-fu",
@@ -537,7 +549,13 @@ const beijingFoodData = {
       "dish": "Mì lạnh kiểu Diên Cát, nước dùng chua ngọt",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Huatian%20Yanji"
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Huatian%20Yanji",
+      "photo": {
+        "file": "./assets/food/venues/huatianyanji.jpg",
+        "alt": "Mì lạnh Diên Cát tại Hoa Thiên Diên Cát, cơ sở Tây Tứ",
+        "source": "https://russian.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202408/t20240827_3783429.html",
+        "credit": "Nguồn: russian.beijing.gov.cn"
+      }
     },
     {
       "id": "la-roba",
@@ -603,7 +621,7 @@ const beijingFoodData = {
       "id": "lili",
       "name": "Lực Lực · Tiên Ngư Khẩu",
       "zh": "力力餐厅",
-      "address": "Xianyukou Street",
+      "address": "78 Xianyukou Street, Tiền Môn, Đông Thành",
       "district": "Dongcheng",
       "cuisine": "Tứ Xuyên",
       "group": "Mì và bún",
@@ -612,7 +630,13 @@ const beijingFoodData = {
       "dish": "Mì Dan Dan, mì lạnh Tứ Xuyên hoặc hoành thánh Long Chao Shou",
       "source": "https://english.beijing.gov.cn/specials/beijingmagazine/list/202603/P020260330589619504298.pdf#page=24",
       "award": "",
-      "gallery": "https://www.dianping.com/shop/H98VtKiaPpBekbxY/photos"
+      "gallery": "https://www.dianping.com/shop/H98VtKiaPpBekbxY/photos",
+      "photo": {
+        "file": "./assets/food/venues/lili.jpg",
+        "alt": "Mì đan đan tại Lực Lực, chi nhánh Tiền Môn ở số 78 phố Tiên Ngư Khẩu",
+        "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908518.html",
+        "credit": "Nguồn: english.beijing.gov.cn"
+      }
     },
     {
       "id": "weidairy",
@@ -729,7 +753,13 @@ const beijingFoodData = {
       "dish": "Gà Cung Bảo kiểu Tứ Xuyên",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "gallery": "https://www.dianping.com/shop/3670741/photos?pg=2"
+      "gallery": "https://www.dianping.com/shop/3670741/photos?pg=2",
+      "photo": {
+        "file": "./assets/food/venues/emei.jpg",
+        "alt": "Gà Cung Bảo tại Nga Mi, chi nhánh Địa An Môn",
+        "source": "https://russian.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202408/t20240827_3783429.html",
+        "credit": "Nguồn: russian.beijing.gov.cn"
+      }
     },
     {
       "id": "yaerliji",
@@ -744,7 +774,13 @@ const beijingFoodData = {
       "dish": "Lẩu cừu và quà vặt halal kiểu Bắc Kinh",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Ya%E2%80%99er%20Liji"
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Ya%E2%80%99er%20Liji",
+      "photo": {
+        "file": "./assets/food/venues/yaerliji.jpg",
+        "alt": "Thịt nướng kiểu Bắc Kinh tại Nha Nhi Lý Ký, chi nhánh Hậu Hải",
+        "source": "https://russian.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202408/t20240827_3783429.html",
+        "credit": "Nguồn: russian.beijing.gov.cn"
+      }
     },
     {
       "id": "shaguoju",
@@ -780,7 +816,13 @@ const beijingFoodData = {
       "dish": "Vịt quay kiểu Mã Liên Lương hoặc cừu cay",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Xilaishun"
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Xilaishun",
+      "photo": {
+        "file": "./assets/food/venues/xilaishun.png",
+        "alt": "Vịt quay kiểu Mã Liên Lương tại Tây Lai Thuận, số 116 phố Bắc Tân Hoa",
+        "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
+        "credit": "Nguồn: english.beijing.gov.cn"
+      }
     },
     {
       "id": "fangshan",
@@ -795,7 +837,13 @@ const beijingFoodData = {
       "dish": "Ẩm thực cung đình, hỏi thực đơn Mãn Hán và giá trước khi đặt",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Fangshan"
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Fangshan",
+      "photo": {
+        "file": "./assets/food/venues/fangshan.jpg",
+        "alt": "Món cung đình tại Phỏng Thiện, nhà hàng trong Công viên Bắc Hải",
+        "source": "https://russian.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202408/t20240827_3783429.html",
+        "credit": "Nguồn: russian.beijing.gov.cn"
+      }
     },
     {
       "id": "redoven",
@@ -2139,6 +2187,195 @@ const beijingFoodData = {
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/xin-rong-ji-xinyuan-south-road",
       "award": "3 star",
       "gallery": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/xin-rong-ji-xinyuan-south-road"
+    },
+    {
+      "id": "duyichu",
+      "name": "Đô Nhất Xứ · Tiền Môn",
+      "zh": "都一处烧麦馆（前门店）",
+      "address": "38 Qianmen Street",
+      "district": "Dongcheng",
+      "cuisine": "Bắc Kinh",
+      "group": "Bánh bao và sủi cảo",
+      "route": "qianmen",
+      "price": 0,
+      "dish": "Xíu mại hấp kiểu Bắc Kinh và bánh tam giác chiên.",
+      "source": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202612/t20261207_4972731.html",
+      "award": "",
+      "gallery": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202612/t20261207_4972731.html",
+      "photo": {
+        "file": "./assets/food/venues/duyichu.jpg",
+        "alt": "Xíu mại hấp tại Đô Nhất Xứ, cơ sở gốc trên phố Tiền Môn",
+        "source": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202612/t20261207_4972731.html",
+        "credit": "Nguồn: english.beijing.gov.cn · Cục Văn hóa và Du lịch Bắc Kinh"
+      }
+    },
+    {
+      "id": "taifeng-lou",
+      "name": "Thái Phong Lâu · Tiền Môn",
+      "zh": "泰丰楼饭庄（前门店）",
+      "address": "2 Qianmen West Street",
+      "district": "Xicheng",
+      "cuisine": "Sơn Đông",
+      "group": "Món xào và món kho",
+      "route": "qianmen",
+      "price": 0,
+      "dish": "Lòng heo om kiểu Sơn Đông hoặc hải sâm om.",
+      "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241024_3927439.html",
+      "award": "",
+      "gallery": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241024_3927439.html",
+      "photo": {
+        "file": "./assets/food/venues/taifeng-lou.jpg",
+        "alt": "Lòng heo om kiểu Sơn Đông tại Thái Phong Lâu, chi nhánh Tiền Môn",
+        "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241024_3927439.html",
+        "credit": "Nguồn: japanese.beijing.gov.cn"
+      }
+    },
+    {
+      "id": "menkuang-luzhu",
+      "name": "Môn Khuông · Tiền Môn",
+      "zh": "门框胡同百年卤煮（前门店）",
+      "address": "19 Menkuang Hutong",
+      "district": "Xicheng",
+      "cuisine": "Bắc Kinh",
+      "group": "Canh và món hầm",
+      "route": "qianmen",
+      "price": 0,
+      "dish": "Lòng heo hầm với bánh bột mì, món lúzhǔ huǒshāo.",
+      "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241024_3927439.html",
+      "award": "",
+      "gallery": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241024_3927439.html",
+      "photo": {
+        "file": "./assets/food/venues/menkuang-luzhu.jpg",
+        "alt": "Lòng heo hầm với bánh bột mì tại Môn Khuông, chi nhánh Tiền Môn",
+        "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241024_3927439.html",
+        "credit": "Nguồn: japanese.beijing.gov.cn"
+      }
+    },
+    {
+      "id": "bao-du-feng",
+      "name": "Bạo Đỗ Phùng · Đại Sách Lan",
+      "zh": "爆肚冯（廊房二条店）",
+      "address": "Langfang Ertiao, Dashilan",
+      "district": "Xicheng",
+      "cuisine": "Bắc Kinh",
+      "group": "Canh và món hầm",
+      "route": "qianmen",
+      "price": 0,
+      "dish": "Dạ dày chần kiểu Bắc Kinh, thử ba phần thịt của quán.",
+      "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241024_3927439.html",
+      "award": "",
+      "gallery": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241024_3927439.html",
+      "photo": {
+        "file": "./assets/food/venues/bao-du-feng.jpg",
+        "alt": "Ba loại dạ dày chần tại Bạo Đỗ Phùng, chi nhánh Langfang Ertiao",
+        "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241024_3927439.html",
+        "credit": "Nguồn: japanese.beijing.gov.cn"
+      }
+    },
+    {
+      "id": "baodu-zhang",
+      "name": "Đông Hưng Thuận Bạo Đỗ Trương · Hậu Hải",
+      "zh": "东兴顺爆肚张",
+      "address": "17 Qianhai Dongyan",
+      "district": "Xicheng",
+      "cuisine": "Bắc Kinh",
+      "group": "Canh và món hầm",
+      "route": "houhai",
+      "price": 0,
+      "dish": "Dạ dày chần với sốt mè ở bờ Tiền Hải.",
+      "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241024_3927439.html",
+      "award": "",
+      "gallery": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241024_3927439.html",
+      "photo": {
+        "file": "./assets/food/venues/baodu-zhang.jpg",
+        "alt": "Dạ dày chần tại Đông Hưng Thuận Bạo Đỗ Trương, số 17 bờ đông Tiền Hải",
+        "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241024_3927439.html",
+        "credit": "Nguồn: japanese.beijing.gov.cn"
+      }
+    },
+    {
+      "id": "makai-diananmen",
+      "name": "Mã Khải · Địa An Môn",
+      "zh": "马凯餐厅（地安门店）",
+      "address": "29 Di’anmen Outer Street",
+      "district": "Xicheng",
+      "cuisine": "Hồ Nam",
+      "group": "Cá và hải sản",
+      "route": "houhai",
+      "price": 0,
+      "dish": "Đầu cá hấp ớt băm kiểu Hồ Nam.",
+      "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202411/t20241106_3935282.html",
+      "award": "",
+      "gallery": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202411/t20241106_3935282.html",
+      "photo": {
+        "file": "./assets/food/venues/makai-diananmen.jpg",
+        "alt": "Đầu cá hấp ớt băm tại Mã Khải, chi nhánh Địa An Môn",
+        "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202411/t20241106_3935282.html",
+        "credit": "Nguồn: japanese.beijing.gov.cn"
+      }
+    },
+    {
+      "id": "lai-jin-yuxuan",
+      "name": "Lai Jin Yu Xuan · Công viên Trung Sơn",
+      "zh": "来今雨轩茶社",
+      "address": "Zhongshan Park, Dongcheng",
+      "district": "Dongcheng",
+      "cuisine": "Bắc Kinh",
+      "group": "Bánh bao và sủi cảo",
+      "route": "palace",
+      "price": 0,
+      "dish": "Bánh bao nhân dưa muối mùa đông, dùng cùng trà.",
+      "source": "https://gygl.beijing.gov.cn/xxgk/xxgk_gyxx/202512/t20251201_4314401.html",
+      "award": "",
+      "gallery": "https://gygl.beijing.gov.cn/xxgk/xxgk_gyxx/202512/t20251201_4314401.html",
+      "photo": {
+        "file": "./assets/food/venues/lai-jin-yuxuan.jpg",
+        "alt": "Bánh bao nhân dưa muối mùa đông tại trà quán Lai Jin Yu Xuan, Công viên Trung Sơn",
+        "source": "https://gygl.beijing.gov.cn/xxgk/xxgk_gyxx/202512/t20251201_4314401.html",
+        "credit": "Nguồn: Trung tâm Quản lý Công viên Bắc Kinh"
+      }
+    },
+    {
+      "id": "qingyunlou",
+      "name": "Khánh Vân Lâu · Hậu Hải",
+      "zh": "庆云楼饭庄",
+      "address": "22 Qianhai Dongyan",
+      "district": "Xicheng",
+      "cuisine": "Bắc Kinh",
+      "group": "Món xào và món kho",
+      "route": "houhai",
+      "price": 0,
+      "dish": "Món nóng kiểu Bắc Kinh bên bờ Tiền Hải.",
+      "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908367.html",
+      "award": "",
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908367.html",
+      "photo": {
+        "file": "./assets/food/venues/qingyunlou.jpg",
+        "alt": "Món chiên tại Khánh Vân Lâu, số 22 bờ đông Tiền Hải",
+        "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908367.html",
+        "credit": "Nguồn: english.beijing.gov.cn"
+      }
+    },
+    {
+      "id": "tanjiacai-beijing-hotel",
+      "name": "Đàm Gia Thái · Beijing Hotel",
+      "zh": "谭家菜（北京饭店）",
+      "address": "Tầng 7, tòa C, Beijing Hotel, 33 East Chang’an Avenue",
+      "district": "Dongcheng",
+      "cuisine": "Ẩm thực cung đình",
+      "group": "Canh và món hầm",
+      "route": "palace",
+      "price": 0,
+      "dish": "Thử các món hầm và nước dùng kiểu tiệc nhà họ Đàm trong khách sạn Beijing Hotel.",
+      "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908518.html",
+      "award": "",
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908518.html",
+      "photo": {
+        "file": "./assets/food/venues/tanjiacai-beijing-hotel.jpg",
+        "alt": "Món cung đình Đàm Gia Thái tại Beijing Hotel, số 33 Đại lộ Trường An Đông",
+        "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908518.html",
+        "credit": "Nguồn: english.beijing.gov.cn"
+      }
     }
   ]
 };

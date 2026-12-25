@@ -52,7 +52,9 @@
 .food-list-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 16px 0 12px; }
 .food-list-head h2 { margin: 0; font-size: 19px; }
 .food-list-head p { margin: 3px 0 0; font-size: 12px; color: var(--food-muted); }
-.food-list-head button { flex-shrink: 0; }
+.food-photo-actions { display: flex; align-items: flex-start; flex-direction: column; gap: 4px; flex-shrink: 0; }
+.food-photo-toggle { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--food-ink); cursor: pointer; }
+.food-photo-toggle input { margin: 0; accent-color: #863728; }
 .food-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .food-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--food-line); border-radius: 13px; background: var(--food-card); overflow: hidden; }
 .food-photo { margin: 0; background: var(--stone11, #f4f4f4); }

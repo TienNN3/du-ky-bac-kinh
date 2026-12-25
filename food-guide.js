@@ -28,6 +28,8 @@
   const results = document.getElementById('foodResults');
   const more = document.getElementById('foodMore');
   const reset = document.getElementById('foodReset');
+  const onlyPhotos = document.getElementById('foodOnlyPhotos');
+  onlyPhotos.checked = new URLSearchParams(location.search).get('photos') === '1';
   const routePicker = document.getElementById('foodRoutes');
   const controls = {
     search: document.getElementById('foodSearch'),
@@ -138,6 +140,7 @@
     const { search, dish, cuisine, price, sort } = controls;
     const keywords = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
     filtered = restaurants.filter(row =>
+      (!onlyPhotos.checked || row.photo) &&
       (!route || row.route === route) &&
       (!dish.value || row.group === dish.value) &&
       (!cuisine.value || row.cuisine === cuisine.value) &&
@@ -146,7 +149,7 @@
     );
     if (sort.value === 'price') filtered.sort((a, b) => (a.price || 5) - (b.price || 5));
     if (sort.value === 'name') filtered.sort((a, b) => collator.compare(a.name, b.name));
-    reset.hidden = !(route || dish.value || cuisine.value || price.value || keywords.length || sort.value !== 'recommended');
+    reset.hidden = !(onlyPhotos.checked || route || dish.value || cuisine.value || price.value || keywords.length || sort.value !== 'recommended');
     results.textContent = filtered.length === restaurants.length
       ? restaurants.length + ' quán'
       : filtered.length + ' / ' + restaurants.length + ' quán';
@@ -162,6 +165,14 @@
     }
   }
 
+  function updatePhotoFilterUrl() {
+    const url = new URL(location.href);
+    if (!/^https?:$/.test(url.protocol) || url.searchParams.get('guide') !== 'food') return;
+    if (onlyPhotos.checked) url.searchParams.set('photos', '1');
+    else url.searchParams.delete('photos');
+    history.replaceState(history.state, '', url);
+  }
+
   routePicker.addEventListener('click', event => {
     const button = event.target.closest('[data-route]');
     if (!button) return;
@@ -169,9 +180,15 @@
     update();
   });
   controls.search.addEventListener('input', update);
+  onlyPhotos.addEventListener('change', () => {
+    updatePhotoFilterUrl();
+    update();
+  });
   for (const field of ['dish', 'cuisine', 'price', 'sort']) controls[field].addEventListener('change', update);
   reset.addEventListener('click', () => {
     route = '';
+    onlyPhotos.checked = false;
+    updatePhotoFilterUrl();
     for (const [field, input] of Object.entries(controls)) input.value = field === 'sort' ? 'recommended' : '';
     update();
     controls.search.focus();
@@ -183,6 +200,11 @@
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
     heading.closest('article').scrollIntoView({ block: 'nearest' });
+  });
+  window.addEventListener('popstate', () => {
+    if (document.body.dataset.screen !== 'food') return;
+    onlyPhotos.checked = new URLSearchParams(location.search).get('photos') === '1';
+    update();
   });
   // Build cards only when this view is first opened.
   const activation = new MutationObserver(() => {

@@ -2779,7 +2779,10 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
    <h2 id="foodResults" role="status"></h2>
    <p>Ưu tiên đặc sản và quán tiện ghé trong lịch. Ký hiệu ¥ là mức chi tương đối.</p>
   </div>
-  <button class="food-back" id="foodReset" type="button" hidden>Xóa bộ lọc</button>
+  <div class="food-photo-actions">
+   <label class="food-photo-toggle"><input type="checkbox" id="foodOnlyPhotos"> Có ảnh món</label>
+   <button class="food-back" id="foodReset" type="button" hidden>Xóa bộ lọc</button>
+  </div>
  </div>
  <div class="food-grid" id="foodGrid"></div>
  <div class="food-pagination"><button id="foodMore" class="food-more" type="button" hidden>Xem thêm quán</button></div>
@@ -3728,7 +3731,11 @@ function openView(v,reset=false){
  const nextGuide=standaloneGuide(v)
  if(guide!==nextGuide&&/^https?:$/.test(url.protocol)){
   history.replaceState({...history.state,duKyView:was},'')
-  if(nextGuide)url.searchParams.set('guide',nextGuide)
+  if(guide==='food')url.searchParams.delete('photos')
+  if(nextGuide){
+   url.searchParams.set('guide',nextGuide)
+   if(nextGuide==='food'&&$('foodOnlyPhotos').checked)url.searchParams.set('photos','1')
+  }
   else{
    url.searchParams.delete('guide')
    if(url.hash.startsWith('#ubr-'))url.hash=''
