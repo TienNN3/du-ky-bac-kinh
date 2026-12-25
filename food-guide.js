@@ -108,7 +108,8 @@
     map.search = new URLSearchParams({ keyword: query, city: '北京', view: 'map', callnative: '1' });
     const sourceLabel = sourceLabels[new URL(row.source).hostname] || 'Nguồn thông tin';
     const award = row.award === 'bib' ? ' · Bib Gourmand' : row.award.includes('star') ? ' · ' + row.award.replace(/stars?/, 'sao') : '';
-    links.append(externalLink(map, 'Mở AMap ↗'), externalLink(row.source, sourceLabel + award + ' ↗'));
+    links.append(externalLink(row.mapUrl || map, 'Mở AMap ↗'), externalLink(row.source, sourceLabel + award + ' ↗'));
+    if (row.video) links.append(externalLink(row.video, 'Xem đoạn Dev ăn lẩu ↗'));
     if (photo?.licenseUrl) {
       const credit = element('p', 'food-credit');
       credit.append(externalLink(photo.source, photo.credit), ' · ', externalLink(photo.licenseUrl, photo.license));
@@ -116,6 +117,7 @@
       details.append(credit);
     }
     details.prepend(element('summary', '', 'Địa chỉ và nguồn'), place, links);
+    if (row.visit) place.after(element('p', 'food-place', row.visit));
     copy.append(meta, element('h3', '', row.name), element('p', 'food-order', row.dish));
     if (row.gallery) {
       const gallery = externalLink(row.gallery, 'Xem ảnh món tại quán ↗');

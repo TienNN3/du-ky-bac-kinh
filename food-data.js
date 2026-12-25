@@ -61,6 +61,24 @@ const beijingFoodData = {
       "gallery": "https://sg.trip.com/moments/poi-nan-men-hotpot-11085326/"
     },
     {
+      "id": "bainian-qianmen-dashilan-6",
+      "name": "Nam Môn Xuyến Nhục · Đại Sách Lan số 6 (quán lẩu Dev Ăn)",
+      "zh": "百年前门铜锅涮肉（大栅栏6店）",
+      "address": "Số 36 Đại Sách Lan Tây, Tây Thành · 北京市西城区大栅栏西街36号",
+      "district": "Xicheng",
+      "cuisine": "Bắc Kinh",
+      "group": "Lẩu",
+      "route": "qianmen",
+      "price": 2,
+      "dish": "Lẩu cừu nồi đồng nước trong. Thử thịt đùi cừu thái tay hoặc cừu cuộn, chấm sốt mè, ăn cùng bánh mè.",
+      "visit": "10:00–22:00 · Ctrip ghi khoảng ¥74/người. Tìm bảng đỏ chữ vàng 南门涮肉, gần Thanh Vân Các (青云阁).",
+      "source": "https://gs.ctrip.com/html5/you/foods/fooddetail/1/120823366.html",
+      "award": "",
+      "gallery": "https://www.trip.com/restaurant/china/beijing/detail/restaurant-120823366/",
+      "mapUrl": "https://uri.amap.com/marker?position=116.393289,39.895123&name=%E7%99%BE%E5%B9%B4%E5%89%8D%E9%97%A8%E9%93%9C%E9%94%85%E6%B6%AE%E8%82%89%EF%BC%88%E5%A4%A7%E6%A0%85%E6%A0%8F6%E5%BA%97%EF%BC%89%C2%B7%20%E5%A4%A7%E6%A0%85%E6%A0%8F%E8%A5%BF%E8%A1%9736%E5%8F%B7&coordinate=gaode&callnative=1",
+      "video": "https://www.youtube.com/watch?v=dhZUbn_Om38&t=3262s"
+    },
+    {
       "id": "kaorouji",
       "name": "Khảo Nhục Quý · Hậu Hải",
       "zh": "烤肉季",
