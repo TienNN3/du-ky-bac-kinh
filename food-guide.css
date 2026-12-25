@@ -87,7 +87,7 @@
   .food-header { flex-direction: column; align-items: flex-start; }
   .food-grid { grid-template-columns: 1fr; }
   .food-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .food-filters :is(input,select) { font-size: 16px; }
+  .food-filters :is(input,select) { font-size: 16px; font-weight: 500; }
   .food-routes { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; }
   .food-routes button { min-height: 36px; flex-shrink: 0; }
 }
