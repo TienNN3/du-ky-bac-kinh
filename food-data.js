@@ -14,7 +14,13 @@ const beijingFoodData = {
       "dish": "Vịt quay treo lò, da giòn, cuốn bánh mỏng với hành và dưa leo",
       "source": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html#:~:text=Siji%20Minfu"
+      "gallery": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html#:~:text=Siji%20Minfu",
+      "photo": {
+        "file": "./assets/food/venues/siji.png",
+        "alt": "Bàn ăn nhìn sang Đông Hoa Môn tại Tứ Quý Dân Phúc chi nhánh Cố Cung",
+        "source": "https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html",
+        "credit": "Nguồn: english.beijing.gov.cn · Cục Văn hóa và Du lịch Bắc Kinh"
+      }
     },
     {
       "id": "no-69-fangzhuanchang-zhajiangmian",
@@ -29,7 +35,15 @@ const beijingFoodData = {
       "dish": "Mì tương thịt heo Bắc Kinh với dưa leo, củ cải và rau",
       "source": "https://guide.michelin.com/us/en/beijing-municipality/beijing/restaurant/no-69-fangzhuanchang-zhajiangmian",
       "award": "bib",
-      "gallery": "https://www.flickr.com/photos/pandamak/55178694927/"
+      "gallery": "https://www.flickr.com/photos/pandamak/55178694927/",
+      "photo": {
+        "file": "./assets/food/venues/no-69-fangzhuanchang-zhajiangmian.jpg",
+        "alt": "Mì tương chưa trộn, sốt tương và rau tại quán số 69 trong ngõ Phương Chuyên Xưởng",
+        "source": "https://commons.wikimedia.org/wiki/File:Zhajiangmian_before_stirring_at_Fangzhuanchang_%2820210115130756%29.jpg",
+        "credit": "N509FZ · Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     },
     {
       "id": "nanmen",
@@ -59,7 +73,13 @@ const beijingFoodData = {
       "dish": "Thịt nướng kiểu Bắc Kinh bên cầu Ngân Đĩnh, thêm bánh đậu vàng",
       "source": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html#:~:text=Kao%20Rou%20Ji%20Restaurant"
+      "gallery": "https://english.beijing.gov.cn/latest/news/202509/t20250930_4215001.html#:~:text=Kao%20Rou%20Ji%20Restaurant",
+      "photo": {
+        "file": "./assets/food/venues/kaorouji.jpg",
+        "alt": "Thịt nướng trên vỉ sắt của Khảo Nhục Quý, cơ sở gốc ở Tiền Hải",
+        "source": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202612/t20261204_4967817.html",
+        "credit": "Nguồn: english.beijing.gov.cn · Cục Văn hóa và Du lịch Bắc Kinh"
+      }
     },
     {
       "id": "huguosi",
@@ -74,7 +94,15 @@ const beijingFoodData = {
       "dish": "Bánh đậu vàng, bánh nếp cuộn đậu, đậu trấp và quẩy vòng",
       "source": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html",
       "award": "",
-      "gallery": "https://www.beijing.gov.cn/renwen/rwzyd/xltj/202602/t20260222_4532496.html#:~:text=%E6%8A%A4%E5%9B%BD%E5%AF%BA%E5%B0%8F%E5%90%83%E5%BA%97"
+      "gallery": "https://www.beijing.gov.cn/renwen/rwzyd/xltj/202602/t20260222_4532496.html#:~:text=%E6%8A%A4%E5%9B%BD%E5%AF%BA%E5%B0%8F%E5%90%83%E5%BA%97",
+      "photo": {
+        "file": "./assets/food/venues/huguosi.jpg",
+        "alt": "Đậu trấp, quẩy vòng và dưa muối tại Hộ Quốc Tự phố Hộ Quốc Tự",
+        "source": "https://commons.wikimedia.org/wiki/File:Douzhir_at_Huguosi_Snacks,_Beijing_(20180728170403).jpg",
+        "credit": "N509FZ · Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
     },
     {
       "id": "niujie-halal-man-heng-ji",
@@ -119,7 +147,13 @@ const beijingFoodData = {
       "dish": "Vịt quay lò kín kiểu truyền thống, thử vị ướp hương hoa nếu có",
       "source": "https://english.beijing.gov.cn/latest/news/202510/t20251005_4215848.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/latest/news/202510/t20251005_4215848.html#:~:text=Bianyifang%20Roast%20Duck"
+      "gallery": "https://english.beijing.gov.cn/latest/news/202510/t20251005_4215848.html#:~:text=Bianyifang%20Roast%20Duck",
+      "photo": {
+        "file": "./assets/food/venues/bianyifang.png",
+        "alt": "Vịt quay lò kín thái lát tại Tiện Nghi Phường chi nhánh Tiên Ngư Khẩu",
+        "source": "https://english.beijing.gov.cn/latest/news/202510/t20251005_4215848.html",
+        "credit": "Nguồn: english.beijing.gov.cn · Cục Thương mại Bắc Kinh"
+      }
     },
     {
       "id": "fuhuazhai",
@@ -317,7 +351,13 @@ const beijingFoodData = {
       "dish": "Gan hầm kiểu Bắc Kinh chao gan và bánh bao nhân thịt",
       "source": "https://english.beijing.gov.cn/latest/news/202510/t20251005_4215848.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/latest/news/202510/t20251005_4215848.html#:~:text=Tianxingju%20Restaurant"
+      "gallery": "https://english.beijing.gov.cn/latest/news/202510/t20251005_4215848.html#:~:text=Tianxingju%20Restaurant",
+      "photo": {
+        "file": "./assets/food/venues/tianxingju.jpg",
+        "alt": "Gan hầm sánh chao gan tại Thiên Hưng Cư chi nhánh Tiên Ngư Khẩu",
+        "source": "https://japanese.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202410/t20241023_3926294.html",
+        "credit": "Nguồn: japanese.beijing.gov.cn"
+      }
     },
     {
       "id": "huifeng",
@@ -638,7 +678,13 @@ const beijingFoodData = {
       "dish": "Súp củ dền, thịt đút lò hoặc trà chiều kiểu Nga",
       "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Huatian%20Dadi"
+      "gallery": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html#:~:text=Huatian%20Dadi",
+      "photo": {
+        "file": "./assets/food/venues/dadi.jpg",
+        "alt": "Bò hầm kiểu Nga tại Hoa Thiên Đại Địa, số 44 phố Tây Tứ Nam",
+        "source": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html",
+        "credit": "Nguồn: english.beijing.gov.cn"
+      }
     },
     {
       "id": "meiweizhai",
@@ -713,7 +759,13 @@ const beijingFoodData = {
       "dish": "Món hầm nồi đất kiểu Bắc Kinh",
       "source": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html",
       "award": "",
-      "gallery": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html#:~:text=Shaguoju%20Gangwashi%20Flagship%20Outlet"
+      "gallery": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html#:~:text=Shaguoju%20Gangwashi%20Flagship%20Outlet",
+      "photo": {
+        "file": "./assets/food/venues/shaguoju.png",
+        "alt": "Món hầm trong nồi đất tại Sa Oa Cư, cơ sở gốc Gangwashi ở Tây Tứ",
+        "source": "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html",
+        "credit": "Nguồn: english.beijing.gov.cn · Cục Thương mại Bắc Kinh"
+      }
     },
     {
       "id": "xilaishun",
