@@ -1,0 +1,194 @@
+.bj .jTravel .gallery10,.bj .jTravel #lead,.bj .jTravel .tools11 .summary11,.bj .jTravel .tools11 .quick10{display:none!important}
+.bj .jTravel .tools11{margin:0 auto 10px!important; width:100%!important;display:block!important;padding:0!important;border:0!important}
+.bj .jTravel .short9{margin:auto!important;max-width:670px!important;display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:0!important;padding:10px 0 0!important}
+#view-overview .focusDay,#view-overview .focusDay *{box-sizing:border-box}
+.focusDay{display:grid;grid-template-columns:1.14fr 1fr;gap:16px;color:#19243b;--red:#b92f1d;--mut:#58677b;--line:#ece1d4;font-size:14px;line-height:1.36;letter-spacing:0}
+.focusDay :is(h2,h3,p){margin:0!important}
+.focusDay .leadCard{background:#fff;border-radius:19px;overflow:hidden;border:1px solid var(--line)}
+.focusDay .scenery{color:white;background:linear-gradient(10deg,rgba(17,21,30,.94) 4%,rgba(12,18,26,.62) 34%,rgba(5,12,20,.01) 76%),var(--scenery) center 52%/cover;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:218px;padding:19px 24px 21px}
+.focusDay .sceneMeta{width:100%;display:flex;justify-content:space-between;align-items:center;font-weight:650;gap:5px;font-size:13px}
+.focusDay .statusP,.focusDay .dateP{display:flex;align-items:center;gap:7px;position:relative;background:#fffaf0;color:#3d281b;border-radius:99px;line-height:1;padding:9px 12px;}
+.focusDay .dateP{background:#131a25b8;color:white}
+.focusDay .statusP:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--red)}
+.focusDay .sceneMeta svg{width:15px;height:15px}
+.focusDay .placeTime{font-size:16px;font-variant-numeric:tabular-nums;color:#ffe2af;font-weight:700}
+.focusDay .placeTime i{font-style:normal;font-weight:500;font-size:14px;color:white}
+.focusDay .placeName{display:flex;align-items:center;gap:14px;margin-top:4px}
+.focusDay .placeName strong{font:700 41px/1.2 Georgia,serif!important;letter-spacing:-1.6px!important;color:inherit!important}
+.focusDay .placeName span{font-size:17px;line-height:1.2;font-weight:500;background:#9c261cf5;border:1px solid #ffc9a9;border-radius:5px;padding:4px 8px}
+.focusDay .leadTools{padding:12px 14px;display:grid;grid-template-columns:1fr 1.16fr 1.01fr;gap:8px}
+.focusDay .leadTools > :is(button,a){min-height:44px;display:flex;gap:8px;align-items:center;justify-content:center;border-radius:10px;border:1px solid #dfe3e9;font-weight:700;color:#243248}
+.focusDay .leadTools > :is(button,a):first-child{background:var(--red);color:white;border:1px solid var(--red)}
+.focusDay svg{width:19px;height:19px;flex-shrink:0}
+.focusDay .dayFlow{background:#fffbf5;border:1px solid var(--line);border-radius:18px;padding:18px 24px 8px;display:flex;flex-direction:column;}
+.focusDay .rightHead{display:flex;align-items:center;justify-content:space-between;min-height:36px}
+.focusDay .rightHead h3{font:700 25px/1.35 Georgia,serif!important;letter-spacing:-.9px;color:#19243b!important}
+.focusDay .softLink{display:flex;color:var(--red);gap:2px;font-size:13px;font-weight:700;align-items:center}
+.focusDay .walkNote{margin:8px 0 3px;color:#536578;font-size:13px;display:flex;align-items:center;gap:7px}
+.focusDay .walkNote svg{color:#137766}
+.focusDay .way{display:flex;align-items:center;gap:14px;flex:1;min-height:60px;}
+.focusDay .way time{font-weight:650;color:#40516a;font-variant-numeric:tabular-nums;min-width:40px}
+.focusDay .way .lineIcon{position:relative;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1px solid #ead3bd;background:#ffefde;color:#aa4526}
+.focusDay .way+.way .lineIcon:before{position:absolute;content:'';top:-48px;height:47px;background:#e8cdad;width:1px;z-index:0}
+.focusDay .wayend .lineIcon{color:white;background:var(--red);border-color:var(--red)}
+.focusDay .way .description{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.focusDay .way+.way .description{border-top:1px solid var(--line)}
+.focusDay .way strong{font-size:16px;letter-spacing:-.25px}
+.focusDay .way small{font-size:13px;color:var(--mut)}
+.focusDay .way>svg{width:15px;color:#99715a}
+.focusDay .lineIcon svg{width:17px;}
+.focusDay .way .lineIcon:after{display:none}
+.focusDay .steps{display:flex;flex-direction:column;position:relative;flex:1}
+.focusDay .steps:before{content:'';position:absolute;inset:16.66% auto 16.66% 70px;border-left:1px solid #eaccad}
+.focusDay .way+.way .lineIcon:before{display:none}
+.bj #days9 tbody tr>td.jColumn{background:#fff1dd!important}
+.bj #days9 .jNext{border-radius:8px!important;background:#fff!important;box-shadow:inset 3px 0 #bb341f,inset 0 0 0 1px #e5c2a7;padding-left:6px!important;}
+.bj .jTravel .weekItinerary .itineraryHead{min-height:66px!important;padding:9px 17px!important}
+.bj .jTravel .weekItinerary .itineraryTitle h2{font-size:33px!important}
+@media(max-width:800px){
+ .focusDay{display:flex;flex-direction:column;gap:12px;font-size:13px}
+ .focusDay .leadCard{border-radius:16px}
+ .focusDay .scenery{padding:13px 14px 16px;min-height:165px}
+ .focusDay .sceneMeta{font-size:12px}
+ .focusDay .statusP,.focusDay .dateP{padding:8px 10px;gap:6px}
+ .focusDay .placeTime{font-size:14px}
+ .focusDay .placeTime i{font-size:13px}
+ .focusDay .placeName strong{font-size:clamp(26px,8.5vw,35px)!important;letter-spacing:-1.2px!important}
+ .focusDay .placeName{gap:10px}
+ .focusDay .placeName span{font-size:14px;padding:4px}
+ .focusDay .leadTools{gap:6px;padding:9px 9px}
+ .focusDay .leadTools > :is(button,a){gap:6px;font-size:13px}
+ .focusDay .leadTools svg{width:17px}
+ .focusDay .dayFlow{padding:9px 14px 6px;border-radius:15px}
+ .focusDay .rightHead h3{font-size:22px!important}
+ .focusDay .walkNote{margin:2px 0 3px;font-size:12.5px}
+ .focusDay .way{gap:10px;min-height:58px}
+ .focusDay .way strong{font-size:14px}
+ .focusDay .way small{font-size:12px}
+ .focusDay .steps:before{left:66px}
+ .bj .jTravel .weekItinerary .itineraryTitle h2{font-size:24px!important}
+ .bj .jTravel .weekItinerary .itineraryHead{min-height:56px!important;padding:8px 12px!important}
+ .bj .jTravel .weekItinerary .itineraryOpen{min-height:36px!important}
+ .bj .jTravel .weekItinerary .msPicker:has([aria-pressed=true][aria-current=date])+.msCard .msCover{display:none!important}
+ .bj #days9 .msCard{border-radius:12px}
+}
+
+/* One common action strip for phones, tablets and desktop. */
+#jFocus[hidden],#jAfter:empty{display:none!important}
+.bj .focusDay button,.bj .focusDay .leadTools a,.bj button.jRow,.bj .jStrip button,.bj .jRecap button{margin:0;min-width:0;padding:0;font-family:inherit;line-height:1.32;cursor:pointer;border:none;background-color:transparent;color:inherit;text-align:left}
+.bj .focusDay button.scenery{display:flex;width:100%;color:white;padding:19px 22px;border-radius:0;background-color:#342721;background-size:cover}
+.bj .focusDay .leadTools>:is(a,button){background-color:white;font-size:14px;border:1px solid #dcdfe6;border-radius:10px;text-decoration:none;font-weight:650;gap:6px;padding:3px}
+.bj .focusDay .leadTools>:first-child{background-color:#b5301c;border-color:#b5301c;color:white}
+.bj .focusDay .softLink{color:var(--red);font-size:13px;font-weight:700;min-height:40px;white-space:nowrap}
+.bj .focusDay .way{border-radius:0;font-size:14px;width:100%}
+.bj .focusDay .way+.way{position:relative}
+.bj .focusDay .lineIcon{flex-shrink:0}
+.bj .focusDay .statusP,.bj .focusDay .dateP{font-size:13px}
+.bj .focusDay .scenery .placeName strong{font-weight:780!important;font-family:inherit!important;font-size:clamp(20px,2.6vw,36px)!important;overflow-wrap:anywhere}
+.bj .focusDay .scenery .placeName{flex-wrap:wrap;gap:7px 13px}
+.bj .focusDay .scenery .placeName span{font-size:15px}
+.bj .focusDay .sceneMeta{margin-bottom:30px}
+.bj .focusDay .steps:has(.way:only-child)::before,.bj .focusDay .steps:not(:has(.way))::before{display:none}
+.bj .focusDay .jFinish{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);gap:6px}
+.bj .focusDay .jFinish button{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--red);font-weight:650;min-height:42px}
+.bj .focusDay .jFinish button:last-child{color:#0c7057}
+.bj .jStrip{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 12px}
+.bj .jStrip button,.bj .jStrip .sub9{display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 10px;font-size:13px;font-weight:650;background:#f6f8fa;border:1px solid #e9eef2;color:#304456;border-radius:11px;min-height:42px;text-align:center;flex:1}
+.bj .jStrip .jOffline{color:#146451}
+.bj .jStrip .jOffline::before{content:'';border:2px solid currentColor;border-top:0;border-radius:2px;width:10px;height:7px;display:inline-block}
+.bj .jStrip .jWeather::before{content:'☼';font-size:20px;color:#ac5417;line-height:1}
+.bj .jStrip .jProgress{flex:1.3;flex-direction:column;gap:4px}
+.bj .jStrip .jProgress b{color:#af3317}
+.bj .jStrip progress,.bj #jOfflinePanel progress{width:100%;max-width:190px;height:6px;accent-color:#b5301c}
+.bj #jOfflinePanel progress{max-width:none;height:14px}
+.bj .jDay,.bj button.jRow,.bj div.jRow{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;border-bottom:1px solid #dfe4e7;padding:14px 0;line-height:1.4;border-radius:0;font-size:14px}
+.bj .jRow span{flex:1}
+.bj .jDay{flex-wrap:wrap;gap:6px;padding-inline:10px}
+.bj .jDay small,.bj .jRow small,.bj .jHint{width:100%;display:block;font-size:13px;color:#5c687a;line-height:1.5;margin-top:3px}
+.bj .jDay.current{background:#fff4e6;color:#853b14;border-radius:10px}
+.bj .jRow strong,.bj .jDay strong{color:#0d725c;white-space:nowrap}
+.bj .jNear select{width:100%;max-width:100%;margin:9px 0 12px}
+.bj .jNear>.sub9,.bj .jMeals{margin-top:12px}
+.bj .jSync{font-size:12px;color:#496276;margin:4px 0 9px}
+.bj .jRepeat{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.bj .jRepeat button{min-height:38px}
+.bj .jCurrency{grid-column:1/-1}
+.bj #conversion,.bj .jCurrency{color:#0c755c;font-size:16px;font-weight:700;padding:6px 0}
+.bj .jRecap{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.bj .jRecap h2{width:100%}
+.bj .jRecap button{display:flex;align-items:center;justify-content:center;gap:6px;background:#fdf6e9;border-radius:12px;font-size:14px;min-height:52px;padding:6px 12px;flex:auto}
+.bj .jRecap b{color:#a33722}
+.bj .jMealPic{width:100%;height:160px;display:block;object-fit:cover}
+.bj .jSearching :is(.guides12,.banquet-guide,#shelves){display:none!important}
+.bj .jSearching #exploreHeading{font-size:17px}
+.bj #jFocus :is(button,a):hover,.bj .jStrip button:hover,.bj button.jRow:hover{filter:brightness(.95)}
+.bj #jFocus :is(button,a):focus-visible{outline-offset:-4px;outline:3px solid #427ad8}
+.bj :is(.jRow,.jStrip,.jFinish,.jRecap) svg{width:17px;height:17px;flex-shrink:0}
+.bj .schedule-head>div:first-child{overflow:visible;padding-inline:2px}
+.bj .schedule-head :is(#scheduleSub,#zone16){overflow:visible;white-space:normal}
+.night .bj :is(.focusDay,.jStrip,.jDay,.jRepeat,.jRecap){--line:#3a4452;--red:#ffab8b;--mut:#c1cad5;color:#eef3fa}
+.night .bj :is(.focusDay .leadCard,.focusDay .dayFlow,.jStrip button,.jDay.current,.jRecap button,.jStrip .sub9){background:#1f2b3a;border-color:#384556;color:#e9f1fa}
+.night .bj :is(.focusDay .rightHead h3,.jStrip .jWeather::before,.focusDay .jFinish button,.jStrip .jProgress b,.jRecap b){color:#ffc4a5!important}
+.night .bj :is(.jDay small,.jRow small,.jHint,.jSync,.focusDay .way time,.focusDay .walkNote){color:#b8c7d9}
+.night .bj :is(.jDay strong,.jRow strong,.jCurrency,#conversion){color:#74e1c5}
+.night .bj #days9 tbody tr>td.jColumn{background:#382b26!important}
+.night .bj #days9 .jNext{background:#432d2a!important}
+@media(max-width:800px){
+ .bj .focusDay button.scenery{padding:13px 14px 16px}
+ .bj .focusDay .scenery .placeName strong{font-size:clamp(23px,7.7vw,32px)!important}
+ .bj .focusDay .leadTools>:is(a,button){font-size:13px}
+ .bj .focusDay .statusP,.bj .focusDay .dateP{font-size:12px}
+ .bj .focusDay .way{font-size:13px}
+ .bj .focusDay .rightHead h3{font-size:21px!important}
+ .bj .focusDay .way .description{padding:6px 0}
+ .bj .jStrip{gap:5px;margin:8px 0}
+ .bj .jStrip button,.bj .jStrip .sub9{font-size:12px;gap:3px;padding:5px;line-height:1.4}
+ .bj .jStrip .jWeather:before,.bj .jStrip .jOffline:before{display:none}
+ .bj .itineraryOpen{font-size:12px!important;padding-inline:9px!important}
+ .bj .itineraryOpen svg:first-child{display:none}
+ .bj .jStrip .jProgress{flex:1.15}
+ .bj .jStrip progress{width:90%;max-width:120px}
+ .bj .jTravel .weekItinerary .itineraryTitle h2{font-size:22px!important}
+ .bj .jStrip .jProgress span{font-size:11.5px}
+ .bj .jTravel .weekItinerary .msCard:has(.msCover:not([hidden])){overflow:hidden}
+}
+@media(max-width:370px){
+ .bj .jTravel .weekItinerary .itineraryTitle h2{font-size:19px!important}
+ .bj .itineraryOpen svg{display:none}
+ .bj .focusDay .leadTools>:is(a,button){font-size:12px;gap:4px}
+ .bj .focusDay .jFinish button,.bj .focusDay .softLink{font-size:12px}
+ .bj .focusDay .dayFlow{padding-inline:10px}
+ .bj .navbtn{font-size:10px!important;letter-spacing:-.3px!important}
+ .bj .focusDay .placeTime{font-size:12px}
+}
+
+.bj .jTravel .leadCard{display:flex;flex-direction:column}
+.bj .jTravel .scenery{flex:1}
+.bj #view-planner .schedule-head>div:first-child{padding:6px 8px 0}
+.bj .focusDay .scenery{isolation:isolate;position:relative}
+.bj .focusDay .scenery::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#07132355,transparent 94%)}
+.bj #view-overview[data-phase=after] .tools11 .summary11,.bj #view-overview[data-phase=after] #lead{display:none!important}
+.bj #view-overview[data-phase=after] .tools11 .short9{width:100%;flex:1}
+.bj #view-overview .jNext .stopCopy .stopName,.bj #view-overview .jNext .stopCopy .stopTime{padding-left:3px}
+.bj .meal-card .p-title h3{-webkit-line-clamp:3}
+.bj .jStrip .jWeather{font-variant-numeric:tabular-nums}
+.bj .jStrip .jOffline:before{content:"↓";line-height:.4;font-size:14px}
+.bj #view-overview .jStrip .jProgress span,.bj button.jProgress span{line-height:1.25}
+.bj .jStrip .jProgress progress{border:0;border-radius:6px;appearance:none;background:#e5e8eb;height:4px}
+.bj .jStrip progress::-webkit-progress-bar{background:#e5e8eb;border-radius:6px}
+.bj .jStrip progress::-webkit-progress-value{background:#b5301c;border-radius:6px}
+.bj .jStrip progress::-moz-progress-bar{background:#b5301c;border-radius:6px}
+.bj #expenseForm .jCurrency{grid-column:1/-1}
+
+html.night .bj .focusDay .leadTools button:not(:first-child){background:#293a51;border-color:#45566e;color:#f9fbff}
+html.night .bj .focusDay .wayend .lineIcon{color:#293549}
+html.night .bj .focusDay .statusP:before{background:#bc3629}
+html.night .bj .focusDay .walkNote .icon{color:#67d0b1}
+html.night .bj .jDay.current{background:#293a51}
+.bj .jNear h3{margin-top:18px}
+.bj .jNear a{color:var(--jade11);font-size:13px}
+.bj .jNear label{display:block;min-width:0}
+.bj .jNear .jRow small{overflow-wrap:anywhere}
+.bj .jTravel .leadTools > button{color:#1c314b}
+.bj .jTravel .leadTools > button:first-child{color:white}
+.bj .jNear select{min-width:0}

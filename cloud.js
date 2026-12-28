@@ -115,7 +115,7 @@
         if (snapshot.lastSaved !== state.lastSaved) pending = true;
       } else if (!base) checkpoint(rev,stamp);
       conflict = false;
-      show(base?.rev ? 'Đã đồng bộ Cloudflare' : 'Đã kết nối Cloudflare · Sẵn sàng lưu');
+      show(pending?'Đang chờ lưu lên Cloudflare…':base?.rev ? 'Đã đồng bộ lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}) : 'Đã kết nối Cloudflare · Sẵn sàng lưu');
     } catch (error) {
       show('Chưa đồng bộ Cloudflare · ' + (error.message === 'HTTP 401' ? 'Kiểm tra lại link đồng bộ.' : 'Mở Sao lưu để thử lại.'));
     } finally {
