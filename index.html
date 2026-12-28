@@ -2954,7 +2954,7 @@ html.night :is(#exploreGrid,.detail13) .mealBanner{background:#3e3028;color:#f4d
 <div class="route-stop"><b>31/12 · Universal</b><p>Đi DiDi đến Universal, xem Hogwarts và ăn tối ở CityWalk. Đã mua 2 vé ngày.</p></div>
 <div class="route-stop"><b>01/01 · Cố Cung &amp; phố cổ cùng nhóm</b><p>Hẹn nhóm ở Thiên An Môn rồi vào Cố Cung qua Ngọ Môn lúc khoảng 10:00. Chiều dạo Tây Hưng Long và Dương Mai Trúc. Tối có thể ăn lẩu Dev ở Đại Sách Lan.</p></div>
 <div class="route-stop"><b>02/01 · Robot Mall &amp; vịt quay</b><p>Sáng Robot Mall Diệc Trang cùng nhóm. Chiều La Hồng nếu đi cùng nhóm hoặc về trung tâm sớm. Tối Toàn Tụ Đức Vương Phủ Tỉnh.</p></div>
-<div class="route-stop"><b>03/01 · Phủ Hòa Thân &amp; chuyến về</b><p>08:30–10:00 tham quan phủ và hoa viên. Về khách sạn trả phòng rồi đi DiDi ra PEK T3 cho chuyến bay 16:00.</p></div>
+<div class="route-stop"><b>03/01 · Bắc Hải &amp; Phủ Hòa Thân</b><p>08:00 dạo bờ bắc, 08:45 vào phủ. 10:00 về khách sạn trả phòng, 12:15 ra PEK T3 cho chuyến bay 16:00.</p></div>
 </div><p class="muted" style="margin:9px 0 0">80 điểm là danh sách lựa chọn, không phải lịch bắt buộc đi hết. Ưu tiên khoảng 2–3 hoạt động mỗi ngày, dành thời gian di chuyển, nghỉ và xếp hàng.</p></details>
 <div id="stackStatus"></div><div class="explore-result"><h2 id="exploreHeading">Tất cả địa điểm</h2><span class="pill" id="exploreCount"></span></div>
 <div id="exploreGrid" class="explore-grid"></div><button class="btn load-more" id="morePlaces">Xem thêm địa điểm</button>
@@ -3541,7 +3541,7 @@ const chapters17=[
  ['Thiên Đàn & phố cổ Tiền Môn','Temple of Heaven & Old Qianmen','天坛与前门老城','temple','Điện Kỳ Niên · Tiên Nông Đàn · Chính Dương Môn','Hall of Prayer · Xiannong Altar · Zhengyangmen','祈年殿 · 先农坛 · 正阳门'],
  ['Universal Studios Beijing','Universal Studios Beijing','北京环球影城','universal17','Cả ngày ở công viên · Tối dạo CityWalk','Theme park by day · CityWalk at night','白天游园 · 晚逛环球城市大道'],
  ['Cố Cung & Cảnh Sơn','Palace Museum & Jingshan','故宫与景山','forbidden','Thiên An Môn · Ngọ Môn · Vạn Xuân Đình','Tiananmen Square · Meridian Gate · Wanchun Pavilion','天安门广场 · 午门 · 万春亭'],
- ['Phủ Hòa Thân & chuyến về','Prince Gong’s Mansion & departure','恭王府与返程','gong','Phủ Cung Vương · PEK 16:00 · Nối chuyến Thâm Quyến','Prince Gong’s Mansion · PEK 16:00 · Shenzhen connection','恭王府 · 16:00 首都机场起飞 · 深圳转机'],
+ ['Bắc Hải & Phủ Hòa Thân','Beihai & Prince Gong’s Mansion','北海与恭王府','gong','Dạo hồ · Thăm phủ · PEK 16:00','Lakeside walk · Mansion · PEK 16:00','湖边漫步 · 王府 · 16:00起飞'],
  ['Về TP.HCM','Back in Ho Chi Minh City','抵达胡志明市',null,'01:30 · Giờ Việt Nam','01:30 · Vietnam time','01:30 · 越南时间']
 ]
 const source17={
@@ -4020,10 +4020,10 @@ function updateWallChoice17(trip){
  }
 }
 // Departure day keeps the two car journeys in the planner. On the overview
-// they are part of the mansion and hotel stops, not additional destinations.
+// they are part of the park and hotel stops, not additional destinations.
 const sundayOld17=new Map(draft17.filter(t=>t.day===5).map(t=>[t.a.id,t]));
-const sundayDrop17=new Set(['bj17-beihainorth','bj17-liuyinwalk','bj17-lunchpek']);
-const sundayChanges17=[
+const sundayDrop17=new Set(['bj17-liuyinwalk','bj17-lunchpek']);
+const singleStopMorning17=[
  breakfast17(5,'beforebeihai','06:55-07:15','babidatun','06:48',
   'Nếu Babi chưa mở, ghé McDonald’s ở số 420 đường Datun. Về khách sạn trước 07:30 để đi thẳng tới Phủ Hòa Thân.',
   'If Babi is closed, try McDonald’s at 420 Datun Road. Return for the 07:30 ride to Prince Gong’s Mansion.',
@@ -4038,6 +4038,26 @@ const sundayChanges17=[
   ['07:30 đón DiDi tại khách sạn đến 恭王府博物馆. Đặt vé sáng trước khi đi. Xem các sân chính rồi dạo hoa viên. 10:00 rời phủ, đi thẳng về khách sạn.',
    'Take DiDi from the hotel at 07:30. Reserve morning admission. Visit the courtyards and garden. At 10:00 head straight back to the hotel.',
    '07:30从酒店打车出发。提前预约上午票，只看主要院落和花园，10:00直接返回酒店。'],'pending'),
+];
+const sundayChanges17=[
+ breakfast17(5,'beforebeihai','06:40-07:00','babidatun','06:33',
+  'Nếu Babi chưa mở, ghé McDonald’s số 420 đường Datun. Về khách sạn trước 07:15 để đón DiDi đi cổng Bắc công viên Bắc Hải.',
+  'If closed, try McDonald’s at 420 Datun Road. Return for the 07:15 DiDi to Beihai North Gate.',
+  '若未开门可去大屯路420号麦当劳。07:15从酒店打车去北海公园北门。'),
+ makeSlot17(5,'breakfast','07:15-08:00','move','北海公园北门',
+  ['DiDi tới cổng Bắc công viên Bắc Hải','DiDi to Beihai North Gate','打车到北海公园北门'],
+  ['Đặt 北海公园北门. Nếu xe đến trễ, rút ngắn vòng dạo hồ để kịp vào phủ.',
+   'Use 北海公园北门. Shorten the lakeside walk if delayed.','导航北海公园北门。若晚到，缩短湖边散步时间。']),
+ makeSlot17(5,'beihainorth','08:00-08:25','visit','beihai',
+  ['Công viên Bắc Hải · cổng Bắc','Beihai Park · North Gate','北海公园北门'],
+  ['07:15 đi DiDi tới 北海公园北门. Vào cổng Bắc, đi một đoạn ngắn ven hồ ngắm Bạch Tháp từ xa rồi quay ra cùng cổng lúc 08:25. Dành 20 phút đi bộ qua ngõ Tam Tọa Kiều (三座桥胡同) đến Phủ Hòa Thân.',
+   'Take DiDi at 07:15 to the North Gate. Walk along the lake for a view of the White Dagoba and exit the same gate at 08:25. Allow 20 minutes to walk via Sanzuoqiao Hutong to the mansion.',
+   '07:15打车去北海公园北门。沿北岸短走远眺白塔，08:25原门出，预留20分钟经三座桥胡同步行至恭王府。']),
+ makeSlot17(5,'olympic','08:45-10:00','visit','gong',
+  ['Phủ Hòa Thân · Phủ Cung Vương','Prince Gong’s Mansion','恭王府博物馆'],
+  ['Từ cổng Bắc công viên Bắc Hải, đi bộ tới 恭王府博物馆. Đặt vé buổi sáng trước khi đi. Chỉ xem các sân chính và hoa viên. 10:00 rời phủ, đón DiDi về khách sạn.',
+   'Walk from Beihai North Gate. Reserve morning admission, visit the main courtyards and garden and leave at 10:00 by DiDi.',
+   '从北海公园北门步行至恭王府。请提前预约上午票，参观主要院落和花园，10:00打车回酒店。'],'pending'),
  makeSlot17(5,'hotelback','10:00-11:10','move',hotel.name,
   ['DiDi về lấy hành lý','DiDi back for luggage','打车回酒店取行李'],
   ['Hẹn xe gần phố Tiền Hải Tây. Về thẳng khách sạn lấy vali đã soạn từ tối trước.','Meet your driver near Qianhai West Street and collect your packed bags at the hotel.','在前海西街附近上车，直接回酒店取提前收好的行李。']),
@@ -4048,6 +4068,8 @@ const sundayChanges17=[
    '打车至北京首都国际机场3号航站楼出发层。拥堵时退房后直接出发，计划13:45到达，16:00起飞。办理手续后有空再用午餐。'])
 ];
 const sundayNew17=new Map(sundayChanges17.map(t=>[t.a.id,t]));
+const northGate17={zh:'北海公园北门',address:'北京市西城区地安门西大街',lat:39.931854,lng:116.385623,mapUrl:gaodePlace17('B0FFG732R9')};
+Object.assign(sundayNew17.get('bj17-beihainorth').a,{local:northGate17.zh,address:northGate17.address,lat:northGate17.lat,lng:northGate17.lng});
 draft17.splice(0,draft17.length,...draft17.filter(t=>!sundayDrop17.has(t.a.id)).map(t=>sundayNew17.get(t.a.id)||t));
 for(const entry of mealWindows17)if(sundayNew17.has(entry[1].a.id))entry[1]=sundayNew17.get(entry[1].a.id);
 function sundayMatch17(a,t){
@@ -4056,30 +4078,33 @@ function sundayMatch17(a,t){
   .every(k=>(a[k]??null)===(t.a[k]??null));
 }
 function untouchedSunday17(trip,a){
- const old=sundayOld17.get(a.id);
- return sundayMatch17(a,old)&&!a.done&&!a.flight&&!a.buffer&&!a.cost&&!a.bookingRef&&a.booking===old.a.booking&&
+ const old=[sundayOld17.get(a.id),...singleStopMorning17].find(t=>sundayMatch17(a,t));
+ return !!old&&!a.done&&!a.flight&&!a.buffer&&!a.cost&&!a.bookingRef&&a.booking===old.a.booking&&
   !trip.expenses.some(e=>e.activityId===a.id);
 }
 function simplifySunday17(trip){
  if(!trip.itinerary17)return;
  const clean=a=>untouchedSunday17(trip,a);
  const find=id=>trip.activities.find(a=>a.id==='bj17-'+id);
- const ride=find('breakfast'),visit=find('olympic');
- const occupied=trip.activities.some(a=>['bj17-beihainorth','bj17-liuyinwalk'].includes(a.id)&&!clean(a));
- const direct=visit?.placeId==='gong'&&visit.date===bookedDays16[5].date&&visit.start==='08:30'&&!occupied;
- if(direct&&ride&&clean(ride)){
-  const other={...trip,activities:trip.activities.filter(a=>a!==ride&&!sundayDrop17.has(a.id))};
-  const next=sundayNew17.get(ride.id);
-  if(relevant17(other,next)==='free')Object.assign(ride,next.a);
+ const morning=['beforebeihai','breakfast','beihainorth','liuyinwalk','olympic'].map(find).filter(Boolean);
+ const valid=morning.every(a=>clean(a)||sundayMatch17(a,sundayNew17.get(a.id)));
+ const other={...trip,activities:trip.activities.filter(a=>!morning.includes(a))};
+ const single=singleStopMorning17.some(t=>sundayMatch17(find('breakfast'),t));
+ // A previous one-stop template can gain the park. Never reinstate a user's deleted stop.
+ const addPark=single&&!find('beihainorth');
+ const targets=sundayChanges17.slice(0,4).filter(t=>morning.some(a=>a.id===t.a.id)||(addPark&&t.a.id==='bj17-beihainorth'));
+ if(valid&&find('olympic')&&find('breakfast')&&(addPark||find('beihainorth'))&&targets.every(t=>relevant17(other,t)==='free')){
+  for(const t of targets){
+   const a=morning.find(i=>i.id===t.a.id);
+   if(a){if(clean(a))Object.assign(a,t.a)}
+   else trip.activities.splice(trip.activities.indexOf(find('olympic')),0,{...t.a});
+  }
+  trip.activities=trip.activities.filter(a=>a.id!=='bj17-liuyinwalk');
  }
- const simple=direct&&(!ride||sundayMatch17(ride,sundayNew17.get(ride.id)));
- trip.activities=trip.activities.filter(a=>!(sundayDrop17.has(a.id)&&clean(a)&&(simple||a.id==='bj17-lunchpek')));
- for(const a of trip.activities){
-  const next=sundayNew17.get(a.id);
-  if(!next||!clean(a)||a.id==='bj17-breakfast'||(!simple&&['bj17-beforebeihai','bj17-olympic'].includes(a.id)))continue;
-  if(a.id==='bj17-beforebeihai'&&!ride)continue;
-  if(a.start===next.a.start&&a.end===next.a.end||relevant17({...trip,activities:trip.activities.filter(x=>x!==a)},next)==='free')
-   Object.assign(a,next.a);
+ trip.activities=trip.activities.filter(a=>a.id!=='bj17-lunchpek'||!clean(a));
+ for(const id of ['hotelback','topek']){
+  const a=find(id);
+  if(a&&clean(a))Object.assign(a,sundayNew17.get(a.id).a);
  }
 }
 const oldBreakfast17={"bj17-beforemeeting":["07:00","07:25","Bánh bao và sữa đậu trước buổi họp","Mua bánh bao và sữa đậu nành gần khách sạn hoặc chuẩn bị sẵn. Kiểm tra địa chỉ họp trước khi chọn quán. Mang nước cho buổi chiều lên thành."],"bj17-beforepark":["06:15","06:35","Bánh mì mang đi Universal","Chuẩn bị bánh mì và nước từ tối trước để kịp xe 06:45. Nếu chưa ăn, xem Peet’s ở CityWalk khi tới sớm."],"bj17-beforepalace":["07:15","07:45","Buffet sáng tại khách sạn","Buffet PALACE HOTELS dự kiến 07:00–10:00. Hỏi lễ tân xem giá phòng đã gồm bữa sáng chưa. Nếu không ăn buffet, mua đồ ăn và nước gần khách sạn trước khi đi cùng nhóm."],"bj17-beforerobot":["07:40","08:10","Jianbing gần khách sạn","Chọn bánh trứng ở quầy gần khách sạn nếu có. Nếu chưa mở, ăn sáng tại khách sạn trước khi xe đón lúc 08:45."],"bj17-breakfast":["07:00","07:45","Ăn sáng và đi DiDi đến cổng Bắc công viên Bắc Hải","Soạn hành lý trước, ăn sáng rồi đi DiDi đến 北海公园北门 ở phố 地安门西大街. Nếu đến muộn, đi thẳng Phủ Hòa Thân để giữ khung 08:30."]};
@@ -4098,7 +4123,7 @@ function replaceOldBreakfast17(trip){
      a.address!==(ride?'':legacyHotel17.address)||
      a.booking!=='none'||a.bookingRef||a.flight||a.travelMode!==(ride?'taxi':'')||
      trip.expenses.some(e=>e.activityId===id))continue;
-  const other={...trip,activities:trip.activities.filter(x=>x!==a&&!(ride&&sundayDrop17.has(x.id)&&untouchedSunday17(trip,x)))};
+  const other={...trip,activities:trip.activities.filter(x=>x!==a&&!(ride&&(sundayDrop17.has(x.id)||x.id==='bj17-beihainorth')&&untouchedSunday17(trip,x)))};
   const anchor=mealWindows17.find(([,slot])=>slot.a.id===id)?.[0];
   if(anchor&&!other.activities.some(x=>x.id==='bj17-'+anchor&&x.date===a.date&&x.start>=next.a.end))continue;
   if(relevant17(other,next)!=='free')continue;
@@ -4742,7 +4767,7 @@ function unproject(x,y,z){let n=256*2**z;return {lng:((x/n*360)%360+360)%360-180
 function centerMap(lat,lng,z=map.z){map.lat=clamp(lat,-85,85);map.lng=((lng+180)%360+360)%360-180;map.z=clamp(Math.round(z),9,18);scheduleMap()}
 function scheduleMap(){if(renderPending||currentView!=='map')return;renderPending=true;requestAnimationFrame(()=>{renderPending=false;renderMap()})}
 function getPlaces(){
- const arr=PLACES.map(p=>{const assoc=state.activities.filter(a=>a.placeId===p.id);const geo=Number.isFinite(p.lat)&&Number.isFinite(p.lng)?p:assoc.find(a=>Number.isFinite(a.lat)&&Number.isFinite(a.lng));return {...p,lat:geo?.lat,lng:geo?.lng,status:assoc.some(x=>x.done)?'visited':assoc.length?'planned':'suggested',activities:assoc.map(x=>x.id)}});
+ const arr=PLACES.map(p=>{const assoc=state.activities.filter(a=>a.placeId===p.id);p=parkVisit17(p,assoc);const geo=Number.isFinite(p.lat)&&Number.isFinite(p.lng)?p:assoc.find(a=>Number.isFinite(a.lat)&&Number.isFinite(a.lng));return {...p,lat:geo?.lat,lng:geo?.lng,status:assoc.some(x=>x.done)?'visited':assoc.length?'planned':'suggested',activities:assoc.map(x=>x.id)}});
  const stays=state.activities.filter(a=>!a.placeId&&a.local===hotel.zh&&a.lat===hotel.lat&&a.lng===hotel.lng);
  if(stays.length)arr.push({id:'stay-datun',name:hotel.name+' · Datunlu Dong',zh:hotel.zh,area:hotel.address,lat:hotel.lat,lng:hotel.lng,note:hotel.address,kind:'stay',status:stays.some(a=>a.done)?'visited':'planned',activities:stays.map(a=>a.id)});
  state.activities.filter(a=>!a.placeId&&Number.isFinite(a.lat)&&Number.isFinite(a.lng)&&!stays.includes(a)).forEach(a=>arr.push({id:'act-'+a.id,name:a.title,zh:a.local||'',lat:a.lat,lng:a.lng,area:a.address||'Điểm tự lưu',note:a.notes||'Địa điểm trong lịch trình.',kind:a.kind,status:a.done?'visited':'planned',activities:[a.id]}));return arr;
@@ -4757,7 +4782,7 @@ function filteredPlaces(){let q=$('placeSearch').value.toLowerCase().trim()
  return getPlaces().filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)).filter(p=>(mapFilter==='all'||mapFilter==='planned'&&p.status!=='suggested'||mapFilter==='visited'&&p.status==='visited')&&(!q||catalogSearchText([p.name,p.en,p.zh,p.area].join(' ')).includes(catalogSearchText(q))))}
 function distance(lat1,lng1,lat2,lng2){let rad=Math.PI/180,dlat=(lat2-lat1)*rad,dlng=(lng2-lng1)*rad;let a=Math.sin(dlat/2)**2+Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dlng/2)**2;return 6371000*2*Math.atan2(Math.sqrt(a),Math.sqrt(Math.max(0,1-a)))}
 const distFmt=m=>m>=1000?(m/1000).toLocaleString('vi-VN',{maximumFractionDigits:1})+' km':Math.round(m)+' m';
-function amapUrl(p){if(p.zh===jy17.pickup)return jy17.pickupUrl;if(p.zh===mt17.pickup)return mt17.pickupUrl;if(p.zh===hotel.zh||p.zh===legacyHotel17.zh)return hotelURL;return p.mapUrl||'https://uri.amap.com/search?keyword='+encodeURIComponent(p.added?p.zh.split('（').join(' ').replace(/）/g,''):p.zh||p.name)+'&city='+encodeURIComponent(p.city||'北京')+'&view=map&callnative=1&src=BeijingTravelPlanner'}
+function amapUrl(p){if(p.zh===northGate17.zh)return northGate17.mapUrl;if(p.zh===jy17.pickup)return jy17.pickupUrl;if(p.zh===mt17.pickup)return mt17.pickupUrl;if(p.zh===hotel.zh||p.zh===legacyHotel17.zh)return hotelURL;return p.mapUrl||'https://uri.amap.com/search?keyword='+encodeURIComponent(p.added?p.zh.split('（').join(' ').replace(/）/g,''):p.zh||p.name)+'&city='+encodeURIComponent(p.city||'北京')+'&view=map&callnative=1&src=BeijingTravelPlanner'}
 function renderPlacePanel(){
  drawDay15();const list=filteredPlaces();$('mapCount').textContent=list.length+' điểm';$('placeList').innerHTML=list.length?list.map(p=>'<button class="place-btn '+(selectedPlace===p.id?'active':'')+'" data-place-id="'+esc(p.id)+'">'+icon(p.kind||'gate')+'<span class="grow"><strong>'+esc(p.name)+'</strong><small>'+esc(p.zh||p.area)+(p.zh?' · '+esc(p.area):'')+'</small></span>'+(p.status==='visited'?'<span class="tag">✓</span>':p.status==='planned'?'<span class="tag">Lịch</span>':'')+'</button>').join(''):'<div class="empty">Không có địa điểm phù hợp.</div>';
  const p=getPlaces().find(p=>p.id===selectedPlace);
@@ -5091,7 +5116,15 @@ let catalogTab='all';
 const catalogNames={all:'Tất cả',breakfast:'Ăn sáng gần KS',meals:'Quán mới',milkTea:'Trà sữa',cafe:'Cà phê',drinks:'Nước uống',food:'Ăn uống',fresh:'Mới',alley:'Phố cổ',photo:'Chụp hình',visit:'Tham quan',museum:'Bảo tàng',history:'Di tích',night:'Chợ đêm / phố tối',park:'Công viên'};
 const catalogIcons={breakfast:'food',meals:'food',milkTea:'cup12',drinks:'cup12',fresh:'event',alley:'t11stay',history:'gate',cafe:'cup12',photo:'photo12',all:'grid',visit:'gate',museum:'visit',night:'shopping',park:'pin',food:'food'};
 const accessLabel={free:'Miễn phí',paid:'Mua vé',mixed:'Vào khu miễn phí',food:'Ăn / uống'};
-const catalogById=id=>CATALOG.find(x=>x.id===id);
+function parkVisit17(p,visits){
+ if(p?.id!=='beihai'||!visits.some(a=>sundayMatch17(a,sundayNew17.get('bj17-beihainorth'))))return p;
+ return {...p,...northGate17,duration:25,best:'08:00–08:25',price:'¥5 · vé cổng mùa đông',
+  highlight:'Từ bờ bắc ngắm mặt hồ và Bạch Tháp trên đảo Quỳnh Hoa.',
+  booking:'Mùa đông, công viên mở từ 06:30. Chỉ cần vé vào công viên cho đoạn dạo ven hồ.',
+  tip:'Quay ra cổng Bắc sau khi ngắm hồ. Nếu DiDi đến muộn, rút ngắn đoạn dạo để kịp giờ vào phủ.',
+  sources:['https://english.beijing.gov.cn/specials/parktours/guidevisitors/beihaipark/index.html','https://gygl.beijing.gov.cn/mlgy/mlgy_lsmy/201911/t20191129_732583.html','https://www.amap.com/place/B0FFG732R9']};
+}
+const catalogById=id=>parkVisit17(CATALOG.find(x=>x.id===id),state.activities);
 const catalogDuration=n=>n>=60?Math.floor(n/60)+'h'+(n%60?' '+n%60+'p':''):n+' phút';
 const hasMapPin=p=>Number.isFinite(p?.lat)&&Number.isFinite(p?.lng);
 function cardStatus(p){const a=state.activities.filter(x=>x.placeId===p.id);return a.some(x=>x.done)?'Đã đi':a.length?'Đã lên lịch':''}
@@ -5184,7 +5217,7 @@ function catalogDetails(id,scheduledActivity){
  ${planLink}
  ${scheduledActivity?tableActivityInfo(scheduledActivity):''}
  ${id==='universal17'?universalGuideButton():''}
- <div class="info13">${row('Chi phí',p.price)}${row('Thời lượng',catalogDuration(shortVisit?90:p.duration))}${row('Nên đi',shortVisit?'08:30–10:00':p.best)}</div>
+ <div class="info13">${row('Chi phí',p.price)}${row('Thời lượng',catalogDuration(shortVisit?75:p.duration))}${row('Nên đi',shortVisit?'08:45–10:00':p.best)}</div>
  <div class="copy13"><p>${esc(p.highlight)}</p>
  ${p.dish?`<h4>Món nên gọi</h4><p>${esc(p.dish)}</p><h4>Đồ uống</h4><p>${esc(p.drink)}</p>`:''}
  <h4>${p.access==='food'?'Trước khi ghé':'Vé &amp; đặt trước'}</h4><p>${esc(p.booking)}</p>
@@ -5912,7 +5945,7 @@ function mealHints(a,periods){
 const timetableNames={
  'bj17-lunchpw':['Ăn gần chỗ họp','Lunch nearby','会场附近午餐'],
  'bj17-lunchpek':['Mua đồ mang đi','Takeaway lunch','外带午餐'],
- 'bj17-breakfast':['DiDi đến Phủ Hòa Thân','DiDi to Prince Gong’s Mansion','打车去恭王府'],
+ 'bj17-breakfast':['DiDi tới Bắc Hải','DiDi to Beihai','打车到北海'],
  'bj17-afterduck':['Molly Tea · nếu kịp','Molly Tea · optional','茉莉奶白 · 可选'],
  'bj17-hotelback':['Về lấy hành lý','Collect luggage','回酒店取行李'],
  'bj17-usback':['DiDi về khách sạn','DiDi to hotel','打车回酒店'],
@@ -6071,7 +6104,7 @@ function openTimetableStop(id,placeId,name){
  ${tableActivityInfo(a)}${location?'<a class="sub9" href="'+esc(amapUrl({zh:location,city:airport==='SZX'?'深圳':'北京'}))+'" target="_blank" rel="noopener noreferrer">AMap</a>':''}</section>`);
 }
 function compactSundayRide17(a,items){
- const paired={'bj17-breakfast':'bj17-olympic','bj17-hotelback':'bj17-checkout'}[a.id];
+ const paired={'bj17-breakfast':'bj17-beihainorth','bj17-hotelback':'bj17-checkout'}[a.id];
  if(!paired||!sundayMatch17(a,sundayNew17.get(a.id))||a.cost||a.buffer||a.bookingRef||a.booking!=='none'||a.done)return false;
  const target=items.find(x=>x.id===paired);
  return sundayMatch17(target,sundayNew17.get(paired)||sundayOld17.get(paired));
@@ -6084,7 +6117,7 @@ function timetableDay(day,items){
   if(!stop)continue;
   const initial=minutes(stop.start);
   const period=initial<12*60?0:initial<18*60?1:2;
-  if(a.id==='bj17-olympic'){
+  if(a.id==='bj17-beihainorth'){
    const pickup=items.find(x=>x.id==='bj17-breakfast'&&compactSundayRide17(x,items));
    if(pickup)stop.pickup=pickup.start;
   }
@@ -6223,7 +6256,7 @@ function activeChapter17(d){
   if(w)return [...chapters17[k].slice(0,4),w.title+' · Hậu Hải',w.en+' · Houhai',w.zh+' · 后海'];
  }
  if(k===6)return activitiesFor(d).some(a=>a.id==='flight-zh117')?chapters17[k]:null
- const anchors=[['oldtownnight','drumafterdark'],['mutianyuvisit'],['usam','uspm'],['palace','groupgate','yandai'],['robot4s','duckwang'],['olympic','topek']][k]
+ const anchors=[['oldtownnight','drumafterdark'],['mutianyuvisit'],['usam','uspm'],['palace','groupgate','yandai'],['robot4s','duckwang'],['beihainorth','olympic','topek']][k]
  return state.activities.some(a=>a.date===d&&anchors.includes(a.id.slice(5))&&recipe17(a))?chapters17[k]:null
 }
 function relevant17(s,t){
