@@ -59,6 +59,7 @@ const Journey=(()=>{
   return list.find(a=>a.date===activeDate)||list[0];
  }
  function cta(p,a=scheduled(p)){
+  if(p.id?.startsWith('road-'))return say12('Xem trong lịch','View in plan','查看日程');
   if(wallStops17[p.id]&&state.activities.some(t=>t.id===wallId17&&recipe17(t)))return say12('Chọn đoạn thành','Choose section','选择长城段');
   return a?say12('Xem trong lịch','View in plan','查看日程'):icon('plus')+say12(' Lên lịch',' Plan',' 加入行程');
  }
@@ -86,10 +87,10 @@ const Journey=(()=>{
   return `<h3>Cùng khu vực · ${esc(mealAreas[route])}</h3><p class="jHint">Gợi ý thêm ngoài danh sách 500 m. Xem đường đi trên AMap trước khi ghé.</p>`+
     options.map(r=>`<button class="jRow" data-explore-detail="${esc(r.id)}"><span><b>${esc(r.name)}</b><small>${esc(r.group)} · ${esc(r.zh)}</small></span>${icon('chev')}</button>`).join('');
  }
- function near(point){
+ function near(point,radius=500){
   point=reference(point);
   if(!hasMapPin(point))return [];
-  return CATALOG.filter(p=>p.access==='food'&&p.id!==point.id&&p.id!==point.placeId&&hasMapPin(p)).map(p=>({p,m:distance(point.lat,point.lng,p.lat,p.lng)})).filter(x=>x.m<=500).sort((a,b)=>a.m-b.m);
+  return CATALOG.filter(p=>p.access==='food'&&p.id!==point.id&&p.id!==point.placeId&&hasMapPin(p)).map(p=>({p,m:distance(point.lat,point.lng,p.lat,p.lng)})).filter(x=>x.m<=radius).sort((a,b)=>a.m-b.m);
  }
  function anchor(a){
   const p=catalogById(a?.placeId);
@@ -97,28 +98,7 @@ const Journey=(()=>{
   if(a?.local==='北京环球影城'&&!hasMapPin(a))return catalogById('universal17');
   return hasMapPin(a)?a:hasMapPin(p)?p:null;
  }
- function mealList(point,label){
-  const list=near(point),ref=reference(point);
-  return `<h3>${esc(label)}</h3>${ref?.poi?'<a href="https://www.amap.com/place/'+ref.poi+'" target="_blank" rel="noopener noreferrer">'+esc(ref.name)+' ↗</a>':''}<p class="jHint">Bán kính 500 m theo đường thẳng từ ghim đã chọn. Lối đi bộ có thể xa hơn. Chỉ tính quán có tọa độ.</p>`+
-    (list.length?list.map(({p,m})=>`<button class="jRow" data-explore-detail="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${esc(p.mealGroup||p.area)} · ${esc(p.zh)}</small></span><strong>≈ ${Math.round(m)} m</strong>${icon('chev')}</button>`).join(''):'<p>Chưa có quán đủ dữ liệu trong bán kính này.</p>')+sameArea(point,list)+
-    '<button class="sub9 wide9" data-go="food">Xem tất cả quán theo khu vực</button>';
- }
- function around(id,date=activeDate){
-  const a=state.activities.find(t=>t.id===id);
-  const p=catalogById(id),pt=id==='hotel'?hotel:id==='gps'?gps:p||anchor(a);
-  const points=activitiesFor(date).filter(t=>!t.flight&&anchor(t)&&['visit','stay','food','event'].includes(t.kind));
-  const seen=new Set();
-  const unique=points.filter(t=>{const k=t.placeId||t.local||t.title;if(seen.has(k))return false;seen.add(k);return true});
-  const def=unique.find(t=>!t.done&&near(anchor(t)).length)||unique.find(t=>near(anchor(t)).length)||unique[0];
-  const label=id==='hotel'?hotel.name:id==='gps'?'Vị trí GPS':p?.name||a?.title||def?.title||hotel.name;
-  const key=pt?id:def?.id||'hotel';
-  const buttons=[['hotel','Khách sạn'],...unique.map(t=>[t.id,timetableStop(t,date)?.name||t.title])];
-  if(gps)buttons.unshift(['gps','GPS']);
-  modal('Ăn uống trong 500 m',`<div class="jNear" data-fixed>
-    <label>Gần điểm nào · ${esc(dayLabel(date))}<select id="jAnchor" class="field">${buttons.some(([i])=>i===key)?'':`<option value="${esc(key)}">${esc(label)}</option>`}${buttons.map(([i,n])=>`<option value="${esc(i)}" ${i===key?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
-    ${mealList(pt||anchor(def)||hotel,label)}</div>`);
-  $('jAnchor').onchange=e=>around(e.target.value,date);
- }
+ function around(id,date=activeDate){Road.nearby(id,date)}
  function closeMeals(p){
   const n=near(p).length;
   return n?`<button class="sub9 wide9 jMeals" data-j-near="${esc(p.id)}">${icon('food')} ${n} quán trong 500 m ${icon('chev')}</button>`:'';
@@ -129,24 +109,17 @@ const Journey=(()=>{
  const v=(...t)=>say12(...t);
  const dup=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg>`;
  const action=(key,label,cls='')=>`<button type="button" class="${cls}" data-j="${key}">${label}</button>`;
- function target(a){
-  const p=catalogById(a.placeId);
-  const zh=a.id==='bj17-topek'&&recipe17(a)?'北京首都国际机场3号航站楼（出发层）':a.local||p?.zh||a.address;
-  const dest={zh,city:p?.city||(/深圳/.test(zh)?'深圳':'北京')};
-  if(zh===p?.zh)dest.mapUrl=p?.mapUrl;
-  if(zh?.includes('百年前门铜锅涮肉'))dest.mapUrl=catalogById(foodRefs.get(dev))?.mapUrl;
-  return dest;
- }
+ function target(a){return Road.destination(a)}
  function routeButtons(a){
   const {zh}=target(a),id=esc(a.id);
   if(a.flight||a.id.startsWith('layover-'))return `<button data-go="flight">${icon('plane9')} ${v('Vé bay','Flights','航班')}</button><button data-go="phrases12">${icon('translate12')} ${v('Giao tiếp','Phrases','常用语')}</button><button data-charge="${id}">${icon('wallet')} ${v('Ghi chi','Expense','记账')}</button>`;
   if(!zh)return `<button data-j-stop="${id}">${icon('pin')} ${v('Chi tiết','Details','详情')}</button><button data-go="showRoute">${icon('map')} ${v('Bản đồ','Map','地图')}</button><button data-go="hotel">${icon('stay')} ${v('Khách sạn','Hotel','酒店')}</button>`;
-  return `${goLink13(target(a))}<button data-j-copy="${id}">${dup} ${v('Chép tên','Copy','复制')}</button><button data-j-show="${id}">Aa　${v('Chữ lớn','Large','大字')}</button>`;
+  return Road.travelTools(a);
  }
  function stopInfo(a){
   const leg=legs.find(f=>f.a.id===a.id&&a.flight);
   const stop=timetableStop(a,a.date);
-  const name=leg?leg.num+' · '+leg.from+' → '+leg.to:stop?.name||recipe17(a)?.title[lang12]||a.title;
+  const name=a.chosenDev?'Lẩu Dev Ăn':leg?leg.num+' · '+leg.from+' → '+leg.to:stop?.name||recipe17(a)?.title[lang12]||a.title;
   const time=leg?leg.out.time+' – '+leg.arr.time+' '+v('giờ địa phương','local time','当地时间'):timeRange(a);
   return {name,time,start:leg?.out.time||a.start,leg,stop};
  }
@@ -182,7 +155,7 @@ const Journey=(()=>{
      <div class="rightHead"><h3>${v('Hôm nay','Today','今天')}</h3><button class="softLink" data-plan="${today}">${v('Xem cả ngày','Full day','全天')}${icon('chev')}</button></div>
      ${walk?`<div class="walkNote">${icon('pin')}${v('Từ cổng Bắc công viên Bắc Hải · Đi bộ khoảng 20 phút','Beihai North Gate · Allow 20 min on foot','北海公园北门 · 步行约20分钟')}</div>`:''}
      <div class="steps">${rows||`<p class="jHint">${v('Không còn mốc nào khác hôm nay.','No more plans today.','今天没有其他安排。')}</p>`}</div>
-     <div class="jFinish"><button data-j-near="${anchor(a)?esc(a.id):''}" data-j-date="${esc(a.date)}">${icon('food')} ${v('Quán gần đây','Nearby food','附近美食')}</button><button data-toggle-done="${esc(a.id)}">${icon('check')} ${v('Đánh dấu xong','Mark done','已完成')}</button></div>
+     ${Road.quick(a,now)}
     </div>`;
  }
  function recap(){
@@ -198,16 +171,16 @@ const Journey=(()=>{
   return `<button data-go="collection" class="jProgress"><span>${v('Đã ghé','Visited','已到')} <b>${visited}/${visits}</b> · ${v('Còn','Left','剩余')} ${visits-visited} ${v('điểm','stops','站')}</span><progress max="100" value="${pct}"></progress></button>`;
  }
  function home(phase,today,now,upcoming){
-  const a=upcoming[0],during=phase==='during'&&!!a;
+  const a=upcoming[0],special=phase==='during'?Road.special(a,today,now,upcoming):'',during=phase==='during'&&!!(a||special);
   $('view-overview').classList.toggle('jTravel',during);
   $('jFocus').hidden=!during;
-  $('jFocus').innerHTML=during?dashboard(a,today,now,upcoming):'';
+  $('jFocus').innerHTML=during?special||dashboard(a,today,now,upcoming):'';
   $('jAfter').innerHTML=phase==='after'?recap():during&&phasePreview!=='auto'?'<button class="link9" data-go="phases">Xem thử · Đổi chế độ</button>':'';
   document.querySelector('.itineraryTitle h2').textContent=during?v('Cả chuyến đi','Whole trip','全部行程'):v('Lịch trình','Itinerary','行程');
-  if(during)for(const b of $('days9').querySelectorAll('[data-table-stop]'))if(b.dataset.tableStop===a.id)b.classList.add('jNext');
+  if(during&&a&&!special)for(const b of $('days9').querySelectorAll('[data-table-stop]'))if(b.dataset.tableStop===a.id)b.classList.add('jNext');
   $('jStatus').innerHTML=(phase==='after'?'<button data-go="saved11">'+v('Đã lưu','Saved','收藏')+' · '+state.favorites.length+'</button>':progress())+
     action('weather','', 'jWeather')+action('offline','','jOffline');
-  dayControls();status();
+  dayControls();Road.tools(today,phase);status();
  }
  function dayControls(){
   if(linkedDay&&/^https?:$/.test(location.protocol)){
@@ -216,7 +189,7 @@ const Journey=(()=>{
   }
   const b=document.querySelector('.itineraryOpen');
   b.innerHTML=icon('calendar')+v('Mở lịch','Plan','日程')+' '+esc(dayLabel(activeDate))+icon('chev');
-  $('jPlanner').innerHTML=`<button data-j-near="" class="sub9">${icon('food')} ${v('Quán trong 500 m','Within 500 m','500米内')}</button>`+action('weather','','jWeather')+progress();
+  $('jPlanner').innerHTML=`<button data-j-near="" class="sub9">${icon('food')} ${v('Quán gần đây','Nearby food','附近美食')}</button>`+action('weather','','jWeather')+progress()+`<button data-road-day="${activeDate}">Kế hoạch</button>`;
   weatherLabels();
  }
  function stop(id){
@@ -398,6 +371,349 @@ const Journey=(()=>{
   setInterval(()=>{if(!document.hidden)weather()},1800000);
   weather();checkOffline();status();
  }
- return {mergeMeals,near,foodRefs,names,search,scheduled,cta,around,closeMeals,conversion,status,dayControls,home,boot};
+ return {mergeMeals,anchor,sameArea,near,foodRefs,names,search,scheduled,cta,around,closeMeals,conversion,status,dayControls,home,boot};
+
+})();
+
+const Road=(()=>{
+
+ const get=id=>state.activities.find(t=>t.id===id);
+ const short=a=>a.id.replace(/^bj17-/,'');
+ const title=a=>a.chosenDev?'Lẩu Dev Ăn':timetableStop(a,a.date)?.name||a.title;
+ const fixed=a=>a.flight||a.id.startsWith('layover-');
+ const priority=a=>a.priority||(a.flight||['booked','paid'].includes(a.booking)||recipe17(a)&&['pw','usam','groupgate','palace','robot4s','duckwang'].includes(short(a))?'must':recipe17(a)&&['luohong','afterduck','groupdinner'].includes(short(a))?'maybe':'normal');
+ function badge(a){
+  if(!a)return '';
+  const rank=priority(a);
+  return a.skipped?'<span class="roadBadge mutedB">Đã bỏ qua</span>':rank==='must'?'<span class="roadBadge mustB">★ Ưu tiên</span>':rank==='maybe'?'<span class="roadBadge maybeB">Tùy chọn</span>':'';
+ }
+ function areaId(a){
+  const src=a&&recipe17(a)?.a;
+  return src&&(a.local||'')===(src.local||'')?short(a):'';
+ }
+ // AMap POIs converted to WGS84. Robot Mall is an area marker only, excluded from distance calculations.
+ const geo={
+  duckwang:['Toàn Tụ Đức · Vương Phủ Tỉnh',39.910761,116.405791,'B000A83BU7'],
+  dashilanlights:['Đại Sách Lan',39.894313,116.388801,'B000A84KJP'],
+  luohong:['La Hồng',40.041732,116.568302,'B0FFGVYK6Y'],
+  afterduck:['Molly Tea · Beijing APM',39.913738,116.406367,'B0KRZU88PK','Mốc cổng Đông 1 · APM'],
+  robot4s:['Khu Robot Mall · tòa 47',39.799,116.544,'','Khu vực ước tính · tìm tòa 47']
+ };
+ const devId='guide-bainian-qianmen-dashilan-6';
+ function mapped(a){
+  if(!a||hasMapPin(a))return null;
+  const k=areaId(a);
+  if(k==='groupdinner'&&a.chosenDev)return catalogById(devId);
+  if(k==='breakfast')return catalogById('beihai');
+  if(k==='mutianyuback')return catalogById('shichahai');
+  if(['uslunch','uspm','uslate'].includes(k))return catalogById('universal17');
+  const id=['robotride','robotlunch'].includes(k)?'robot4s':k;
+  if(!Object.hasOwn(geo,id))return null;
+  const [name,lat,lng,poi,rough]=geo[id],zh=a.local;
+  return {name,lat,lng,zh,id:'road-'+id,area:rough||zh,kind:a.kind,rough,note:rough?rough+' · Dùng tên tiếng Trung trên AMap để tìm đúng điểm.':zh,mapUrl:poi?gaodePlace17(poi):undefined};
+ }
+ function mapPlaces(arr){
+  for(const a of state.activities){
+   if(a.skipped)continue;
+   const p=mapped(a);if(!p)continue;
+   let x=arr.find(b=>b.id===p.id);
+   if(!x){x={...p,activities:[],status:'planned'};arr.push(x)}
+   if(!x.activities.includes(a.id))x.activities.push(a.id);
+   if(a.done)x.status='visited';
+   else if(x.status!=='visited')x.status='planned';
+  }
+  return arr;
+ }
+ let expandedDay='';
+ function drawRoute(){
+  const grid=document.querySelector('#street9 .map-grid');
+  let list=$('roadList');
+  if(!list){list=document.createElement('section');list.id='roadList';list.setAttribute('data-fixed','');grid.append(list)}
+  const dayMode=mapFilter==='day'&&!$('placeSearch').value.trim();
+  grid.classList.toggle('roadDay',dayMode);
+  list.hidden=!dayMode;
+  if(!dayMode)return;
+  const {day,local}=dayPoints15();
+  const t=tripDateNow()===activeDate?Date.now():0;
+  let first=day.findIndex(a=>!a.done&&!a.skipped&&absoluteEnd(a)>t);
+  if(first<0)first=day.length-1;
+  const focus=Math.min(first,day.length-2),all=expandedDay===activeDate;
+  const rows=day.map((a,i)=>{
+   const p=local.find(o=>o.a.id===a.id)?.p;
+   const candidate=areaId(a)==='groupdinner'&&!a.chosenDev&&!a.placeId&&!hasMapPin(a);
+   const status=a.skipped?'Đã bỏ qua':a.done?'Đã xong':candidate?'Gợi ý':p?.rough?'Khu vực':p?'Xem ghim':fixed(a)?'Vé bay':a.kind==='move'?'Di chuyển':'Chi tiết';
+   const leg=legs.find(f=>f.a.id===a.id&&a.flight);
+   const name=leg?leg.num+' · '+leg.from+' → '+leg.to:title(a);
+   const time=leg?leg.out.time+' → '+leg.arr.time:timeRange(a);
+   return `<div class="rStop ${i===first&&t?'rNow':''} ${i<focus||i>focus+1?'rMore':''} ${a.skipped?'rSkipped':''}">
+    <button data-j-stop="${esc(a.id)}"><span class="rNumber">${i+1}</span><span><small>${esc(time)}</small><b>${esc(name)}</b>${p?.rough?`<small>${esc(p.rough)}</small>`:''}</span></button>
+    <button class="rPin" ${p?`data-road-pin="${esc(p.id)}"`:`data-road-plan="${esc(a.id)}"`}>${status}${icon('chev')}</button>
+   </div>`;
+  }).join('');
+  list.classList.toggle('rOpen',all);
+  list.innerHTML=`<div class="rTop"><b>Lịch theo giờ</b><button data-road="expand" aria-expanded="${all}">${all?'Thu gọn':'Xem đủ '+day.length+' mốc'}</button><span>${day.length} mốc</span></div>`+
+   (rows||'<p>Chưa có lịch ngày này.</p>')+`<div class="rActions"><button data-road-day="${activeDate}">Đổi kế hoạch</button><button data-road="list">Tất cả điểm</button></div>`;
+ }
+
+
+ // A fix is used only inside this tab, never saved or shared.
+ let radius=500,drinks=false,fix=null,request=0,origin='',nearDay='',gpsMsg='';
+ const zones={robotride:'yizhuang',robot4s:'yizhuang',robotlunch:'yizhuang',afterduck:'wang',duckwang:'wang',wang:'wang',groupdinner:'qianmen',dashilanlights:'qianmen',usam:'park',uslunch:'park',uspm:'park',uslate:'park',usride:'walk',usnight:'walk',topek:'pek','layover-out':'out','layover-return':'return'};
+ const inPark=['meal-hog','meal-peetpark','meal-mm','meal-freezy','meal-silly'];
+ const drink=p=>/cà phê|trà sữa|nước uống|đồ uống|coffee|tea house|café|奶茶|咖啡|trà chiều/i.test([p.mealGroup,p.group,p.name,p.zh].join(' '));
+ const choices=z=>mealStops.filter(x=>z==='park'?inPark.includes(x.id):z==='walk'?x.route==='universal'&&!inPark.includes(x.id)&&x.id!=='meal-dragon':z==='out'||z==='return'?x.route==='szx'&&x.name.includes(z==='out'?'nội địa':'quốc tế'):!!z&&x.route===z);
+ const labels={out:'SZX · Khu đi nội địa',return:'SZX · Khu đi quốc tế',park:'Trong công viên Universal',walk:'CityWalk · ngoài cổng',yizhuang:'Diệc Trang',wang:'Vương Phủ Tỉnh',qianmen:'Tiền Môn',pek:'Sân bay Bắc Kinh T3'};
+ const row=(p,m,info)=>`<button class="jRow" data-explore-detail="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${esc(info||[p.mealGroup||p.group,p.zh].filter(Boolean).join(' · '))}</small></span>${m==null?'':`<strong>≈ ${Math.round(m)} m</strong>`}${icon('chev')}</button>`;
+ function nearby(id,date,only=false){
+  request++;drinks=only;origin=id||'';nearDay=date;gpsMsg='';
+  if(!origin&&date===tripDateNow()){
+   const now=Date.now();
+   const current=activitiesFor(date).find(a=>!a.skipped&&!a.done&&absoluteStart(a)<=now&&absoluteEnd(a)>now);
+   if(current)origin=current.id;
+  }
+  showNear();
+ }
+ function locate(){
+  const run=++request;
+  fix=null;origin='gps';gpsMsg='Đang tìm vị trí…';showNear();
+  const fail=e=>{if(run!==request||!$('roadNear')||origin!=='gps')return;gpsMsg=e?.code===1?'Chưa được cấp quyền GPS. Chọn mốc trong lịch hoặc cho phép truy cập vị trí.':'Chưa lấy được GPS đủ chính xác. Thử lại hoặc chọn mốc trong lịch.';showNear()};
+  if(!navigator.geolocation)return fail();
+  navigator.geolocation.getCurrentPosition(pos=>{
+   if(run!==request||!$('roadNear'))return;
+   const {latitude:lat,longitude:lng,accuracy}=pos.coords;
+   if(![lat,lng,accuracy].every(Number.isFinite)||accuracy>radius)return fail();
+   fix={lat,lng,accuracy,time:Date.now()};gpsMsg='';showNear();
+  },fail,{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+ }
+ function showNear(){
+  const id=origin,date=nearDay,a=get(id),p=catalogById(id),useGps=id==='gps';
+  const zone=zones[areaId(a)||a?.id]||({universal17:'park',citywalk17:'walk',pek:'pek',forbidden:'palace',hutong:'gulou',drum:'gulou',gong:'houhai',shichahai:'houhai',yandai:'houhai',yangmei:'qianmen',tiananmen:'qianmen',beihai:'houhai',wangfujing:'wang',mutianyu:'mutianyu'})[a?.placeId||id]||(['out','return','walk','park'].includes(id)?id:'');
+  const pin=mapped(a);
+  const valid=fix&&Date.now()-fix.time<60000&&fix.accuracy<=radius;
+  const pt=useGps?(valid?fix:null):id==='hotel'?hotel:pin?.rough?null:pin||p||Journey.anchor(a);
+  const options=[['','Chọn điểm để tìm quán'],['gps','Vị trí GPS'],['hotel',hotel.name],...activitiesFor(date).filter(t=>!t.flight&&!t.skipped).map(t=>[t.id,title(t)])];
+  if(id&&!options.some(o=>o[0]===id))options.push([id,p?.name||labels[zone]||a?.title||'Điểm đã chọn']);
+  let results='',hint='';
+  const matches=x=>!drinks||drink(x);
+  const byZone=choices(zone).filter(matches).sort((a,b)=>Number(b.id==='meal-robot')-Number(a.id==='meal-robot'));
+  if(['park','walk','out','return','pek'].includes(zone)){
+   hint=labels[zone]+' · Kiểm tra lối vào trước khi ghé.';
+   results=byZone.map(x=>row(x,null,x.address)).join('')||'<p>Chưa có quán phù hợp.</p>';
+   if(zone!=='pek'){
+    const other={out:'return',return:'out',park:'walk',walk:'park'}[zone];
+    results+=`<details class="roadOther"><summary>${labels[other]}</summary>${choices(other).filter(matches).map(x=>row(x,null,x.address)).join('')||'Chưa có quán phù hợp.'}</details>`;
+   }
+  }else if(pt&&hasMapPin(pt)){
+   const list=Journey.near(pt,radius).filter(x=>matches(x.p));
+   hint=(useGps?'GPS · Sai số khoảng '+Math.round(pt.accuracy)+' m. ':'')+'Khoảng cách đường thẳng từ mốc đã chọn. Đường đi bộ có thể xa hơn.';
+   results=list.map(x=>row(x.p,x.m)).join('');
+   if(list.length<3){
+    const alternatives=byZone.filter(x=>!list.some(t=>t.p.id===x.id)).slice(0,5);
+    if(alternatives.length)results+=`<h3>Gợi ý cùng khu · Ngoài bộ lọc khoảng cách</h3>`+alternatives.map(x=>row(x)).join('');
+    else if(!drinks&&radius===500&&!list.length)results+=Journey.sameArea(pt,list);
+   }
+  }else{
+   hint=useGps?gpsMsg||'Vui lòng cập nhật GPS.':!id?'Chọn điểm trong lịch hoặc bấm GPS để tìm quanh bạn.':zone?'Gợi ý theo khu vực · Chưa đo được khoảng cách.':'Mốc này chưa có tọa độ. Chọn GPS hoặc đổi điểm.';
+   if(zone)results=byZone.map(x=>row(x,null,x.address)).join('');
+  }
+  const toggles=((pt||useGps)&&!['park','walk','pek'].includes(zone))?`<div class="rTabs">${[300,500,1000].map(n=>`<button aria-pressed="${n===radius}" data-rad="${n}">${n===1000?'1 km':n+' m'}</button>`).join('')}</div>`:'';
+  modal('Quán gần đây',`<div data-fixed id="roadNear"><label for="jAnchor">Tìm quanh · ${dayLabel(date)}</label><div class="rOrigin"><select class="field" id="jAnchor">${options.map(([i,n])=>`<option value="${esc(i)}" ${i===id?'selected':''}>${esc(n)}</option>`).join('')}</select><button data-road="gps">${icon('locate')} GPS</button></div>${toggles}<div class="rTabs"><button data-drinks="0" aria-pressed="${!drinks}">Tất cả quán</button><button data-drinks="1" aria-pressed="${drinks}">Cà phê · Trà · Nước</button></div><p class="jHint" role="status">${esc(hint)}</p>${results||(pt||zone?'<p>Chưa có quán phù hợp trong danh sách đã lưu.</p>':'')}<button class="sub9 wide9" data-go="food">Xem quán theo khu vực</button></div>`);
+  $('jAnchor').onchange=e=>{request++;origin=e.target.value;if(origin==='gps')locate();else showNear()};
+  if(useGps&&valid){const key=request;setTimeout(()=>{if(key===request&&origin==='gps'&&$('roadNear')&&fix&&Date.now()-fix.time>=60000){fix=null;showNear()}},61000)}
+ }
+
+
+ function destination(a){
+  if(a===hotel)return hotel;
+  const p=mapped(a)||catalogById(a.placeId);
+  if(a.id==='bj17-topek'&&recipe17(a))return {zh:'北京首都国际机场3号航站楼（出发层）',city:'北京'};
+  const zh=a.local||p?.zh||a.address||'';
+  const mapUrl=a.local===hotel.zh?hotelURL:a.local===p?.zh||p?.id?.startsWith('road-')||a.chosenDev?p?.mapUrl:undefined;
+  return {zh,city:/深圳/.test(zh)?'深圳':'北京',mapUrl,address:a.address||p?.address||''};
+ }
+ function travelTools(a){
+  const target=destination(a),id=a===hotel?'hotel':esc(a.id);
+  const driver=`<button data-driver="${id}">${icon('taxi')} Cho tài xế xem</button>`;
+  const copy=`<button data-didi="${id}">Chép DiDi</button>`;
+  if(!navigator.onLine)return driver+copy+`<button data-road="offlineInfo">AMap · cần mạng</button>`;
+  return driver+copy+goLink13(target);
+ }
+ function quick(a,now){
+  const id=esc(a.id);
+  return `<div class="jFinish">${a.flight?'':`<button data-j-near="${id}" data-j-date="${a.date}">${icon('food')} Quán gần đây</button>`}
+   <button data-road-plan="${id}">${icon('edit')} Kế hoạch</button>
+   ${absoluteStart(a)<=now?`<button data-toggle-done="${id}">${icon('check')} Xong</button>`:''}</div>`;
+ }
+ function special(a,date,now,upcoming){
+  const stopover=a?.id==='layover-out'||a?.id==='layover-return';
+  const leg=stopover&&legs.find(l=>l.from==='SZX'&&l.a.date===a.date);
+  const t=now+8*3600000,h=new Date(t).getUTCHours(),checkout=get('bj17-checkout'),checkin=get('bj17-checkin');
+  const end=(!a||a.date>date)&&h>=17&&checkout&&checkin&&now>=absoluteStart(checkin)&&now<absoluteStart(checkout)&&!checkout.done;
+  if(!end&&(!leg||absoluteStart(a)>now||absoluteStart(leg.a)<=now))return '';
+  const day=DAYS.find(d=>d.date===date);
+  const m=leg?Math.ceil((absoluteStart(leg.a)-now)/60000):0;
+  const left=(m>=60?Math.floor(m/60)+' giờ ':'')+(m%60?m%60+' phút':'');
+  const tomorrow=nextDate(date),morning=upcoming.filter(o=>o.date===tomorrow).slice(0,3);
+  const label=day?esc(longDate16(day)):dayLabel(date);
+  const scene=end?`<div class="tripscene nighttrip" style="--pic:url('${esc(chapterPhoto(date))}')">
+    <div class="upper"><em>Đã hết lịch hôm nay</em><span>${label}</span></div>
+    <div class="where"><b>Về ${esc(hotel.name)}</b><span lang="zh">${esc(hotel.zh)}</span><small lang="zh">${esc(hotel.address)}</small></div></div>`:
+   `<div class="tripscene"><div class="upper"><em>Đang nối chuyến</em><span>${label}</span></div>
+    <div class="via"><span><b>SZX</b>Thâm Quyến</span><div class="link">${icon('plane9')}</div><span><b>${leg.to}</b>${leg.to==='PEK'?'Bắc Kinh':'TP.HCM'}</span></div>
+    <div class="lower"><span>${leg.num} · ${leg.out.time} – ${leg.arr.time}${leg.to==='SGN'?' VN ⁺¹':''}</span><span>Cất cánh sau ${left}</span></div></div>`;
+  const buttons=end?travelTools(hotel):`<button data-leg="${legs.indexOf(leg)}">${icon('plane9')} Xem vé bay</button><button data-go="phrases12">Giao tiếp</button><button data-plan="${date}">Lịch hôm nay</button>`;
+  const more=end?`<button class="softLink" data-plan="${tomorrow}">${dayLabel(tomorrow)} ${icon('chev')}</button>`:`<button class="softLink" data-j-near="${a.id}" data-j-date="${date}">Đổi khu ${icon('chev')}</button>`;
+  const foods=end?[]:choices(zones[a.id]);
+  const entries=end?morning.map(o=>{
+   const walk=catalogById(o.placeId)?.breakfast?.walk;
+   const note=walk?'Ăn sáng · Cách khách sạn ≈ '+walk:timeRange(o);
+   return `<button class="way" data-j-stop="${esc(o.id)}"><time>${esc(o.start)}</time><span class="lineIcon">${icon(timetableStop(o,o.date)?.symbol||o.kind)}</span><span class="description"><strong>${esc(title(o))}</strong><small>${esc(note)}</small></span>${icon('chev')}</button>`;
+  }).join(''):foods.map(p=>`<button class="way" data-explore-detail="${esc(p.id)}"><span class="lineIcon">${icon('food')}</span><span class="description"><strong>${esc(p.name.split(' · ')[0])}</strong><small>${esc(p.zh.replace('深圳宝安国际机场 ',''))}</small></span><span class="tagcode">${esc(p.address.match(/\d[A-Z]-\d+-\d+/)?.[0]||'T3')}</span>${icon('chev')}</button>`).join('');
+  return `<div class="leadCard roadHero">${scene}<div class="leadTools">${buttons}</div></div>
+   <div class="dayFlow ${end?'':'eats'}"><div class="rightHead"><h3>${end?(morning[0]?.start<'12:00'?'Sáng mai':'Ngày mai'):'Ăn tại SZX'}</h3>${more}</div>
+   ${end?'':`<div class="brief">Nhà ga T3 · Tầng 3 · ${leg.to==='PEK'?'Khu đi nội địa':'Khu đi quốc tế'}</div>`}
+   <div class="steps">${entries||'<p>Chưa có hoạt động.</p>'}</div>${end?`<button class="tail" data-plan="${tomorrow}">${icon('calendar')} Xem lịch ngày mai</button>`:`<div class="tail">${icon('info')} Kiểm tra cửa và giờ lên máy bay trước khi đi ăn.</div>`}</div>`;
+ }
+ const hour=()=>new Date(Date.now()+28800000).getUTCHours();
+ const theme=()=>read9('theme')||'auto';
+ const isLight=()=>theme()==='auto'?hour()>=7&&hour()<17:theme()==='day';
+ const alarm=()=>['0','15','30'].includes(read9('alarm'))?+read9('alarm'):15;
+ const depart=a=>!a.done&&!a.skipped&&(a.kind==='move'||a.flight||priority(a)==='must');
+ let lastNotice='';
+ function notice(){
+  const el=$('roadAlert');if(!el)return;
+  const now=Date.now(),min=alarm(),next=min&&phasePreview==='auto'&&state.activities.filter(a=>depart(a)&&absoluteStart(a)>now&&absoluteStart(a)-now<=min*60000).sort((a,b)=>absoluteStart(a)-absoluteStart(b))[0];
+  const key=next&&next.id+absoluteStart(next);
+  if(!next||lastNotice===key){el.hidden=true;return}
+  const text=`Còn ${Math.ceil((absoluteStart(next)-now)/60000)} phút · ${next.flight?next.title:title(next)}`;
+  el.hidden=false;el.innerHTML=`<button data-j-stop="${esc(next.id)}">${icon('clock')} ${esc(text)}</button><button aria-label="Đóng lời nhắc" data-road="dismiss">${icon('close')}</button>`;
+  el.lastElementChild.onclick=()=>{lastNotice=key;el.hidden=true};
+ }
+ function sync(){
+  if(isLight()!==isDay){isDay=isLight();setCover(coverIndex,false)}
+  notice();
+ }
+ function tools(today,phase){
+  const date=phase==='during'?today:activeDate;
+  const total=state.expenses.filter(e=>e.date===date).reduce((n,e)=>n+expenseCents(e),0)/100;
+  const label=date===tripDateNow()?'Hôm nay':dayLabel(date);
+  $('roadTools').innerHTML=`<button data-road-cash="${date}"><span>${icon('wallet')} ${label}</span><strong>${money(total)} ≈ ${number(total*state.rate)} ₫</strong></button>
+   <button data-road-drink="${date}">${icon('food')} Nghỉ chân</button>
+   <button data-road-day="${date}">${icon('calendar')} Kế hoạch</button>
+   <button data-road="prefs">${icon('clock')} ${alarm()?'Nhắc '+alarm()+'′':'Nhắc giờ'}</button>`;
+  notice();
+ }
+ function prefs(){
+  modal('Nhắc giờ & giao diện',`<div data-fixed class="roadPrefs">
+   <h3>Nhắc trước giờ đi</h3><div class="rTabs">${[0,15,30].map(n=>`<button data-alarm="${n}" aria-pressed="${alarm()===n}">${n?n+' phút':'Tắt'}</button>`).join('')}</div>
+   <p>Lời nhắc hiện trong Du ký khi mở trang, trước chặng di chuyển hoặc điểm ưu tiên. Với chuyến bay, đây là giờ cất cánh theo lịch.</p>
+   ${alarm()?'<button class="sub9 wide9" data-road="ics">Tải lịch nhắc về máy (.ics)</button><p>Nhập tệp vào ứng dụng Lịch để nhận nhắc khi đóng trang. Nếu đổi lịch, thay bản đã nhập. Tệp chỉ chứa tên và giờ hoạt động.</p>':''}
+   <h3>Giao diện</h3><div class="rTabs">${[['auto','Tự động'],['day','Sáng'],['night','Tối']].map(([k,n])=>`<button data-theme-road="${k}" aria-pressed="${theme()===k}">${n}</button>`).join('')}</div>
+   <p>Chế độ tự động chuyển tối từ 17:00 đến 07:00 theo giờ Bắc Kinh. Cài đặt này lưu riêng trên thiết bị.</p></div>`);
+ }
+ function calendar(){
+  const utc=t=>new Date(t).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const clean=s=>s.replace(/\\/g,'\\\\').replace(/[\r\n]+/g,' ').replace(/([,;])/g,'\\$1');
+  const entries=state.activities.filter(a=>depart(a)&&absoluteStart(a)>Date.now());
+  if(!entries.length)return toast('Chưa có mốc sắp tới để nhắc.');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Du Ky//Beijing//VI'];
+  entries.forEach(a=>lines.push('BEGIN:VEVENT','UID:'+encodeURIComponent(a.id)+'@duky.beijing','DTSTAMP:'+utc(Date.now()),'DTSTART:'+utc(absoluteStart(a)),'DTEND:'+utc(absoluteEnd(a)),'SUMMARY:'+clean(a.flight?a.title:title(a)),'BEGIN:VALARM','TRIGGER:-PT'+alarm()+'M','ACTION:DISPLAY','DESCRIPTION:Du ky','END:VALARM','END:VEVENT'));
+  lines.push('END:VCALENDAR','');
+  const enc=new TextEncoder();
+  const content=lines.map(line=>{let len=0,out='';for(const c of line){const n=enc.encode(c).length;if(len+n>74){out+='\r\n ';len=1}len+=n;out+=c}return out}).join('\r\n');
+  const b=document.createElement('a');b.href=URL.createObjectURL(new Blob([content],{type:'text/calendar;charset=utf-8'}));b.download='Du-ky-Bac-Kinh.ics';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),30000);
+ }
+
+
+ function planDay(date){
+  const items=activitiesFor(date);
+  const left=items.filter(a=>!a.skipped&&!a.done&&absoluteEnd(a)>Date.now()).length;
+  modal('Kế hoạch · '+dayLabel(date),`<section class="rManage" data-fixed><p class="jHint">Còn ${left} mốc sắp tới. Chọn một mốc để xem đường đi, đặt ưu tiên hoặc bỏ qua.</p>`+
+   items.map(a=>`<button class="jRow ${a.skipped?'rSkipped':''}" data-road-plan="${esc(a.id)}"><span><small>${timeRange(a)}</small><b>${esc(title(a))} ${a.done?'✓':badge(a)}</b></span>${icon('chev')}</button>`).join('')+
+   `<button class="sub9 wide9" data-plan="${date}">Mở lịch chi tiết</button></section>`);
+ }
+ function plan(a){
+  if(!a)return;
+  const id=esc(a.id),dest=destination(a);
+  const suggest=areaId(a)==='groupdinner'&&!a.placeId&&!hasMapPin(a);
+  const rank=priority(a);
+  modal(title(a),`<section class="rManage" data-fixed>
+  <div class="rTop"><b>${dayLabel(a.date)} · ${timeRange(a)}</b>${badge(a)}</div>
+  ${!fixed(a)&&dest.zh?`<p lang="zh">${esc(dest.zh)}</p><div class="leadTools rActions">${travelTools(a)}</div>`:''}
+  ${suggest?`<button class="sub9 wide9" data-dev="${id}">${a.chosenDev?'Đổi lại thành gợi ý':'Chốt lẩu Dev Ăn · Đại Sách Lan số 36'}</button>`:''}
+  <button class="sub9 wide9" data-j-stop="${id}">Thông tin chi tiết ${icon('chev')}</button>
+  ${fixed(a)?'<p>Giữ nguyên giờ chuyến bay và thời gian nối chuyến.</p>':`
+   <h3>Mức ưu tiên</h3><div class="rTabs">${[['must','★ Ưu tiên'],['normal','Thường'],['maybe','Tùy chọn']].map(([k,n])=>`<button data-rank="${k}" data-for="${id}" aria-pressed="${rank===k}">${n}</button>`).join('')}</div>
+   <div class="rActions"><button data-activity-id="${id}">Sửa hoạt động</button>${a.done?'':`<button data-skip="${id}">${a.skipped?'Đưa lại vào lịch':'Bỏ qua mốc này'}</button>`}</div>`}
+  ${a.skipped||(!a.done&&absoluteStart(a)>Date.now())?'':`<button class="sub9 wide9" data-toggle-done="${id}">${a.done?'Bỏ đánh dấu xong':'Đánh dấu xong'}</button>`}
+  <button class="sub9 wide9" data-road-day="${a.date}">Xem các mốc trong ngày</button></section>`);
+ }
+ function done(a){
+  if(!a)return;
+  if(!a.done&&absoluteStart(a)>Date.now())return toast('Mốc này chưa bắt đầu.');
+  const prior=[a.done,a.skipped];
+  a.done=!a.done;a.skipped=false;
+  closeModal(true);save();refresh();toast(a.done?'Đã xong.':'Đã bỏ đánh dấu.');
+  undo(a,()=>{[a.done,a.skipped]=prior});
+  editPrompt(a);
+ }
+ function undo(a,fn){
+  const snapshot=JSON.stringify(a);
+  const b=document.createElement('button');b.textContent='Hoàn tác';$('toast').append(b);
+  b.onclick=()=>{
+   if(get(a.id)!==a||JSON.stringify(a)!==snapshot)return toast('Lịch đã đổi. Kiểm tra lại trong Kế hoạch.');
+   fn();save();refresh();toast('Đã hoàn tác.');
+  };
+ }
+ function agenda(box,a){
+  const bar=box.querySelector('.btnrow');
+  if(!bar)return;
+  const btn=bar.querySelector('[data-toggle-done]');
+  if(btn&&!a.done&&(absoluteStart(a)>Date.now()||a.skipped))btn.remove();
+  box.classList.toggle('rSkipped',!!a.skipped);
+  box.querySelector('strong')?.insertAdjacentHTML('beforeend',badge(a));
+  bar.insertAdjacentHTML('beforeend',`<button class="btn xs" data-road-plan="${esc(a.id)}">Kế hoạch</button>`);
+ }
+ function boot(){
+  sync();
+  $('changeLight').title='Bấm đổi sáng/tối · Đặt tự động trong Nhắc giờ';
+  window.addEventListener('online',tick);window.addEventListener('offline',tick);
+  document.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b)return;
+   const d=b.dataset;
+   if(d.road==='prefs')return prefs();
+   if(d.road==='ics')return calendar();
+   if(d.alarm!=null){remember9('alarm',d.alarm);refresh();return prefs()}
+   if(d.themeRoad){remember9('theme',d.themeRoad);sync();return prefs()}
+   if(d.roadCash)return fastPay({date:d.roadCash});
+   if(d.roadDrink)return nearby('',d.roadDrink,true);
+   if(d.road==='gps')return locate();
+   if(d.rad){radius=+d.rad;return showNear()}
+   if(d.drinks!=null){drinks=d.drinks==='1';return showNear()}
+   if(d.roadDay)return planDay(d.roadDay);
+   if(d.roadPlan)return plan(get(d.roadPlan));
+   if(d.road==='offlineInfo')return toast('AMap cần mạng. Dùng chữ lớn hoặc chép tên cho tài xế.');
+   if(d.driver||d.didi){
+    const id=d.driver||d.didi,a=id==='hotel'?hotel:get(id);if(!a)return;
+    const t=destination(a);
+    if(d.didi)return copyDestination17(t.zh,'Đã chép tên cho DiDi.');
+    return modal('Cho tài xế xem',`<div class="taxi9" lang="zh" data-fixed><p>您好，请送我到</p><strong>${esc(t.zh)}</strong><p>${esc(t.address||'')}</p></div><div class="actions9"><button class="sub9" data-didi="${esc(id)}">Chép DiDi</button>${navigator.onLine?goLink13(t):'<small>AMap cần mạng</small>'}</div>`);
+   }
+   if(d.road==='expand'){expandedDay=activeDate===expandedDay?'':activeDate;return drawRoute()}
+   if(d.road==='list')return $('resetMap').click();
+   if(d.roadPin){selectPlace(d.roadPin);$('mapCanvas').scrollIntoView({block:'center'});return}
+   const a=get(d.skip||d.for||d.dev);if(!a||fixed(a))return;
+   if(d.skip&&!a.done){
+    if(!a.skipped&&(priority(a)==='must'||['booked','paid'].includes(a.booking))&&!confirm('Đây là mốc ưu tiên hoặc đã đặt. Bỏ qua trong lịch? Vé và đặt chỗ vẫn giữ nguyên.'))return;
+    a.skipped=!a.skipped;save();refresh();planDay(a.date);
+    toast(a.skipped?'Đã bỏ qua.':'Đã đưa lại vào lịch.');undo(a,()=>a.skipped=!a.skipped);
+   }else if(d.rank){a.priority=d.rank;save();refresh();plan(a)}
+   else if(d.dev){
+    a.chosenDev=!a.chosenDev;a.priority=a.chosenDev?'must':'maybe';a.skipped=false;
+    save();refresh();plan(a);
+   }
+  });
+ }
+ return {nearby,priority,badge,drawRoute,mapPlaces,travelTools,destination,quick,special,tools,boot,sync,done,agenda,isLight};
 
 })();

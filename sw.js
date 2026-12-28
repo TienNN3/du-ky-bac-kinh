@@ -1,6 +1,6 @@
 'use strict';
 // Only public files in the trip's scope. No private sync, weather or navigation queries are cached.
-const VERSION='556d647a88',PREFIX='duky-bac-kinh-',CACHE=PREFIX+VERSION;
+const VERSION='b992e0f3ee',PREFIX='duky-bac-kinh-',CACHE=PREFIX+VERSION;
 const root=self.registration.scope;
 const url=path=>new URL(path,root).href;
 const core=['index.html','universal.html','journey.js','journey.css','universal.css','universal.js','food-data.js','food-guide.css','food-guide.js','cloud.js','assets/map-data.js'];
@@ -241,7 +241,22 @@ async function batch(items,job){
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
- try{await batch(core.map(url),key=>download(cache,key))}
+ try{
+  await batch(core.map(url),key=>download(cache,key));
+  // This release changes no images. Carry forward only a complete offline pack in this scope.
+  for(const name of await caches.keys()){
+   if(name===CACHE||!name.startsWith(PREFIX))continue;
+   const old=await caches.open(name),ready=await old.match(marker);
+   if(!ready)continue;
+   await batch(assets.map(url),async key=>{
+    const response=await old.match(key);
+    if(response?.ok)await cache.put(key,response);
+    else await download(cache,key);
+   });
+   await cache.put(marker,new Response(String(Date.now())));
+   break;
+  }
+ }
  catch(err){await caches.delete(CACHE);throw err}
  await self.skipWaiting();
 })()));

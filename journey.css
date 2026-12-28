@@ -192,3 +192,146 @@ html.night .bj .jDay.current{background:#293a51}
 .bj .jTravel .leadTools > button{color:#1c314b}
 .bj .jTravel .leadTools > button:first-child{color:white}
 .bj .jNear select{min-width:0}
+
+
+#jFocus .tripscene{background:linear-gradient(100deg,#101f37d9 0%,#13233b88 78%),url('./assets/itinerary-flight.webp') center 52%/cover;flex:1;color:white;padding:21px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:15px}
+#jFocus .nighttrip{background:linear-gradient(90deg,#121d37e6,#101d32b5),var(--pic) center/cover;gap:13px}
+.tripscene .upper,.tripscene .lower,.tripscene .via{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px;font-weight:600}
+.tripscene .lower{color:#ffe6bc;font-size:14px;border-top:1px dashed #ffffff62;padding-top:12px}
+.tripscene .via{justify-content:flex-start;gap:22px}
+.tripscene .via span:last-child{text-align:right}
+.tripscene .link{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;flex:1;color:#ffdbb6;gap:8px}
+.tripscene .link:before,.tripscene .link:after{content:"";border-top:1px dashed #f9f0deaa}
+.tripscene .link svg{width:24px;height:24px;transform:rotate(45deg)}
+.tripscene b{display:block;color:white;font:750 39px/1.14 system-ui;letter-spacing:-1.5px}
+.tripscene .upper em{font:700 12px system-ui;background:#fff5df;color:#532d1a;border-radius:50px;padding:6px 12px;display:flex;align-items:center;gap:7px}
+.tripscene .upper em:before{content:"";height:7px;width:7px;border-radius:100%;background:#bb341f}
+.tripscene .where b{font-size:31px;margin:2px 0 6px}
+.tripscene .where{font-size:16px;line-height:1.55}
+.tripscene .where small{display:block;font-size:14px;color:#f6e3ca}
+#jFocus .leadTools{grid-template-columns:1.52fr 1fr 1fr}
+#jFocus .dayFlow .brief{font-weight:550;color:#665948;font-size:13px;margin:0 0 5px}
+#jFocus .dayFlow .tail{color:#8b4327;border-top:1px solid #eddfce;padding:11px 0 7px;font-size:13px;display:flex;align-items:center;gap:7px}
+#jFocus .tail svg{width:16px}
+#jFocus .eats .way{gap:13px}
+#jFocus .eats .lineIcon{border-radius:11px;width:36px;height:36px}
+#jFocus .eats .steps:before{display:none}
+#jFocus .eats .tagcode{color:#276051;font-size:12px;font-weight:650;background:#e0eee7;border-radius:7px;padding:5px 7px}
+#jFocus .dayFlow .softLink{color:#b23220;font-size:13px}
+@media(max-width:700px){#jFocus .tripscene{padding:14px 15px;gap:13px}.tripscene .upper,.tripscene .lower,.tripscene .via{font-size:13px}.tripscene .via{gap:12px}.tripscene b{font-size:33px}.tripscene .where b{font-size:26px}.tripscene .where{font-size:15px}.tripscene .where small{font-size:13px}#jFocus .dayFlow .tail{font-size:12px}#jFocus .eats .way{gap:9px;min-height:54px}#jFocus .dayFlow .brief{font-size:12px}}
+
+/* On-trip controls and map itinerary */
+:root{--rd-paper:#fffbf5;--rd-ink:#172841;--rd-deep:#ae321f;--rd-chip:#fff0dd;--rd-rule:#eadfce;--rd-sub:#536681;--rd-mint:#e0f3eb;--rd-pine:#116653}
+html.night{--rd-paper:#1d293a;--rd-ink:#f3f6fb;--rd-deep:#ffc1a0;--rd-chip:#423129;--rd-rule:#3b4b60;--rd-sub:#b8cadd;--rd-mint:#183d37;--rd-pine:#9ce5ca}
+.bj #roadTools,.bj .rActions,.bj .rOrigin,.bj .rTabs,.bj .rTop,.bj #roadAlert{display:flex;gap:7px;align-items:center}
+.bj #roadTools{margin:0 auto 13px;display:grid;grid-template-columns:1.8fr repeat(3,1fr);color:var(--rd-ink);background:var(--rd-paper);border:1px solid var(--rd-rule);border-radius:14px;padding:4px;gap:0}
+.bj #roadTools button,.bj #roadTools span,.bj .rActions>:is(a,button),.bj .rOrigin button,.bj .rTabs button,.bj #roadAlert button{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--rd-ink);font-size:13px;font-weight:650;min-width:0;min-height:43px;line-height:1.25;text-decoration:none}
+.bj #roadTools svg,.bj #roadAlert svg,.bj .rOrigin svg,.bj .rActions svg{width:17px;height:17px;color:var(--rd-deep);flex-shrink:0}
+.bj #roadTools button+button{border-left:1px solid var(--rd-rule);border-radius:0}
+.bj #roadTools button:first-child{flex-wrap:wrap;gap:2px 9px}
+.bj #roadTools button strong{color:var(--rd-pine);font-size:13px}
+.bj #roadTools button:hover,.bj .rStop:hover{background:var(--rd-chip)}
+.bj .rOrigin{padding:7px 0}
+.bj .rOrigin select{flex:1;min-width:0;width:100%;font-size:15px}
+.bj .rActions>:is(a,button),.bj .rOrigin button,.bj .rTabs button{border-radius:10px;background:var(--rd-paper);border:1px solid var(--rd-rule);padding:7px 9px}
+.bj .rActions>:is(a,button),.bj .rTabs button{flex:1}
+.bj .rTabs,.bj .rActions{margin:8px 0}
+.bj .rTabs [aria-pressed=true],.bj .rActions button:first-child{background:#b4311e;color:white;border-color:#b4311e}
+.bj .rActions button:first-child svg{color:white}
+.bj .roadPrefs p,.bj .rManage p,.bj .roadOther{color:var(--rd-sub);font-size:14px;line-height:1.55;margin:10px 0 17px}
+.bj .rManage [lang=zh]{font-size:18px;color:var(--rd-ink)}
+.bj .rManage .wide9{margin:5px 0}
+.bj .roadOther summary{color:var(--rd-deep);font-weight:700;padding:10px 0}
+.bj #roadNear .jRow span{overflow-wrap:anywhere;min-width:0}
+.bj .rTop{justify-content:space-between;color:var(--rd-ink);margin-bottom:8px}
+.bj .rTop b{font-size:19px;letter-spacing:-.6px}
+.bj #roadAlert:not([hidden]){position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;z-index:92;background:var(--rd-chip);color:var(--rd-ink);box-shadow:0 3px 13px #0002;border-radius:12px;padding:1px 9px;border:1px solid var(--rd-rule)}
+.bj #roadAlert[hidden],.bj #roadList[hidden],.bj:has(#modal.open) #roadAlert,.bj:has(#toast.show) #roadAlert{display:none!important}
+.bj #roadAlert button:last-child{width:36px;flex-shrink:0}
+.bj .roadBadge{display:inline-block!important;padding:3px 6px!important;background:var(--rd-chip);color:var(--rd-deep)!important;letter-spacing:0;font:650 11px/1.1 system-ui!important;border-radius:5px;margin:3px 0 0 4px!important;vertical-align:middle}
+.bj .maybeB{color:var(--rd-pine)!important;background:var(--rd-mint)}
+.bj .mutedB{color:var(--rd-sub)!important;background:var(--rd-paper)}
+.bj .rSkipped strong,.bj .rSkipped b,.bj .stopCopy:has(.mutedB) .stopName{text-decoration:line-through;color:var(--rd-sub)!important}
+.bj #jFocus .leadTools{grid-template-columns:1.4fr 1fr .95fr}
+.bj #jFocus .roadHero .leadTools{grid-template-columns:1.4fr 1fr 1.1fr}
+.bj #jFocus .jFinish{gap:7px;flex-wrap:wrap;justify-content:space-between}
+.bj #jFocus .jFinish button{font-size:13px}
+.bj #jFocus .jFinish button+button:not([data-toggle-done]){color:var(--rd-sub)}
+.bj #jFocus .tripscene,.bj #jFocus .tripscene .where b,.bj #jFocus .tripscene .via b{color:#fff!important}
+.bj #jFocus .tail{color:var(--rd-deep);border-color:var(--rd-rule)}
+.bj #jFocus .dayFlow .brief{color:var(--rd-sub)}
+.bj #jFocus .dayFlow .softLink{color:var(--rd-deep)}
+.bj #jFocus .dayFlow .tagcode{color:var(--rd-pine);background:var(--rd-mint)}
+.bj .map-grid.roadDay #mapPanel{display:none!important}
+.bj .map-grid.roadDay{align-items:start}
+.bj #roadList{border:1px solid var(--rd-rule);background:var(--rd-paper);border-radius:16px;padding:18px;min-width:0;width:100%}
+.bj #roadList .rTop span,.bj #roadList small{color:var(--rd-sub);font-size:12px;display:block}
+.bj #roadList .rTop button{display:none}
+.bj #roadList .rStop{display:flex;padding:0 6px;align-items:center;gap:5px;border-top:1px solid var(--rd-rule)}
+.bj .rStop button{display:flex;align-items:center;min-height:44px;color:var(--rd-ink);gap:12px;text-align:left;font-size:14px}
+.bj .rStop button:first-child{flex:1;min-width:0;padding:11px 0;overflow-wrap:anywhere}
+.bj .rStop button.rPin{flex-shrink:0;gap:2px;font-size:12px;font-weight:700;color:var(--rd-pine)}
+.bj .rPin svg{width:14px}
+.bj .rNumber{width:28px;height:28px;border-radius:50%;background:var(--rd-mint);color:var(--rd-pine);display:grid;place-items:center;flex-shrink:0;font-size:13px;font-weight:700}
+.bj #roadList .rStop.rNow{background:var(--rd-chip);border-radius:9px}
+.bj #roadList .rNow .rNumber{color:#fff;background:#ad341e}
+.bj #roadList .rActions{margin:9px 0 0}
+.bj #street9:has(.roadDay) .base9{display:none}
+@media(max-width:800px){
+ .bj #roadAlert:not([hidden]){bottom:calc(66px + env(safe-area-inset-bottom))}
+ .bj #roadTools{grid-template-columns:repeat(3,1fr);padding-block:0}
+ .bj #roadTools button:first-child{grid-column:1/-1;justify-content:space-between;border-bottom:1px solid var(--rd-rule);padding:5px 12px}
+ .bj #roadTools button,.bj #roadTools span{font-size:12px;gap:5px}
+ .bj #roadTools button:nth-child(2){border-left:none}
+ .bj #jPlanner{display:grid;grid-template-columns:1fr 1fr}
+ .bj #jFocus .jFinish button{font-size:12px;gap:4px;min-height:40px}
+ .bj #jFocus .jFinish button svg{width:14px}
+ .bj .map-grid.roadDay #mapCanvas{height:clamp(204px,30vh,315px)!important;min-height:0!important}
+ .bj .map-grid.roadDay .maptop,.bj .map-grid.roadDay .maptop~*{display:none!important}
+ .bj #roadList{padding:9px 12px;margin:6px 0 12px}
+ .bj #roadList .rTop{margin:0}
+ .bj #roadList .rTop b{font-size:17px}
+ .bj #roadList .rTop button{display:block;color:var(--rd-deep);font-size:13px;min-height:38px;font-weight:700}
+ .bj #roadList .rTop span,.bj #roadList:not(.rOpen) .rMore{display:none}
+ .bj .rStop button:first-child{gap:8px;padding:7px 0}
+ .bj .rNumber{width:23px;height:23px}
+ .bj .rActions>:is(a,button),.bj .rTabs button{font-size:12px;padding:6px 4px}
+}
+@media(max-width:366px){
+ .bj #jFocus .jFinish button svg{display:none}
+ .bj #jFocus .leadTools svg{display:none}
+ .bj #jFocus .tripscene .lower{font-size:11px}
+ .bj #roadTools button{font-size:11px}
+ .bj .rStop button:first-child{font-size:13px}
+}
+
+.bj #roadTools button,.bj #roadAlert button,.bj #roadList .rTop button,.bj #roadList .rStop button{background:transparent;border:0;cursor:pointer;font-family:inherit;margin:0;padding-inline:4px}
+.bj #roadTools button:last-child,.bj #roadTools button:nth-child(3){border-left:1px solid var(--rd-rule)}
+.bj #view-map #street9:has(.roadDay) .base9{display:none!important}
+.bj #roadList .rStop button:hover,.bj #roadTools button:hover{color:var(--rd-deep)}
+html.night .bj #jFocus .leadTools a:not(:first-child){background:#293a51!important;color:#f9fbff!important;border-color:#45566e!important}
+.bj #jFocus .rActions [data-driver]{font-size:12px}
+.bj #jFocus .tripscene .upper em{color:#502913!important}
+.bj #jFocus .jFinish button{min-height:39px}
+.bj #roadAlert button{font-size:14px}
+.bj #roadList .rStop:has([data-road-plan]) .rNumber{background:var(--rd-chip);color:var(--rd-deep);border:1px dashed currentColor}
+@media(min-width:801px){.bj #roadTools button:nth-child(2){border-left:1px solid var(--rd-rule)}}
+@media(max-width:800px){
+ .bj #view-map #street9:has(.roadDay) .pagehead{padding:0;margin-bottom:0}
+ .bj #roadList .rStop button:first-child{text-align:left}
+ .bj .rManage .rActions button[data-driver] svg{display:none}
+ .bj .map-grid.roadDay .mapcard #gpsLine14:not(:has(#gpsMeta14:not([hidden]))){display:none!important}
+ .bj #view-map:not(.wideMap9) .map-grid.roadDay #mapCanvas{height:clamp(192px,27vh,285px)!important}
+ .bj #view-map.wideMap9 .map-grid.roadDay #mapCanvas{height:100%!important;flex:1}
+}
+
+@media(max-width:389px){body.v13 #art #coverStop13{bottom:62px;max-width:45%;background:#07121d80;border-radius:20px;padding:2px 7px}}
+.bj .rManage [data-skip]{color:var(--rd-deep)}
+.bj #roadList .rStop small{line-height:1.35}
+.bj #jFocus .rHint, .bj #jFocus .rHint svg{color:var(--rd-sub)}
+.bj #roadTools button:first-child{border-radius:10px}
+.bj .rManage .rActions button[data-driver]{flex:1.4}
+.bj .rManage .rActions [data-didi]{flex:1}
+.bj .rManage .rActions a{flex:.8}
+.bj .rManage .rActions a svg{color:var(--rd-deep)}
+.bj .rManage .rActions a:hover,.bj #roadNear .rTabs button:not([aria-pressed=true]):hover{background:var(--rd-chip)}
