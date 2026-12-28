@@ -32,6 +32,8 @@
   const reset = document.getElementById('foodReset');
   const onlyPhotos = document.getElementById('foodOnlyPhotos');
   const onlyNew = document.getElementById('foodNew');
+  const breakfast = document.getElementById('foodBreakfast');
+  breakfast.checked = new URLSearchParams(location.search).get('breakfast') === '1';
   onlyNew.checked = new URLSearchParams(location.search).get('new') === '1';
   onlyPhotos.checked = new URLSearchParams(location.search).get('photos') === '1';
   const routePicker = document.getElementById('foodRoutes');
@@ -124,7 +126,14 @@
     }
     details.prepend(element('summary', '', 'Địa chỉ và nguồn'), place, links);
     if (row.visit) place.after(element('p', 'food-place', row.visit));
-    copy.append(meta, element('h3', '', row.name), element('p', 'food-order', row.dish));
+    copy.append(meta, element('h3', '', row.name));
+    if (row.breakfast) {
+      copy.insertAdjacentHTML('beforeend', walkMeal17(row, true));
+      for (const ref of row.breakfast.refs) {
+        links.append(externalLink(ref, new URL(ref).hostname.replace(/^www\./, '') + ' ↗'));
+      }
+    }
+    copy.append(element('p', 'food-order', row.dish));
     if (row.gallery) {
       const gallery = externalLink(row.gallery, 'Xem ảnh món tại quán ↗');
       gallery.className = 'food-gallery-link';
@@ -148,6 +157,7 @@
     const { search, dish, cuisine, price, sort } = controls;
     const keywords = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
     filtered = restaurants.filter(row =>
+      (!breakfast.checked || row.breakfast) &&
       (!onlyNew.checked || newIds.has(row.id)) &&
       (!onlyPhotos.checked || row.photo) &&
       (!route || row.route === route) &&
@@ -158,7 +168,7 @@
     );
     if (sort.value === 'price') filtered.sort((a, b) => (a.price || 5) - (b.price || 5));
     if (sort.value === 'name') filtered.sort((a, b) => collator.compare(a.name, b.name));
-    reset.hidden = !(onlyNew.checked || onlyPhotos.checked || route || dish.value || cuisine.value || price.value || keywords.length || sort.value !== 'recommended');
+    reset.hidden = !(breakfast.checked || onlyNew.checked || onlyPhotos.checked || route || dish.value || cuisine.value || price.value || keywords.length || sort.value !== 'recommended');
     results.textContent = filtered.length === restaurants.length
       ? restaurants.length + ' quán'
       : filtered.length + ' / ' + restaurants.length + ' quán';
@@ -181,6 +191,8 @@
     else url.searchParams.delete('photos');
     if (onlyNew.checked) url.searchParams.set('new', '1');
     else url.searchParams.delete('new');
+    if (breakfast.checked) url.searchParams.set('breakfast', '1');
+    else url.searchParams.delete('breakfast');
     history.replaceState(history.state, '', url);
   }
 
@@ -191,7 +203,9 @@
     update();
   });
   controls.search.addEventListener('input', update);
-  for (const toggle of [onlyPhotos, onlyNew]) toggle.addEventListener('change', () => {
+  for (const toggle of [onlyPhotos, onlyNew, breakfast]) toggle.addEventListener('change', () => {
+    if (toggle === breakfast && breakfast.checked) onlyPhotos.checked = false;
+    if (toggle === onlyPhotos && onlyPhotos.checked) breakfast.checked = false;
     updateFilterUrl();
     update();
   });
@@ -200,6 +214,7 @@
     route = '';
     onlyPhotos.checked = false;
     onlyNew.checked = false;
+    breakfast.checked = false;
     updateFilterUrl();
     for (const [field, input] of Object.entries(controls)) input.value = field === 'sort' ? 'recommended' : '';
     update();
@@ -215,6 +230,7 @@
   });
   window.addEventListener('popstate', () => {
     if (document.body.dataset.screen !== 'food') return;
+    breakfast.checked = new URLSearchParams(location.search).get('breakfast') === '1';
     onlyNew.checked = new URLSearchParams(location.search).get('new') === '1';
     onlyPhotos.checked = new URLSearchParams(location.search).get('photos') === '1';
     update();
