@@ -717,3 +717,251 @@ const Road=(()=>{
  return {nearby,priority,badge,drawRoute,mapPlaces,travelTools,destination,quick,special,tools,boot,sync,done,agenda,isLight};
 
 })();
+
+const ScheduleUI=(()=>{
+
+ // Keep the overview and day views on the same itinerary data and existing actions.
+ const v=(...args)=>say12(...args),q=(s,el=document)=>el.querySelector(s);
+ const expanded=new Set();
+ let date='',full=false;
+ function boot(){
+  full=read9('scheduleFull')==='1';
+  const plan=$('view-planner'),grid=q('.planner-grid',plan),aside=q('.side-panel',plan);
+  const hero=document.createElement('div');
+  hero.className='iHero';
+  $('chapter').before(hero);
+  hero.append($('chapter'),q('.planActions',plan));
+  const tools=document.createElement('div');
+  tools.id='iTools';
+  const meta=q('.schedule-head > div',plan);
+  meta.classList.add('iMeta');
+  tools.append(q('.day-toolbar',plan),meta,$('jPlanner'),q('.planActions [data-act="sample"]',plan));
+  aside.prepend(tools);
+  aside.id='iAside';
+  const ideas=q('.side-cover',aside).parentElement;
+  const more=document.createElement('details');
+  more.className='iMore';
+  more.innerHTML='<summary data-fixed></summary>';
+  aside.append(more);
+  more.append(ideas);
+  const head=q('.schedule-head',grid);
+  head.insertAdjacentHTML('beforeend','<button id="iUtility" aria-controls="iAside" aria-expanded="false" data-fixed></button>');
+  const narrow=matchMedia('(max-width:899px)');
+  const position=()=>narrow.matches?head.after(aside):grid.append(aside);
+  position();narrow.addEventListener('change',position);
+  $('iUtility').onclick=()=>{
+   const shown=plan.classList.toggle('iShow');
+   $('iUtility').setAttribute('aria-expanded',String(shown));
+  };
+  q('.weekItinerary .itineraryHead').insertAdjacentHTML('afterend','<div class="iFilter" data-fixed><button type="button" id="iGuide" aria-controls="days9"></button><div role="group" id="iDensity"><button data-density="0"></button><button data-density="1"></button></div></div>');
+  $('iGuide').onclick=()=>$('iDensity').children[full?0:1].click();
+  $('iDensity').onclick=e=>{
+   const b=e.target.closest('[data-density]');
+   if(!b)return;
+   full=b.dataset.density==='1';
+   remember9('scheduleFull',b.dataset.density);
+   overview();
+  };
+  $('agendaSchedule').addEventListener('click',e=>{
+   const b=e.target.closest('[data-i-expand]');
+   if(!b)return;
+   const key=b.dataset.iExpand,body=$(b.getAttribute('aria-controls'));
+   if(!body)return;
+   if(body.hidden)expanded.add(key);else expanded.delete(key);
+   body.hidden=!expanded.has(key);
+   b.setAttribute('aria-expanded',String(!body.hidden));
+   b.closest('.iRow').classList.toggle('iOpen',!body.hidden);
+  });
+  plan.addEventListener('click',e=>{
+   if(!e.target.closest('[data-date],[data-mode],#jumpToday'))return;
+   if(plan.getBoundingClientRect().top<0)requestAnimationFrame(()=>window.scrollTo(0,0));
+  },true);
+ }
+ function overview(){
+  const list=$('days9'),density=$('iDensity');
+  if(!density)return;
+  list.classList.toggle('iCompact',!full);
+  density.setAttribute('aria-label',v('Cách hiển thị','Display','显示方式'));
+  const labels=[v('Gọn','Compact','简洁'),v('Đầy đủ','Full','完整')];
+  [...density.children].forEach((b,i)=>{
+   b.textContent=labels[i];
+   b.setAttribute('aria-pressed',String(!!i===full));
+  });
+  const count=list.querySelectorAll('.mealHint').length;
+  $('iGuide').disabled=!count;
+  $('iGuide').setAttribute('aria-expanded',String(full));
+  $('iGuide').innerHTML=icon(count?'food':'pin')+esc(count?(full?v('Ẩn ','Hide ','收起 '):v('Xem thêm ','Show ','显示 '))+count+v(' gợi ý ăn uống',' food ideas',' 个美食推荐'):v('Chạm tên để xem chi tiết','Tap a stop for details','点按查看详情'));
+  list.querySelectorAll('.ttEvent,.msStop').forEach(b=>{
+   const tag=q('.kindChip',b);
+   if(tag){
+    const labels=[tag.textContent,q('.stopName',b).textContent,q('.roadBadge',b)?.textContent].filter(Boolean);
+    b.title=labels.join(' · ');
+    b.setAttribute('aria-label',[q('.stopTime',b)?.textContent,...labels,q('.fromHotel17',b)?.textContent].filter(Boolean).join(' · '));
+   }
+   if(q('.mustB',b))b.classList.add('iStar');
+   if(q('.maybeB',b))b.classList.add('iOption');
+   if(q('.mutedB',b))b.classList.add('iSkipped');
+
+  });
+ }
+ function paint(){
+  const plan=$('view-planner');
+  if(!$('iUtility'))return;
+  if(activeDate!==date){
+   expanded.clear();date=activeDate;
+   plan.classList.remove('iShow');
+   $('iUtility').setAttribute('aria-expanded','false');
+  }
+  q('.iMore summary',plan).textContent=v('Điểm đến gợi ý','Suggested stops','推荐景点');
+  $('iUtility').innerHTML=icon('compass')+'<span>'+v('Tiện ích','Tools','工具')+'</span>';
+  const add=q('.planActions [data-act="activity"]',plan);
+  add.setAttribute('aria-label',v('Thêm hoạt động','Add activity','添加活动'));
+  add.title=add.getAttribute('aria-label');
+  $('iUtility').setAttribute('aria-label',v('Tiện ích trong ngày','Day tools','日程工具'));
+  $('dayStrip').querySelectorAll('[data-date]').forEach((btn,i)=>{
+   q('b',btn).textContent=DAYS[i].label;
+  });
+  q('.tabs [data-mode="agenda"]',plan).textContent=v('Trong ngày','Agenda','日程');
+  plan.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+
+  if(mode==='week'){
+   q('small',$('chapter')).textContent=DAYS[0].label+' – '+DAYS.at(-1).label+' · '+v('Bắc Kinh','Beijing','北京');
+   q('h1',$('chapter')).textContent=v('Cả chuyến đi','Entire trip','整个行程');
+   q('p',$('chapter')).textContent=v('Chọn ngày để xem từng điểm','Choose a day to view stops','选择日期查看行程');
+   week();return;
+  }
+  if(mode==='day'){
+   const zone=v('Giờ Bắc Kinh · UTC+8','Beijing time · UTC+8','北京时间 · UTC+8');
+   const text=segments(activeDate).some(x=>x.a.flight)?v('Giờ địa phương của chuyến bay ở mục Trong ngày','See Agenda for local flight times','航班当地时间请看日程'):'';
+   $('daySchedule').insertAdjacentHTML('afterbegin','<div data-fixed class="iZone">'+icon('clock')+'<span>'+esc(zone)+(text?'<small>'+esc(text)+'</small>':'')+'</span></div>');
+   return;
+  }
+  if(mode!=='agenda')return;
+  const list=q('.agenda-list',plan);
+  if(!list||list.querySelector('.iRow'))return;
+  const tip=q('.tip17',list);
+  if(tip){
+   const brief=document.createElement('details');
+   brief.className='iBrief';
+   brief.innerHTML=`<summary data-fixed>${icon('clock')}${esc(v('Lưu ý trong ngày','Day notes','当日提醒'))}${icon('chev')}</summary>`;
+   tip.before(brief);
+   brief.append(tip);
+  }
+  const rows=list.querySelectorAll('.agenda-item'),items=segments(activeDate);
+  let prev=-1;
+  rows.forEach((r,i)=>{
+   const seg=items[i];if(!seg)return;
+   const {a,st,en,carry}=seg,part=st<720?0:st<1080?1:2;
+   const gap=r.previousElementSibling?.matches('.agenda-gap')?r.previousElementSibling:null;
+   if(part!==prev){
+    const section=document.createElement('h3');
+    section.className='iPeriod p'+part;
+    section.dataset.fixed='';
+    section.innerHTML=icon(schedulePeriodIcons[part])+esc(schedulePeriods()[part]);
+    (gap||r).before(section);prev=part;
+   }
+   const key=a.id,stop=timetableStop(a,activeDate),rank=Road.priority(a);
+   const leg=a.flight&&legs.find(l=>l.a.id===key&&a.start===l.a.start&&a.end===l.a.end);
+   const title=leg?leg.from+' → '+leg.to:a.chosenDev?'Lẩu Dev Ăn':stop?.name||recipe17(a)?.title?.[lang12]||a.title;
+   const start=leg?(carry?leg.arr.time:leg.out.time):hhmm(st);
+   const end=leg?(carry?'':leg.arr.time):hhmm(en%1440);
+   const plus=leg?!carry&&leg.arr.date!==leg.out.date:en===1440;
+   const tag=stopTag(a),labels=activityLabels[tag];
+   const walk=catalogById(a.placeId)?.breakfast?.walk;
+   const secondary=[labels?v(tag,labels[1],labels[2]):tag];
+   if(leg)secondary[0]=carry?v('Hạ cánh','Arrival','抵达')+' · '+leg.num:leg.num;
+   if(leg)secondary.push((carry?leg.arr.zone:leg.out.zone)+(carry||leg.out.zone===leg.arr.zone?'':' → '+leg.arr.zone));
+   if(walk)secondary.push(v('Cách KS ≈ ','Hotel ≈ ','距酒店约 ')+walk);
+   if(a.skipped)secondary.push(v('Đã bỏ qua','Skipped','已跳过'));
+   else if(rank==='maybe'&&!/tùy chọn/i.test(title))secondary.push(v('Tùy chọn','Optional','可选'));
+   if(a.booking==='pending')secondary.push(v('Chưa đặt','Unbooked','待预订'));
+   else if(a.booking==='booked'||a.booking==='paid')secondary.push(v('Đã đặt','Booked','已预订'));
+   const active=isNow(a);
+   const flag=active?v('Bây giờ','Now','当前'):a.done?v('Đã xong','Done','已完成'):'';
+   const row=document.createElement('div');
+   const canWarn=q('.agenda-warning',r);
+   const id='iDetail-'+i;
+   const local=v('Giờ địa phương','Local time','当地时间');
+   const timing=leg?local+' · '+start+' '+(carry?leg.arr.zone:leg.out.zone)+(end?' → '+end+' '+leg.arr.zone:''):start+' – '+end;
+   const accessible=[timing,title,secondary.join(' · '),flag,rank==='must'?v('Ưu tiên','Priority','优先'):'',canWarn?.textContent].filter(Boolean).join(' · ');
+   row.className='iRow'+(expanded.has(key)?' iOpen':'')+(active?' iNow':'')+(a.done?' iDone':'')+(a.skipped?' iSkipped':'');
+   const more=v('Ghi chú và thao tác','Notes and actions','备注及操作')+' · '+title;
+   const star=rank==='must'&&!a.skipped?`<span class="iFav" role="img" aria-label="${v('Ưu tiên','Priority','优先')}">★</span>`:'';
+   row.innerHTML=`<div class="iTop" data-fixed>
+    <button class="iStop" aria-label="${esc(accessible)}" data-j-stop="${esc(key)}" title="${esc(a.title)}">
+     <span class="iTime"><time>${esc(start)}</time>${end?`<small>${esc(end)}${plus?'⁺¹':''}</small>`:''}</span>
+     <span class="iMark ${esc(labels?.[0]||'')}">${icon(a.done?'check':stop?.symbol||a.kind)}</span>
+     <span class="iName"><b>${esc(title)}${star}</b><small>${esc(secondary.join(' · '))}${flag?`<em>${esc(flag)}</em>`:''}${canWarn?`<span class="iWarn" title="${esc(canWarn.textContent)}">${v('Kiểm tra giờ','Check time','检查时间')}</span>`:''}</small></span>
+    </button>
+    <button class="iExpand" data-i-expand="${esc(key)}" aria-controls="${id}" aria-expanded="${expanded.has(key)}" aria-label="${esc(more)}" title="${esc(more)}">${icon('chev')}</button>
+   </div><div id="${id}" class="iBody"${expanded.has(key)?'':' hidden'}></div>`;
+   r.before(row);
+   const body=q('.iBody',row);
+   if(gap)body.append(gap);
+   body.append(r);
+   const edit=q('[data-activity-id]',r);
+   const heading=q('.agenda-event>strong',r);
+   if(heading){
+    const long=[...heading.childNodes].filter(el=>el.nodeType===3).map(n=>n.textContent).join('').trim();
+    if(long===title||long===title+' · '+walk+' từ khách sạn')heading.hidden=true;
+    else heading.querySelectorAll('svg,.kindChip,.roadBadge').forEach(el=>el.remove());
+   }
+   if(edit){edit.dataset.fixed='';edit.innerHTML=icon('edit')+v('Sửa','Edit','编辑')}
+   const notes=q('details.planDetails17',r);
+   if(notes)notes.open=true;
+  });
+ }
+ function week(){
+  const target=$('weekSchedule');
+  if(!target||q('.iWeek',target))return;
+  const original=document.createElement('details');
+  original.className='iHourly';
+  original.innerHTML=`<summary data-fixed>${icon('clock')}${v('Lưới giờ cả tuần','Hourly grid','每周时间表')}</summary>`;
+  original.append(...target.childNodes);
+  const list=document.createElement('div');
+  list.className='iWeek';
+  list.dataset.fixed='';
+  list.innerHTML=DAYS.map((d,i)=>{
+   const items=segments(d.date),chapter=activeChapter17(d.date);
+   const name=chapter?.[lang12]||items[0]?.a.title||v('Ngày tự do','Free day','自由活动');
+   const dates=longDate16(d);
+   const photo=items.length&&items.every(x=>x.a.flight||x.a.id.startsWith('layover-'))?'./assets/itinerary-flight.webp':chapterPhoto(d.date);
+   const info=items.length?items.length+v(' hoạt động',items.length===1?' activity':' activities',' 项活动'):'';
+   return `<button type="button" data-plan="${d.date}"${d.date===activeDate?' aria-current="date"':''}><img src="${esc(photo)}" alt="" loading="lazy"><span><small>${esc(dates)}${info?' · '+info:''}</small><b>${esc(name)}</b></span>${icon('chev')}</button>`;
+  }).join('');
+  target.append(list,original);
+ }
+
+ // Only stretch intervals which would be too short to tap. Hour labels, slots
+ // and simultaneous bookings all use the same boundaries, including midnight.
+ function layoutHours(items,first,last){
+  const edges=new Set(),bottom=new Map(),positions=new Map();
+  for(let h=first;h<=last;h++)edges.add(h*60);
+  for(const {st,en} of items){
+   edges.add(st);edges.add(en);
+   bottom.set(en,Math.max(bottom.get(en)??0,st));
+  }
+  let y=0,previous=first*60;
+  for(const minute of [...edges].sort((a,b)=>a-b)){
+   y+=(minute-previous)*.9;
+   if(bottom.has(minute))y=Math.max(y,positions.get(bottom.get(minute))+55);
+   positions.set(minute,Math.round(y));
+   previous=minute;
+  }
+  return t=>positions.get(t);
+ }
+ function isNow(a){
+  const now=Date.now();
+  return !a.done&&!a.skipped&&activeDate===tripDateNow()&&absoluteStart(a)<=now&&now<absoluteEnd(a);
+ }
+ function tick(){
+  if(currentView!=='planner'||mode!=='agenda'||document.hidden||$('modal').classList.contains('open'))return;
+  const items=segments(activeDate);
+  const changed=items.some(({a},i)=>{
+   const row=$('agendaSchedule').querySelector('#iDetail-'+i)?.parentElement;
+   return row&&row.classList.contains('iNow')!==isNow(a);
+  });
+  if(changed)renderPlanner();
+ }
+
+return {boot,paint,overview,layoutHours,tick};})();

@@ -335,3 +335,268 @@ html.night .bj #jFocus .leadTools a:not(:first-child){background:#293a51!importa
 .bj .rManage .rActions a{flex:.8}
 .bj .rManage .rActions a svg{color:var(--rd-deep)}
 .bj .rManage .rActions a:hover,.bj #roadNear .rTabs button:not([aria-pressed=true]):hover{background:var(--rd-chip)}
+
+/* Read the day in one pass. A single expandable row retains the full planner tools. */
+.bj :is(.weekItinerary,#view-planner){--ui-line:color-mix(in srgb,var(--rd-sub) 17%,transparent);--ui-shade:color-mix(in srgb,var(--rd-sub) 6%,transparent);--ui-bg:var(--panel,#fff)}
+html.night .bj :is(.weekItinerary,#view-planner){--ui-bg:#162234}
+.bj #view-planner .iHero{position:relative;margin-bottom:6px}
+.bj #view-planner #chapter{position:relative;display:flex;align-items:center;border-radius:16px;min-height:118px;height:auto;margin:0;isolation:isolate;overflow:hidden;padding:0;background:#162339}
+.bj #view-planner #chapter>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 47%;z-index:-2}
+.bj #view-planner #chapter:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0a182edb,#0a182e77 65%,#0a182e44);z-index:-1}
+.bj #view-planner #chapter>div{position:static;display:grid;gap:6px;padding:20px 250px 20px 23px;color:white;background:none;z-index:auto}
+.bj #view-planner #chapter h1{font-size:clamp(20px,2vw,27px);line-height:1.18;margin:0;letter-spacing:-.65px;text-wrap:balance;color:#fff}
+.bj #view-planner #chapter small,.bj #view-planner #chapter p{display:block;font-size:13px;letter-spacing:.2px;line-height:1.3;margin:0;color:#ffffffed}
+.bj #view-planner .planActions{display:flex;align-items:center;gap:8px;position:absolute;right:18px;top:50%;transform:translateY(-50%);width:auto;margin:0;padding:0;z-index:1}
+.bj #view-planner .planActions button{background:#fffcf6;color:#172841;border:0;width:auto;min-height:41px;border-radius:11px;padding:0 13px;box-shadow:0 2px 7px #10162524}
+.bj #view-planner .planActions [data-act]{background:#b83223;color:#fff;font-size:0;gap:0;height:42px;width:42px;padding:0}
+.bj #view-planner .planActions [data-act] .icon{width:21px;height:21px}
+.bj #view-planner .planner-days{margin:0 0 12px;padding:6px 0;box-shadow:none;border:0;background:var(--ui-bg);border-radius:0;position:sticky;z-index:12}
+.bj #view-planner .calendar16,.bj #view-planner #calendarScroll16,.bj #view-planner #calendarGrid16{padding:0;background:transparent;border:0;border-radius:0}
+.bj #view-planner #months16,.bj #view-planner #dayStrip .cal16:before,.bj #view-planner #dayStrip .cal16 i:not(.finished){display:none}
+.bj #view-planner #dayStrip{gap:5px;padding:0}
+.bj #view-planner #dayStrip .cal16{padding:7px 0;gap:3px;min-height:53px;border:1px solid transparent;border-radius:11px;color:var(--rd-ink);background:var(--ui-shade)}
+.bj #view-planner #dayStrip .cal16.today{border-color:var(--rd-deep)}
+.bj #view-planner #dayStrip .cal16.active{background:#b53222;color:white}
+.bj #view-planner #dayStrip .cal16 b,.bj #view-planner #dayStrip .cal16 span{background:none;color:inherit;box-shadow:none;display:block;line-height:1.25;width:auto;height:auto;font-weight:640;letter-spacing:0;font-size:14px}
+.bj #view-planner #dayStrip .cal16 span{font-weight:500;font-size:12px;opacity:.86}
+.bj #view-planner #dayStrip .cal16 i.finished{position:absolute;right:4px;top:7px;color:inherit}
+.bj #view-planner .planner-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,31%);grid-template-rows:auto;gap:28px;align-items:start}
+.bj #view-planner .planner-grid>.schedule{margin:0;padding:0;min-width:0;grid-column:auto;overflow:visible}
+.bj #view-planner .schedule-head{display:flex;flex-flow:row;align-items:center;gap:8px;padding:0;margin:0 0 8px;border:0}
+.bj #view-planner .schedule-head .tabs{width:100%;padding:4px;border-radius:12px;background:var(--ui-shade);gap:2px}
+.bj #view-planner .schedule-head .tabs button{font-weight:600;font-size:14px;min-height:37px;color:var(--rd-sub);border:0}
+.bj #view-planner .schedule-head .tabs .selected{background:var(--ui-bg);box-shadow:0 1px 4px #10162518;color:var(--rd-deep)}
+.bj #iUtility,.bj #iAside>#iTools+div,.bj #iTools #scheduleHeading{display:none}
+.bj #view-planner #iAside{display:flex;flex-direction:column;min-width:0;gap:12px;grid-column:auto}
+.bj #iTools,.bj #iAside .iMore{width:100%;box-sizing:border-box;background:var(--rd-paper);border:1px solid var(--rd-rule);padding:14px;border-radius:16px;color:var(--rd-ink)}
+.bj #iTools{display:grid;gap:12px}
+.bj #iTools .day-toolbar{display:flex;flex-wrap:wrap;align-items:center;padding:0;gap:6px;margin:0;background:none}
+.bj #iTools .day-toolbar #headline16{flex-basis:100%;justify-content:flex-start;max-width:100%}
+.bj #iTools .day-toolbar :is(#jumpToday,#dayMemo){background:var(--ui-bg);border:1px solid var(--ui-line);min-height:36px;border-radius:9px;padding:5px 10px}
+.bj #iTools .iMeta{display:flex;flex-wrap:wrap;align-items:center;gap:9px;justify-content:space-between;font-size:13px;color:var(--rd-sub)}
+.bj #iTools #jPlanner{display:grid;gap:7px;grid-template-columns:1fr 1fr;margin:0}
+.bj #iTools #jPlanner button,.bj #iTools>[data-act]{background:var(--ui-bg);color:var(--rd-ink);border:1px solid var(--ui-line);font-size:13px;min-height:43px;margin:0}
+.bj #iAside .iMore summary,.bj #view-planner .iHourly summary{cursor:pointer;font-weight:650;font-size:14px}
+.bj #iAside .iMore .card{background:none;margin:10px 0 0;padding:0;border:0}
+.bj #iAside .iMore .card-title h2{display:none}
+.bj #agendaSchedule .agenda-list{display:block;margin:0;padding:0}
+.bj #agendaSchedule .iBrief{margin:8px 0 4px;background:var(--rd-paper);border-radius:11px;padding:0 12px;color:var(--rd-deep)}
+.bj #agendaSchedule .iBrief summary,.bj #view-planner .iHourly summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px;list-style:none;font-size:13px;font-weight:620}
+.bj #agendaSchedule .iBrief summary::-webkit-details-marker,.bj .iHourly summary::-webkit-details-marker{display:none}
+.bj #agendaSchedule .iBrief summary svg:last-child{margin-left:auto;transform:rotate(90deg)}
+.bj #agendaSchedule .iBrief[open] summary svg:last-child{transform:rotate(-90deg)}
+.bj #agendaSchedule .iBrief .tip17{margin:0;background:none;padding:0 2px 12px}
+.bj #agendaSchedule .iPeriod{display:flex;align-items:center;gap:8px;letter-spacing:.1px;font-weight:690;font-size:14px;line-height:20px;color:var(--rd-ink);margin:18px 0 4px;padding:0}
+.bj #agendaSchedule .iPeriod:after,.bj #days9 .msPeriod h3:after{content:'';flex:1;height:1px;background:var(--ui-line);margin-left:6px}
+.bj #agendaSchedule .iPeriod svg{width:19px;height:19px}
+.bj #agendaSchedule .iPeriod.p0 svg{color:#c07a19}
+.bj #agendaSchedule .iPeriod.p1 svg{color:var(--rd-pine)}
+.bj #agendaSchedule .iPeriod.p2 svg{color:#8191c7}
+.bj #agendaSchedule .iRow{position:relative;isolation:isolate}
+.bj #agendaSchedule .iRow+.iRow:before{content:'';height:1px;position:absolute;inset:0 0 auto 119px;background:var(--ui-line)}
+.bj #agendaSchedule .iTop{display:flex;align-items:stretch;position:relative;border-radius:12px;overflow:hidden}
+.bj #agendaSchedule .iTop button{display:grid;align-items:center;gap:13px;min-height:68px;padding:9px 8px;color:var(--rd-ink);text-align:left;font:inherit;background:none;border:0;box-shadow:none}
+.bj #agendaSchedule .iTop .iStop{grid-template-columns:52px 34px minmax(0,1fr);flex:1;min-width:0}
+.bj #agendaSchedule .iTop .iExpand{width:46px;place-items:center;color:var(--rd-sub);padding:0}
+.bj #agendaSchedule .iExpand svg{transform:rotate(90deg);width:17px;height:17px}
+.bj #agendaSchedule .iOpen .iExpand svg{transform:rotate(-90deg)}
+.bj #agendaSchedule :is(.iOpen,.iNow) .iTop{background:var(--rd-paper)}
+.bj #agendaSchedule .iNow .iTop{box-shadow:inset 3px 0 var(--rd-deep);background:var(--rd-chip)}
+.bj #agendaSchedule .iStop .iTime{display:grid;gap:3px;font-size:14px;font-weight:680;line-height:1.2;font-variant-numeric:tabular-nums;text-align:center}
+.bj #agendaSchedule .iTime small{font-weight:480;font-size:12px;color:var(--rd-sub)}
+.bj #agendaSchedule .iMark{display:grid;place-items:center;position:relative;width:34px;height:34px;background:var(--ui-shade);color:var(--rd-sub);border-radius:50%}
+.bj #agendaSchedule .iMark svg{width:17px;height:17px}
+.bj #agendaSchedule .iMark:is(.food,.eat,.meal){color:var(--rd-deep);background:var(--rd-chip)}
+.bj #agendaSchedule :is(.iDone .iMark,.iMark.visit,.iMark.sight){background:var(--rd-mint);color:var(--rd-pine)}
+.bj #agendaSchedule .iName{display:grid;justify-items:start;align-content:center;min-width:0;gap:4px}
+.bj #agendaSchedule .iName b{line-height:1.29;font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.bj #agendaSchedule .iName small{display:block;font-size:12px;font-weight:500;color:var(--rd-sub);line-height:1.4}
+.bj #agendaSchedule .iName small em,.bj #agendaSchedule .iWarn{font:inherit;font-weight:660;color:var(--rd-deep);margin-left:8px}
+.bj #agendaSchedule .iDone .iName small em{color:var(--rd-pine)}
+.bj #agendaSchedule .iFav{font-size:12px;color:#bf8019;padding-left:5px}
+.bj .iSkipped :is(.iName b,.stopName){text-decoration:line-through;color:var(--rd-sub)}
+.bj #agendaSchedule .agenda-list>.btn{width:100%;margin:15px 0 10px}
+.bj #agendaSchedule .iBody{background:var(--rd-paper);padding:0 14px 12px;border-radius:0 0 12px 12px}
+.bj #agendaSchedule .iOpen .iTop{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.bj #agendaSchedule .iBody .agenda-item{display:block;margin:0;padding:0}
+.bj #agendaSchedule .iBody .agenda-time,.bj #agendaSchedule .iBody .agenda-item:before,.bj #agendaSchedule .iBody .agenda-item:after{display:none}
+.bj #agendaSchedule .iBody .agenda-event{display:grid;gap:6px;border:0;box-shadow:none;background:none;padding:4px 0;margin:0}
+.bj #agendaSchedule .iBody .agenda-event>.btnrow{gap:6px;flex-wrap:wrap}
+.bj #agendaSchedule .iBody .btnrow :is(button,a){min-height:37px;padding:5px 10px;border:1px solid var(--ui-line);border-radius:9px}
+.bj #agendaSchedule .iBody .agenda-gap{margin:0;padding:6px 0;text-align:left}
+.bj #view-planner .iWeek{display:grid;gap:4px}
+.bj #view-planner .iWeek button{display:grid;grid-template-columns:86px minmax(0,1fr) 16px;align-items:center;gap:13px;text-align:start;width:100%;padding:9px;color:var(--rd-ink);border:none;background:transparent;border-radius:13px}
+.bj #view-planner .iWeek button[aria-current]{background:var(--rd-paper)}
+.bj #view-planner .iWeek img{width:100%;height:60px;object-fit:cover;border-radius:9px}
+.bj #view-planner .iWeek span{display:grid;gap:5px}
+.bj #view-planner .iWeek b{font-size:15px;line-height:1.3}
+.bj #view-planner .iWeek small{font-size:12px;color:var(--rd-sub);font-variant-numeric:tabular-nums}
+.bj #view-planner .iHourly{padding:4px 10px;color:var(--rd-deep);background:var(--rd-paper);border-radius:12px;margin-top:12px}
+.bj #view-planner .iHourly .week-wrap{max-width:100%;overflow:auto}
+@media(max-width:899px){
+ .bj #view-planner .planner-grid{display:flex;flex-direction:column;gap:0;position:relative}
+ .bj #view-planner .planner-grid>.schedule{width:100%}
+ .bj #view-planner #iAside{display:none}
+ .bj #view-planner.iShow #iAside{display:grid;position:static;grid-template-columns:minmax(0,1fr);min-width:0;order:-1;width:100%;margin:0 0 10px}
+ .bj #view-planner.iShow .schedule-head{margin-bottom:8px}
+ .bj #view-planner #iUtility{display:flex;gap:4px;min-height:42px;padding:0 9px;justify-content:center;align-items:center;flex:none;border-radius:10px;border:1px solid var(--rd-rule);background:var(--rd-paper);color:var(--rd-deep);font-size:12px;font-weight:650}
+ .bj #view-planner #iUtility[aria-expanded=true]{background:var(--rd-chip)}
+ .bj #view-planner .planner-days{margin-bottom:6px}
+ .bj #view-planner #dayStrip{gap:3px}
+ .bj #view-planner #dayStrip .cal16{padding:5px 0;min-height:50px;border-radius:9px}
+ .bj #view-planner #dayStrip .cal16 b{font-size:12px;letter-spacing:-.25px}
+ .bj #view-planner #dayStrip .cal16 span{font-size:11px}
+ .bj #view-planner .schedule-head .tabs button{font-size:12px;padding:3px 1px;letter-spacing:-.2px}
+ .bj #view-planner #chapter{min-height:90px;border-radius:13px}
+ .bj #view-planner #chapter>div{padding:13px 96px 13px 14px;gap:5px}
+ .bj #view-planner #chapter small{font-size:11.5px}
+ .bj #view-planner #chapter h1{font-size:19px;letter-spacing:-.45px}
+ .bj #view-planner #chapter p{display:none}
+ .bj #view-planner .planActions{right:10px;gap:5px}
+ .bj #view-planner .planActions button{width:38px!important;height:40px!important;min-height:40px;padding:0}
+ .bj #view-planner .planActions .routeLabel{display:none}
+ .bj #agendaSchedule .iPeriod{margin-top:13px}
+ .bj #agendaSchedule .iTop .iStop{grid-template-columns:44px 30px minmax(0,1fr);gap:9px;padding:8px 0 8px 4px;min-height:64px}
+ .bj #agendaSchedule .iRow+.iRow:before{left:96px}
+ .bj #agendaSchedule .iTop .iExpand{width:42px;min-height:58px}
+ .bj #agendaSchedule .iMark{width:30px;height:30px}
+ .bj #agendaSchedule .iMark svg{width:16px;height:16px}
+ .bj #agendaSchedule .iName b{font-size:14px}
+ .bj #agendaSchedule .iWeek button{grid-template-columns:61px minmax(0,1fr) 16px;gap:10px;padding:9px 6px}
+ .bj #view-planner .iWeek b{font-size:14px}
+}
+@media(max-width:364px){
+ .bj #view-planner #iUtility span{display:none}
+ .bj #view-planner #iUtility{width:42px}
+ .bj #view-planner #dayStrip .cal16 b{font-size:11px}
+}
+/* Group supplementary food stops without adding another line to every visit. */
+.bj .weekItinerary .iFilter,.bj .weekItinerary #iGuide,.bj .weekItinerary #iDensity{display:flex;align-items:center;gap:7px}
+.bj .weekItinerary .iFilter{margin:2px 0 10px;justify-content:space-between}
+.bj .weekItinerary #iGuide{font-size:13px;color:var(--rd-sub);font-weight:520}
+.bj .weekItinerary #iGuide svg{width:16px;height:16px}
+.bj .weekItinerary #iDensity{gap:2px;padding:3px;background:var(--ui-shade);border-radius:11px;flex-shrink:0}
+.bj .weekItinerary #iDensity button{border:0;border-radius:8px;background:transparent;color:var(--rd-sub);min-width:66px;min-height:32px;padding:5px 11px;font-size:13px;font-weight:610;cursor:pointer}
+.bj .weekItinerary #iDensity [aria-pressed=true]{color:var(--rd-deep);background:var(--ui-bg);box-shadow:0 1px 4px #1f293721}
+.bj #days9{--itinerary-line:var(--ui-line);--itinerary-paper:var(--ui-bg);--itinerary-ink:var(--rd-ink);--itinerary-muted:var(--rd-sub);--itinerary-header:var(--rd-paper)}
+.bj #days9 .stopTime{font-size:11.5px;color:var(--rd-sub);font-weight:500;letter-spacing:0}
+.bj #days9 .stopTime time:first-child{font-weight:660;color:var(--rd-ink)}
+.bj #days9 .stopName{font-weight:640;line-height:1.32;color:var(--rd-ink)}
+.bj #days9 .fromHotel17{font-size:11.5px;color:var(--rd-sub);font-weight:490}
+.bj #days9 .stopCopy .roadBadge{justify-self:start;margin:0!important}
+.bj #days9.iCompact :is(.mealHint,.kindChip,.roadBadge,.stopArrow,.stopIcon),.bj #days9.iCompact li:has(>.mealHint){display:none!important}
+.bj #days9.iCompact .iStar .stopName:after{content:" ★";font-size:11px;white-space:nowrap;color:#bb7712}
+.bj #days9.iCompact .iOption .stopName{color:var(--rd-pine)}
+.bj #days9 .jNext .stopCopy :is(.stopName,.stopTime){padding:0}
+.bj #days9 .jNext .stopCopy{padding-left:5px}
+.bj #days9 .ttScroll .ttEvent .stopCopy{gap:3px}
+.bj #days9 .ttScroll .ttDay .itineraryPhoto{height:62px}
+.bj #days9 .ttScroll .ttDay .ttDate{padding:9px 1px;justify-content:center;font-size:12px}
+.bj #days9 .ttScroll .ttDay .ttDate svg{display:none}
+.bj #days9 .ttScroll th[aria-current] .ttDate{color:var(--rd-deep);box-shadow:0 -3px var(--rd-deep) inset}
+.bj #days9 .ttScroll :is(.ttDay,td){background-color:var(--ui-bg)}
+.bj #days9 .ttScroll td.jColumn{background-color:var(--rd-paper)}
+.bj #days9 .ttScroll .periodLabel{background:color-mix(in srgb,var(--period-bg,#f5debe) 45%,var(--ui-bg))}
+.bj #days9 .ttScroll [data-period="1"] .periodLabel{--period-bg:#bde1d0}
+.bj #days9 .ttScroll [data-period="2"] .periodLabel{--period-bg:#d2d8f1}
+.bj #days9 .ttScroll tbody td{padding:2px 4px}
+.bj #days9.iCompact .ttScroll .ttEvent{grid-template-columns:1fr;gap:0;min-height:46px;padding:7px 6px;font-size:12.5px;text-wrap:pretty}
+.bj #days9.iCompact .ttScroll .ttEvent+.ttEvent{border-top:1px solid color-mix(in srgb,var(--rd-sub) 11%,transparent)}
+.bj #days9 .ttScroll .ttEvent .stopArrow{display:none}
+.bj #days9:not(.iCompact) .ttScroll .ttEvent{grid-template-columns:16px minmax(0,1fr);padding:8px 4px}
+.bj #days9 .ttScroll .stopIcon{color:var(--rd-sub)}
+.bj #days9 .ttScroll .ttEvent .wallNames17{font-weight:500;color:var(--rd-sub);line-height:1.35}
+.bj #days9 .mealHint{border-radius:9px;background:var(--rd-paper);color:var(--rd-ink);border:1px solid var(--rd-rule)}
+.bj #days9 .mealHint time{color:var(--rd-sub)}
+.bj #days9 .ttScroll .mealHint{margin:3px 0}
+.bj #days9 .ttScroll .mealHint+.mealHint{margin-top:4px}
+.bj #days9 .msPicker{gap:4px}
+.bj #days9 .msPicker button{border:1px solid transparent;background:var(--ui-shade);color:var(--rd-ink);font-weight:640;border-radius:10px}
+.bj #days9 .msPicker button[aria-pressed=true]{background:#b53222;color:#fff}
+.bj #days9 .msPicker button[aria-current=date]{border-color:var(--rd-deep)}
+.bj #days9 .msCard{gap:5px}
+.bj #days9 .msCard .msCover{height:86px}
+.bj #days9 .msPeriod{display:block;border:none;border-radius:0;background:none;padding:0}
+.bj #days9 .msPeriod h3.periodLabel{display:flex;gap:7px;align-items:center;font-size:14px;text-align:start;padding:10px 0 6px;background:none;color:var(--rd-ink)}
+.bj #days9 .msPeriod h3 svg{width:19px;height:19px;color:#bf7417}
+.bj #days9 .msPeriod[data-period="1"] h3 svg{color:var(--rd-pine)}
+.bj #days9 .msPeriod[data-period="2"] h3 svg{color:#788bc6}
+.bj #days9 .msPeriod ul{padding:0}
+.bj #days9 .msPeriod li+li{border-top:1px solid var(--ui-line)}
+.bj #days9 .msPeriod .msStop{padding:10px 4px}
+.bj #days9 .msPeriod .msStop .stopCopy{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:baseline;gap:4px 9px}
+.bj #days9 .msPeriod .msStop .stopName{grid-column:2;grid-row:1;font-size:14px}
+.bj #days9 .msPeriod .msStop .stopTime{grid-column:1;grid-row:1;font-size:12px}
+.bj #days9 .msPeriod .msStop .stopCopy>:is(.fromHotel17,.kindChip,.roadBadge){grid-column:2;justify-self:start}
+.bj #days9 .msPeriod .msStop .stopIcon{display:none}
+.bj #days9 .msPeriod .msStop{grid-template-columns:minmax(0,1fr) 13px;min-height:48px}
+.bj #days9 .msPeriod .msStop .stopArrow{display:flex!important;color:var(--rd-sub)}
+.bj #days9 .msPeriod li .mealHint{margin:4px 0 6px auto;width:calc(100% - 95px)}
+.bj #view-planner .planActions [data-act] span:not([data-icon]){display:none}
+.bj #view-planner .planActions [data-act]{font-size:0!important}
+.bj #agendaSchedule .iMark:is(.amber,.brown,.rose){background:var(--rd-chip);color:var(--rd-deep)}
+.bj #agendaSchedule .iMark.jade{background:var(--rd-mint);color:var(--rd-pine)}
+.bj #agendaSchedule .iMark.violet{color:#7061a7;background:#ece9ff}
+.bj #agendaSchedule .iMark.blue{color:#376394;background:#e8f0fc}
+html.night .bj #agendaSchedule .iMark:is(.violet,.blue){background:#293956;color:#b7c9fb}
+html.night .bj #days9 .ttScroll .periodLabel{background:var(--rd-paper);color:var(--rd-ink)}
+.bj #view-planner .iTop button:focus-visible{outline:2px solid var(--rd-deep);outline-offset:-3px;border-radius:10px}
+@media(hover:hover){
+ .bj #view-planner .iTop button:hover,.bj #view-planner .iWeek button:hover,.bj #days9 .ttScroll :is(.ttEvent,.ttDay):hover,.bj #view-planner #dayStrip .cal16:not(.active):hover{background:var(--rd-chip);cursor:pointer}
+ .bj #days9 .ttEvent:hover .stopName,.bj #view-planner .iTop button:hover .iName b{color:var(--rd-deep)}
+}
+@media(max-width:899px){
+ .bj #days9 .msPicker button{padding:0 1px;font-size:12px}
+ .bj .weekItinerary #iDensity button{font-size:12px;min-width:53px;padding:5px 8px;min-height:36px}
+ .bj .weekItinerary #iGuide{font-size:12px;line-height:1.35}
+ .bj #view-planner .planner-grid #iAside{width:100%}
+}
+@media(max-width:367px){
+ .bj .weekItinerary #iGuide svg{display:none}
+ .bj .weekItinerary #iGuide{font-size:11.5px}
+ .bj #days9 .msPeriod .msStop .stopCopy{grid-template-columns:78px minmax(0,1fr);gap:4px 6px}
+ .bj #days9 .msPeriod .msStop .stopTime{font-size:11px}
+}
+.bj #daySchedule .time-area{grid-template-columns:52px minmax(0,1fr);border-color:var(--ui-line);background:var(--ui-bg)}
+.bj #daySchedule .time-labels,.bj #daySchedule .time-label{background:var(--ui-shade);color:var(--rd-sub);border-color:var(--ui-line);font-size:11px;font-variant-numeric:tabular-nums}
+.bj #daySchedule .timeline{background:none}
+.bj #daySchedule .slot{background:none;border-bottom:1px solid var(--ui-line);color:transparent}
+.bj #daySchedule .slot:focus-visible,.bj #daySchedule .slot:hover{background:var(--rd-paper);color:var(--rd-deep)}
+.bj #daySchedule .activity{padding:8px 9px;box-shadow:none;text-align:left;border-width:0 0 0 3px;border-radius:8px;background:var(--rd-mint);color:var(--rd-pine);border-color:currentColor}
+.bj #daySchedule .activity.move{background:color-mix(in srgb,var(--rd-sub) 12%,var(--ui-bg));color:var(--rd-sub)}
+.bj #daySchedule .activity:is(.food,.event){background:var(--rd-chip);color:var(--rd-deep)}
+.bj #daySchedule .activity.stay{background:var(--ui-shade);color:var(--rd-ink)}
+.bj #daySchedule .activity .content strong{font-size:13px;font-weight:650;line-height:1.25}
+.bj #daySchedule .activity .content span{font-size:12px;font-weight:540;display:block;font-variant-numeric:tabular-nums;margin-top:3px;line-height:1.23}
+.bj #daySchedule .activity>.icon{flex-shrink:0}
+.bj #daySchedule .activity .kindChip{font-size:11px;background:none;color:inherit}
+.bj #iGuide{border:0;background:none;padding:4px 0;min-height:36px;text-align:left}
+.bj #iGuide:enabled{cursor:pointer;color:var(--rd-deep)}
+.bj #iGuide:disabled{opacity:1}
+.bj #agendaSchedule .iBody .agenda-event{border-radius:11px!important;box-shadow:none!important;border:none!important;background:transparent!important}
+.bj #agendaSchedule .iBody .agenda-event>.btnrow{margin:3px 0 0;padding-top:8px}
+.bj #agendaSchedule .iBody .agenda-event strong{font-size:13px;color:var(--rd-sub);font-weight:530}
+.bj #agendaSchedule .agenda-list>.btn[data-act="activity"]{background:var(--rd-paper);border:1px dashed var(--rd-rule);color:var(--rd-deep);font-size:14px;box-shadow:none}
+.bj #agendaSchedule .iName small em:before{content:'· ';color:var(--rd-sub)}
+.bj #view-planner .iHourly summary:after{content:"+";margin-left:auto;font-size:18px}
+.bj #view-planner .iHourly[open] summary:after{content:"−"}
+@media(max-width:899px){
+ .bj #view-planner #chapter>div{padding-right:106px}
+ .bj #daySchedule .activity .kindChip{display:none}
+ .bj #view-planner .iWeek button{grid-template-columns:64px minmax(0,1fr) 15px;gap:10px;padding:8px 5px}
+ .bj #view-planner .iWeek img{height:52px}
+ .bj #view-planner .planActions [data-go]{min-width:39px}
+ .bj #view-planner .iWeek small{font-size:11.5px}
+}
+.bj #view-planner .iHero .planActions button .icon{display:block!important}
+.bj #view-planner .iHero .planActions [data-act]{padding:0!important}
+.bj #daySchedule .iZone{display:flex;align-items:center;gap:8px;padding:6px 4px 12px;color:var(--rd-sub);font-size:12px;font-weight:610}
+.bj #daySchedule .iZone small{display:block;font-size:12px;font-weight:450;line-height:1.4;margin-top:3px}
+.bj #view-planner .iTop .iName small em{margin-left:5px}
+.bj #view-planner .iTop .iName small em:before{content:''}
+.bj #days9 .ttScroll table{background:var(--ui-bg)}
+@media(max-width:360px){
+ .bj #view-planner .iName small em{display:inline-block;white-space:nowrap}
+ .bj #view-planner .iTop .iName small em{margin-left:2px}
+ .bj #view-planner #chapter h1{font-size:17px}
+}
