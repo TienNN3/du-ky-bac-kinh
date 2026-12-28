@@ -2475,34 +2475,105 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
 .option17 input:disabled~small{color:var(--hint16)}
 #view-overview #days9 .triptext16>small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 
+.weekItinerary{
+ --itinerary-paper:#fffaf4;
+ --itinerary-header:#f7ecdf;
+ --itinerary-line:#e5d2be;
+ --itinerary-ink:#172239;
+ --itinerary-muted:#535b69;
+ --itinerary-accent:#a63123;
+ --itinerary-selected:#b52e21;
+ --itinerary-focus:#963727;
+}
+html.night .weekItinerary{
+ --itinerary-paper:#232126;
+ --itinerary-header:#30272a;
+ --itinerary-line:#54434a;
+ --itinerary-ink:#fcf0e4;
+ --itinerary-muted:#d2bcc0;
+ --itinerary-accent:#ff9f89;
+ --itinerary-selected:#a63028;
+ --itinerary-focus:#ffc8a9;
+}
+#view-overview .itineraryHead{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ min-height:94px;margin:0 0 9px;padding:14px 18px;border-radius:16px;
+ background:var(--itinerary-paper) url('./assets/itinerary-plum-roof.webp') no-repeat right top / min(54%,450px) auto;
+}
+html.night #view-overview .itineraryHead{background-image:none}
+#view-overview .itineraryTitle{display:flex;align-items:center;gap:14px;min-width:0}
+#view-overview .itineraryHead .itineraryTitle h2{
+ position:relative;margin:0;padding-top:10px;color:var(--itinerary-ink);
+ font-family:Georgia,serif!important;font-size:clamp(27px,3.2vw,42px);font-weight:700;letter-spacing:-.045em;line-height:1;
+}
+#view-overview .itineraryTitle h2::before{
+ content:'';position:absolute;inset:0 auto auto 1px;width:29px;height:3px;
+ border-radius:3px;background:var(--itinerary-accent);
+}
+#view-overview .itineraryRange{
+ display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;
+ color:var(--itinerary-ink);background:var(--itinerary-header);font-size:12px;font-weight:700;white-space:nowrap;
+}
+#view-overview .itineraryRange .icon{width:14px;height:14px;color:var(--itinerary-accent)}
+#view-overview .itineraryRange:empty{display:none}
+#view-overview .itineraryOpen{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;flex:none;
+ padding:6px 11px;border:1px solid transparent;border-radius:10px;
+ background:var(--itinerary-selected);color:#fff;font-size:13px;font-weight:700;
+}
+#view-overview .itineraryOpen:hover{background:#92261b}
+#view-overview .itineraryOpen .icon{width:14px;height:14px;flex:none}
 #view-overview #days9{gap:10px}
+#days9 .periodLabel{
+ --period-ink:#7e4b11;
+ --period-fill:#f8e2b9;
+ color:var(--period-ink);background:var(--period-fill);font-weight:700;
+}
+#days9 [data-period="1"] .periodLabel{--period-ink:#245343;--period-fill:#d9e9dd}
+#days9 [data-period="2"] .periodLabel{--period-ink:#38466f;--period-fill:#e0e6f7}
+html.night #days9 .periodLabel{--period-ink:#ffdf9e;--period-fill:#443221}
+html.night #days9 [data-period="1"] .periodLabel{--period-ink:#ceeedc;--period-fill:#263c32}
+html.night #days9 [data-period="2"] .periodLabel{--period-ink:#dbe3ff;--period-fill:#33374f}
+#days9 .periodLabel .icon{display:block;width:20px;height:20px;margin:0 auto 4px}
+#days9 .itineraryPhoto{display:block;width:100%;object-fit:cover;object-position:center 52%;background:var(--itinerary-header)}
+#days9 .stopCopy{display:grid;gap:2px;min-width:0}
+#days9 .stopTime{display:block;color:var(--itinerary-muted);font-size:11px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+#days9 .stopTime time{display:inline;color:inherit;font:inherit}
+#days9 .stopIcon,#days9 .stopArrow{display:inline-flex;justify-content:center;color:var(--itinerary-accent)}
+#days9 .stopArrow .icon{width:12px;height:12px}
+#days9 .stopIcon .icon{width:15px;height:15px}
+#days9 button:focus-visible,#view-overview .itineraryOpen:focus-visible{outline:2px solid var(--itinerary-focus);outline-offset:-2px}
 @media(min-width:900px){
  .v13 #view-overview .homeGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
  body.v13 #view-overview .homeGrid .side9{grid-column:1/-1;order:0;margin:0;min-width:0}
  body.v13 #view-overview .homeGrid .main9{display:grid;grid-template-columns:1fr 1fr .75fr;align-items:start;gap:20px;order:1}
  body.v13 #view-overview .main9 #tripTools{margin:0}
- #days9 .ttScroll{overflow-x:auto;border:1px solid var(--line11);border-radius:12px;isolation:isolate}
- #days9 .ttScroll table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;color:var(--ink16);font-size:12px}
- #days9 .ttLabel{width:60px}
- #days9 .ttScroll :is(td,th){padding:0;text-align:left;vertical-align:top;border-inline-end:1px solid var(--line11);border-bottom:1px solid var(--line11)}
+ #days9 .ttScroll{overflow-x:auto;border:1px solid var(--itinerary-line);border-radius:14px;isolation:isolate;background:var(--itinerary-paper)}
+ #days9 .ttScroll table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;color:var(--itinerary-ink);font-size:12px}
+ #days9 .ttLabel{width:68px}
+ #days9 .ttScroll :is(td,th){padding:0;text-align:left;vertical-align:top;border-inline-end:1px solid var(--itinerary-line);border-bottom:1px solid var(--itinerary-line)}
  #days9 .ttScroll tr>:last-child{border-inline-end:0}
  #days9 .ttScroll tbody tr:last-child>*{border-bottom:0}
- #days9 .ttScroll thead{background:var(--wash16)}
- #days9 .ttScroll button{display:block;width:100%;border:0;border-radius:5px;background:transparent;color:inherit;text-align:start;font:inherit}
- #days9 .ttScroll button:hover{background:var(--wash16);color:var(--blue16)}
- #days9 .ttScroll button:focus-visible{outline:2px solid var(--blue16);outline-offset:-2px}
- #days9 .ttScroll thead button{min-height:40px;padding:8px;display:flex;align-items:center;justify-content:space-between;gap:4px}
- #days9 .ttScroll time{display:block;font-size:12px;font-weight:650;color:var(--ink16)}
- #days9 .ttScroll thead .icon{width:13px;height:13px;flex:none;color:var(--hint16)}
- #days9 .ttScroll th[aria-current=date]{box-shadow:inset 0 3px var(--vermilion)}
- #days9 .ttScroll tbody td{padding:5px 6px}
- #days9 .ttScroll th[scope=row]{position:sticky;left:0;z-index:1;background:var(--wash16);padding:12px 6px;font-weight:650;font-size:12px}
- #days9 .ttScroll th i{display:block;margin-bottom:5px;width:15px;height:3px;background:#c59a3e;border-radius:3px}
- #days9 .ttScroll tr:nth-child(2) th i{background:#c4714e}
- #days9 .ttScroll tr:nth-child(3) th i{background:#7585ae}
- #days9 .ttScroll .ttEvent{min-height:42px;display:grid;gap:2px;padding:5px 5px;color:var(--blue16);font-size:13px;font-weight:560;line-height:1.32;overflow-wrap:anywhere}
- #days9 .ttEvent+.ttEvent{margin-top:2px}
- #days9 .ttEmpty{display:block;color:var(--hint16);padding:4px 5px}
+ #days9 .ttScroll thead{background:var(--itinerary-header)}
+ #days9 .ttScroll thead td{position:sticky;left:0;z-index:1;background:var(--itinerary-header)}
+ #days9 .ttScroll button{width:100%;border:0;background:transparent;color:inherit;text-align:start;font:inherit}
+ #days9 .ttScroll button:hover{background:var(--itinerary-header)}
+ #days9 .ttDay{display:block;padding:0;position:relative}
+ #days9 .ttDay .itineraryPhoto{height:77px}
+ #days9 .ttDate{display:flex;align-items:center;justify-content:center;gap:3px;min-height:36px;padding:6px 4px;text-align:center;font-weight:700;line-height:1.25}
+ #days9 .ttDate .icon{width:12px;height:12px;flex:none;color:var(--itinerary-accent)}
+ #days9 th[aria-current=date] .ttDate{box-shadow:inset 0 -3px var(--itinerary-accent);color:var(--itinerary-accent)}
+ #days9 .ttScroll tbody td{padding:3px 4px}
+ #days9 .ttScroll th[scope=row]{position:sticky;left:0;z-index:1;padding:13px 3px;text-align:center;font-size:12px}
+ #days9 .ttScroll .ttEvent{
+  min-height:46px;display:grid;grid-template-columns:15px minmax(0,1fr) 10px;
+  align-items:start;gap:4px;padding:7px 2px;font-size:12px;font-weight:700;line-height:1.36;
+ }
+ #days9 .ttEvent+.ttEvent{border-top:1px solid var(--itinerary-line)}
+ #days9 .ttEvent .stopIcon{margin-top:1px}
+ #days9 .ttEvent .stopArrow{align-self:center}
+ #days9 .stopName{overflow-wrap:anywhere}
+ #days9 .ttEmpty{display:block;color:var(--itinerary-muted);padding:8px 7px}
 }
 
 @media(max-width:899.98px){
@@ -2510,31 +2581,38 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
  body.v13 #view-overview .homeGrid .side9{order:0;margin:3px 0 14px;width:100%;min-width:0}
  body.v13 #view-overview .homeGrid .main9{display:contents}
  body.v13 #view-overview #lead{width:100%;min-width:0}
- #days9 .msPicker{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(36px,1fr);gap:3px;overflow-x:auto;scrollbar-width:thin;padding:3px;border-radius:12px;background:var(--wash16)}
- #days9 .msPicker button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:47px;padding:3px 0;border:0;border-radius:9px;color:var(--hint16);background:transparent;font-size:11px}
- #days9 .msPicker b{font-size:16px;line-height:1.15;color:var(--ink16);font-variant-numeric:tabular-nums}
- #days9 .msPicker [aria-pressed=true]{background:var(--vermilion);color:white}
- #days9 .msPicker [aria-pressed=true] b{color:inherit}
- html.night #days9 .msPicker [aria-pressed=true]{color:#211a18}
- #days9 .msCard{min-width:0;overflow:hidden;border-radius:14px;border:1px solid var(--line11);background:var(--bg)}
- #days9 .msCover{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:43px;padding:8px 12px;text-align:left;border:0;background:var(--wash16);color:var(--ink16)}
- #days9 .msCover>.icon{width:16px;height:16px;color:var(--hint16);flex:none}
- #days9 .msPeriod{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:start;gap:6px;padding:2px 12px}
- #days9 .msPeriod+.msPeriod{border-top:1px solid var(--line11)}
- #days9 .msPeriod h3{display:flex;align-items:center;gap:6px;margin:11px 0 0;font-size:13px;color:var(--hint16);font-weight:650}
- #days9 .msPeriod i{width:6px;height:6px;border-radius:50%;background:#d49d39;flex:none}
- #days9 .msPeriod:nth-last-child(2) i{background:#c8734b}
- #days9 .msPeriod:last-child i{background:#7886b2}
- #days9 .msPeriod ul{margin:0;padding:0;list-style:none}
- #days9 .msStop{width:100%;min-height:44px;display:grid;grid-template-columns:75px minmax(0,1fr) 13px;align-items:center;gap:6px;padding:7px 3px;text-align:start;border:0;background:transparent;color:var(--blue16);font:inherit;font-size:14px;font-weight:590;line-height:1.35;overflow-wrap:anywhere}
- #days9 .msStop .icon{width:13px;height:13px;flex:none;color:var(--hint16)}
- #days9 .msStop:active{background:var(--wash16)}
- #days9 .msPeriod p{margin:10px 3px;color:var(--hint16);font-size:13px}
- #days9 :is(.msCard,.msPicker) button:focus-visible{outline:2px solid var(--blue16);outline-offset:-2px}
+ #view-overview .itineraryHead{min-height:75px;padding:12px;background-size:210px auto}
+ #view-overview .itineraryRange{display:none}
+ #days9 .msPicker{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(38px,1fr);gap:4px;overflow-x:auto;scrollbar-width:thin}
+ #days9 .msPicker button{
+  min-height:44px;padding:2px 1px;border:1px solid var(--itinerary-line);border-radius:9px;
+  color:var(--itinerary-ink);background:var(--itinerary-paper);font-size:clamp(10px,3vw,13px);font-weight:700;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+ }
+ #days9 .msPicker [aria-pressed=true]{background:var(--itinerary-selected);border-color:var(--itinerary-selected);color:#fff}
+ #days9 .msCard{display:grid;gap:8px;min-width:0}
+ #days9 .msCover{display:block;position:relative;overflow:hidden;width:100%;padding:0;border:0;border-radius:13px}
+ #days9 .msCover .itineraryPhoto{height:clamp(108px,34vw,176px)}
+ #days9 .msCover .dayHint{
+  position:absolute;inset:auto 8px 8px auto;display:inline-flex;gap:3px;align-items:center;
+  padding:4px 6px;border-radius:6px;background:#21160ee8;color:#fff;font-weight:700;font-size:11px;
+ }
+ #days9 .msCover .dayHint .icon{width:12px;height:12px}
+ #days9 .msPeriod{
+  display:grid;grid-template-columns:56px minmax(0,1fr);overflow:hidden;
+  border:1px solid var(--itinerary-line);border-radius:13px;background:var(--itinerary-paper);
+ }
+ #days9 .msPeriod h3{display:grid;align-content:center;justify-items:center;margin:0;padding:8px 1px;text-align:center;font-size:12px;line-height:1.2}
+ #days9 .msPeriod ul{margin:0;padding:0 7px;list-style:none}
+ #days9 .msPeriod li+li{border-top:1px solid var(--itinerary-line)}
+ #days9 .msStop{
+  width:100%;min-height:46px;display:grid;grid-template-columns:18px minmax(0,1fr) 12px;align-items:center;gap:7px;
+  padding:5px 1px;text-align:start;border:0;background:transparent;color:var(--itinerary-ink);
+  font:inherit;font-size:13px;font-weight:700;line-height:1.35;overflow-wrap:anywhere;
+ }
+ #days9 .msStop:active{background:var(--itinerary-header)}
+ #days9 .msPeriod p{margin:11px 9px;color:var(--itinerary-muted);font-size:13px}
 }
-
-#days9 .stopTime{display:block;color:var(--hint16);font-size:11px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
-#days9 .ttScroll .stopTime time{display:inline;color:inherit;font:inherit}
 
 .nearby17{min-width:0;margin:0;color:var(--ink16);border:1px solid var(--line11);border-radius:12px;background:var(--wash16)}
 .nearby17 summary{padding:11px 13px;cursor:pointer;font-size:14px;font-weight:670}
@@ -2620,8 +2698,11 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
 <section class="summary11" aria-label="Tổng quan"><div id="checkTrip"></div><button data-go="saved11" id="saved11"></button><button data-view="wallet" id="total11"></button></section></div><div class="homeGrid">
 <section id="quick13"><div class="featuredHead13"><h2>Khám phá Bắc Kinh</h2><button class="link9" data-find13="all"><span id="searchIcon13"></span>Tìm nhanh</button></div>
 <div id="featured13"></div><div class="quicklinks13"><button data-go="routes12"><span id="walkIcon13"></span>Tuyến nửa ngày</button><button data-go="bookings13"><span data-icon="tickets"></span>Vé &amp; đặt chỗ</button><button data-go="notes"><span data-icon="note"></span>Ghi chú</button></div></section>
- <div class="side9">
-  <div class="row9"><h2>Lịch trình</h2><button class="link9" data-view="planner">Mở lịch <span data-icon="chev"></span></button></div>
+ <div class="side9 weekItinerary">
+  <div class="itineraryHead">
+   <div class="itineraryTitle"><h2>Lịch trình</h2><span id="itineraryRange" class="itineraryRange" data-fixed></span></div>
+   <button type="button" class="itineraryOpen" data-view="planner"><span data-icon="calendar"></span>Mở lịch<span data-icon="chev"></span></button>
+  </div>
   <div id="days9"></div><div class="tripTools16" id="homeTools16" data-fixed></div>
  </div>
  <div class="main9">
@@ -2992,6 +3073,8 @@ compass:'<circle cx="12" cy="12" r="9"/><path d="m16.5 7.5-2.8 6.2-6.2 2.8 2.8-6
 more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
 image:'<rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="8" cy="9" r="1.4"/><path d="m4 17 5-4 3 2 4-5 5 6"/>',
 plane9:'<path d="m10 14-7-4 2-2 8 2 5-5q4-3 3 1l-6 7 2 7-2 2-4-6-4 3-2-.3-.5-2Z"/>',
+taxi:'<path d="m5 10 2-5h10l2 5M4 17v2m16-2v2M8 13h.01m8 0h.01"/><rect x="3" y="10" width="18" height="7" rx="2"/>',
+sunrise:'<path d="M2 18h20M4 21h16M7 18a5 5 0 1 1 10 0M12 3v3M4 8l2 2m14-2-2 2"/>',
 pay:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3m7-2v4m-2-2h4"/>',
 journal9:'<path d="M6 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 19a2 2 0 0 1 2-2h14M8 3v14m4-9h4"/>',
 tickets:'<path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zm12 0v2m0 4v2m0 4v2"/>',
@@ -5054,6 +5137,7 @@ desktopSchedule.addEventListener('change',()=>renderDays10(phaseNow()==='after',
 function schedulePeriods(){
  return [say12('Sáng','Morning','上午'),say12('Chiều','Afternoon','下午'),say12('Tối','Evening','晚上')];
 }
+const schedulePeriodIcons=['sunrise','sun','moon'];
 const nearbySights17=[
  ['tun17','北顶娘娘庙',
   ['Miếu Bắc Đỉnh Nương Nương','Beiding Niangniang Temple','北顶娘娘庙'],
@@ -5138,18 +5222,14 @@ function nearbyDetails(days,key){
 let mobileScheduleDate='';
 function mobileSchedule(days,action,real){
  const chosen=days.find(d=>d.day.date===mobileScheduleDate) || days.find(d=>d.today) || (real>days.at(-1).day.date?days.at(-1):days[0]);
- const rail=days.map(({day,today})=>{
-  const wd=new Date(dateValue16(day.date)).getUTCDay();
-  const weekday=say12(day.short,['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][wd],['周日','周一','周二','周三','周四','周五','周六'][wd]);
-  return `<button type="button" data-mobile-day="${day.date}" aria-pressed="${day.date===chosen.day.date}" aria-label="${esc(longDate16(day))}" ${today?'aria-current="date"':''}><span>${esc(weekday)}</span><b>${esc(day.label.slice(0,2))}</b></button>`;
- }).join('');
+ const rail=days.map(({day,today})=>`<button type="button" data-mobile-day="${day.date}" aria-pressed="${day.date===chosen.day.date}" aria-label="${esc(longDate16(day))}" ${today?'aria-current="date"':''}><time datetime="${day.date}">${esc(day.label)}</time></button>`).join('');
  const blocks=schedulePeriods().map((label,i)=>{
   const lines=chosen.stops[i].map(stop=>`<li>${scheduleStopButton(stop,'msStop')}</li>`).join('');
-  return `<section class="msPeriod"><h3><i aria-hidden="true"></i>${esc(label)}</h3>${lines?'<ul>'+lines+'</ul>':'<p aria-label="'+say12('Chưa xếp lịch','Unscheduled','暂无安排')+'">—</p>'}</section>`;
+  return `<section class="msPeriod" data-period="${i}"><h3 class="periodLabel">${icon(schedulePeriodIcons[i])}${esc(label)}</h3>${lines?'<ul>'+lines+'</ul>':'<p aria-label="'+say12('Chưa xếp lịch','Unscheduled','暂无安排')+'">—</p>'}</section>`;
  }).join('');
  return `<div class="msPicker" data-fixed role="group" aria-label="${say12('Chọn ngày','Choose a day','选择日期')}">${rail}</div>
  <div class="msCard" data-fixed><button type="button" class="msCover" ${action}="${chosen.day.date}" aria-label="${esc(say12('Mở lịch chi tiết','Open day itinerary','打开当日行程')+' · '+longDate16(chosen.day))}">
- ${dateLine16(chosen.day,chosen.i,chosen.today)}${icon('chev')}</button>
+ ${schedulePhoto(chosen.photo)}<span class="dayHint">${say12('Chi tiết ngày','Day details','当天详情')}${icon('chev')}</span></button>
  ${blocks}</div>${chosen.universal?universalGuideButton():''}${nearbyDetails([chosen],'mobile-'+chosen.day.date)}`;
 }
 const timetableNames={
@@ -5198,7 +5278,8 @@ const airportNames={
 };
 function timetableStop(a,date){
  const nextDay=a.date!==date;
- const times={start:nextDay?'00:00':a.start,end:a.end,overnight:!nextDay&&minutes(a.end)<minutes(a.start)};
+ const symbol=a.flight?'plane9':a.id.startsWith('layover-')?'clock':a.travelMode==='taxi'?'taxi':a.kind;
+ const times={start:nextDay?'00:00':a.start,end:a.end,overnight:!nextDay&&minutes(a.end)<minutes(a.start),symbol};
  if(a.flight){
   const leg=legs.findIndex(l=>l.a.id===a.id);
   if(leg<0)return {name:a.title,id:a.id,...times};
@@ -5206,7 +5287,7 @@ function timetableStop(a,date){
   const arrival=nextDay||flight.to==='PEK';
   const code=arrival?flight.to:flight.from;
   const time=(arrival?flight.arr:flight.out).time;
-  return {name:airportNames[code][lang12],leg,airport:code,start:time};
+  return {name:airportNames[code][lang12],leg,airport:code,start:time,symbol};
  }
  const original=recipe17(a);
  if(original&&a.kind==='move'&&!timetableNames[a.id])return null;
@@ -5255,31 +5336,38 @@ function timetableDay(day,items){
  for(const period of stops)period.sort((a,b)=>a.start.localeCompare(b.start));
  return stops;
 }
-function scheduleStopButton({id,leg,name,placeId,airport,start,end,overnight},className){
+function scheduleStopButton({id,leg,name,placeId,airport,start,end,overnight,symbol},className){
  const target=leg===undefined?`data-table-stop="${esc(id)}" data-table-place="${esc(placeId||'')}"`:`data-leg="${leg}" data-stop-airport="${airport}"`;
  const times=`<span class="stopTime"><time datetime="${start}">${start}</time>${end?`–<time datetime="${end}">${end}</time>${overnight?'⁺¹':''}`:''}</span>`;
- return `<button class="${className}" type="button" ${target}>${times}<span class="stopName">${esc(name)}</span>${className==='msStop'?icon('chev'):''}</button>`;
+ return `<button class="${className}" type="button" ${target}><span class="stopIcon">${icon(symbol)}</span><span class="stopCopy">${times}<span class="stopName">${esc(name)}</span></span><span class="stopArrow">${icon('chev')}</span></button>`;
+}
+function schedulePhoto(src){
+ return `<img class="itineraryPhoto" src="${esc(src)}" alt="" loading="lazy" decoding="async">`;
 }
 function timetable(days,action){
  const name=say12('Lịch trình','Itinerary','行程');
- const headers=days.map(({day,today})=>{
-  return `<th scope="col"${today?' aria-current="date"':''}><button ${action}="${day.date}">
-   <time datetime="${day.date}">${esc(longDate16(day))}</time>${icon('chev')}</button></th>`;
+ const headers=days.map(({day,today,photo})=>{
+  return `<th scope="col"${today?' aria-current="date"':''}><button type="button" class="ttDay" ${action}="${day.date}">
+   ${schedulePhoto(photo)}<span class="ttDate"><time datetime="${day.date}">${esc(longDate16(day))}</time>${icon('chev')}</span></button></th>`;
  }).join('');
  const rows=schedulePeriods().map((label,i)=>{
   const cells=days.map(({stops})=>{
    const events=stops[i].map(stop=>scheduleStopButton(stop,'ttEvent')).join('');
    return '<td>'+(events||'<span class="ttEmpty" aria-label="'+say12('Chưa xếp lịch','Unscheduled','暂无安排')+'">—</span>')+'</td>';
   }).join('');
-  return `<tr><th scope="row"><i aria-hidden="true"></i>${esc(label)}</th>${cells}</tr>`;
+  return `<tr data-period="${i}"><th class="periodLabel" scope="row">${icon(schedulePeriodIcons[i])}${esc(label)}</th>${cells}</tr>`;
  }).join('');
- return `<div class="ttScroll" tabindex="0" role="region" aria-label="${name}"><table aria-label="${name}" data-fixed style="min-width:${64+days.length*120}px"><colgroup><col class="ttLabel"><col span="${days.length}"></colgroup><thead><tr><td></td>${headers}</tr></thead><tbody>${rows}</tbody></table></div>${days.some(d=>d.universal)?universalGuideButton():''}${nearbyDetails(days,'desktop')}`;
+ return `<div class="ttScroll" tabindex="0" role="region" aria-label="${name}"><table aria-label="${name}" data-fixed style="min-width:${68+days.length*122}px"><colgroup><col class="ttLabel"><col span="${days.length}"></colgroup><thead><tr><td></td>${headers}</tr></thead><tbody>${rows}</tbody></table></div>${days.some(d=>d.universal)?universalGuideButton():''}${nearbyDetails(days,'desktop')}`;
 }
 function renderDays10(after,real){
- const days=DAYS.map((day,i)=>{
+ const days=DAYS.map(day=>{
   const items=activitiesFor(day.date);
-  return {day,i,today:day.date===real,nearby:nearbyFor(items),stops:timetableDay(day,items),universal:items.some(a=>a.placeId==='universal17')};
+  const flightOnly=items.length&&items.every(a=>a.flight||a.id.startsWith('layover-'));
+  const photo=flightOnly?'./assets/itinerary-flight.webp':chapterPhoto(day.date);
+  return {day,photo,today:day.date===real,nearby:nearbyFor(items),stops:timetableDay(day,items),universal:items.some(a=>a.placeId==='universal17')};
  });
+ const range=DAYS.length>1?`${DAYS[0].label} – ${DAYS.at(-1).label}`:DAYS[0]?.label;
+ $('itineraryRange').innerHTML=range?icon('calendar')+esc(range):'';
  const action=after?'data-memo':'data-plan'
  const target=$('days9')
  if(desktopSchedule.matches && days.length){
