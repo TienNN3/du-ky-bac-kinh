@@ -2660,6 +2660,62 @@ html.night #days9 [data-period="2"] .periodLabel{--period-ink:#dbe3ff;--period-f
 .banquet-links a{color:var(--blue16);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:560px){.banquet-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.banquet-guide{scroll-margin-top:112px}}
+
+.postcardMeal{height:100%;width:100%;background:#793b2f;color:#ffe7d2;display:flex;align-items:flex-start;padding:20px}
+.postcardMeal .icon{height:34px;width:34px}
+#exploreGrid .meal-card .mealBanner{border-radius:12px}
+#exploreGrid .meal-card .p-body{min-width:0}
+#exploreGrid.catalog-list .meal-card .mealBanner{padding:12px 4px;flex-direction:column;align-items:center;font-size:12px;border-radius:10px;min-height:104px;justify-content:center}
+#exploreGrid.catalog-list .meal-card .fav-btn{position:static;margin:4px}
+#exploreGrid .meal-card .p-actions{margin-top:auto}
+#days9 .ttScroll button.mealHint{width:calc(100% - 6px);margin:5px 3px 7px;font-size:11.5px;line-height:1.32;background:#f6eddf;color:#53381f;border-left:2px solid #ce9956}
+html.night #days9 .ttScroll button.mealHint{color:#f4debd;background:#352e29}
+/* Schedule categories and optional stops within longer visits. */
+.kindChip{--hue:211;display:inline-flex;width:fit-content;max-width:100%;align-items:center;justify-self:start;vertical-align:middle;background:hsl(var(--hue) 54% 92%);color:hsl(var(--hue) 53% 29%);border-radius:5px;padding:2px 6px;font:700 10.5px/1.26 system-ui,sans-serif;letter-spacing:0;overflow-wrap:anywhere;white-space:normal}
+.kindChip.amber{--hue:34}.kindChip.jade{--hue:162}.kindChip.violet{--hue:261}.kindChip.rose{--hue:336}.kindChip.brown{--hue:19}
+html.night .kindChip{background:hsl(var(--hue) 26% 24%);color:hsl(var(--hue) 75% 86%)}
+#days9 .stopCopy .kindChip{margin-top:2px}
+#days9 .mealHint,.agenda-event .mealHint,.week .mealHint{
+ display:grid;width:calc(100% - 8px);min-width:0;text-align:left;gap:2px;margin:0 4px 7px;padding:5px 7px;
+ border:0;border-left:2px solid #ce9956;border-radius:0 7px 7px 0;background:#f6eddf;color:#53381f;
+ font:inherit;font-size:11.5px;line-height:1.35;cursor:pointer;overflow-wrap:anywhere;
+}
+.mealHint .hintLine{display:flex;align-items:center;justify-content:space-between;gap:3px;flex-wrap:wrap}
+.mealHint small{font-size:10px;font-weight:600}
+.mealHint time{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.mealHint .kindChip{background-color:#ffffffc7}
+html.night :is(#days9,.agenda-event,.week) .mealHint{background:#352e29;color:#f4debd}
+html.night .mealHint .kindChip{background-color:hsl(var(--hue) 29% 21%)}
+:is(#days9,.agenda-event,.week) .mealHint:hover{outline:1px solid #c89762;outline-offset:-1px}
+.agenda-event .mealHint{margin:7px 0;width:100%;font-size:13px}
+#daySchedule .activity>.kindChip{margin:-1px 0 0 auto;flex-shrink:0;display:inline-flex;max-width:44%;font-size:10px;line-height:1.15}
+#daySchedule .activity .content{min-width:0}
+#daySchedule .activity .content strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.agenda-event strong .kindChip{margin-inline-start:6px}
+.week .event .kindChip{display:flex;margin-top:3px}
+#exploreGrid .mealBanner,.detail13 .mealBanner{position:relative;display:flex;align-items:center;gap:9px;padding:14px 46px 14px 14px;min-height:62px;background:#f5ebdf;color:#753e23;font-weight:700;font-size:14px}
+.mealBanner>.icon{width:24px;height:24px}
+html.night :is(#exploreGrid,.detail13) .mealBanner{background:#3e3028;color:#f4debd}
+#exploreGrid .mealBanner .fav-btn{inset:12px 10px auto auto}
+#exploreGrid .meal-card .p-intro{display:block;max-height:none;white-space:normal;overflow:visible;line-height:1.5}
+#exploreGrid .meal-card .p-title h3{white-space:normal;overflow-wrap:anywhere}
+.meal-card .p-area,.meal-card .p-zh{overflow-wrap:anywhere}
+.food-photo-actions{flex-wrap:wrap}
+@media(min-width:900px){
+ #days9 .ttScroll .ttEvent{padding:6px 2px}
+ #days9 .ttEvent:has(.kindChip){line-height:1.3}
+ #days9 .mealHint+.ttEvent{border-top:1px solid var(--itinerary-line)}
+}
+@media(max-width:899.98px){
+ #days9 .msStop{padding:8px 1px}
+ #days9 .msStop .stopCopy{grid-template-columns:1fr auto;gap:3px 4px;align-items:center}
+ #days9 .msStop .stopName{grid-column:1/-1;grid-row:2}
+ #days9 .msStop .kindChip{margin:0;justify-self:end}
+ #days9 .mealHint{margin:0 0 8px 25px;width:calc(100% - 25px);padding:7px 9px;grid-template-columns:auto 1fr;align-items:center;gap:4px 8px;font-size:12px}
+ #days9 .mealHint .hintLine{grid-column:1/-1}
+}
+
+
 </style><link rel="stylesheet" href="./universal.css"><link rel="stylesheet" href="./food-guide.css"></head>
 <body class="bj v10 v11 v13" data-screen="overview"><img alt="Bản đồ Bắc Kinh" id="stillSource15" loading="lazy" src="./assets/jpeg-79313c9c219be5b1.jpeg">
 <div class="shell">
@@ -2844,7 +2900,7 @@ html.night #days9 [data-period="2"] .periodLabel{--period-ink:#dbe3ff;--period-f
  <header class="food-header">
   <div>
    <h1 id="food-title" tabindex="-1">Ăn gì ở Bắc Kinh?</h1>
-   <p>Lọc theo tuyến tham quan, rồi dùng tên quán tiếng Trung để tìm trên DiDi.</p>
+   <p>Chọn tuyến và nhóm món. Với đồ uống, lọc theo trà sữa, cà phê hoặc nước uống. Giá và giờ dịp lễ có thể thay đổi.</p>
   </div>
   <a href="?guide=banquet">Xem các chỗ ăn cung yến <span aria-hidden="true">↗</span></a>
  </header>
@@ -2864,6 +2920,7 @@ html.night #days9 [data-period="2"] .periodLabel{--period-ink:#dbe3ff;--period-f
    <p>Ưu tiên đặc sản và quán tiện ghé trong lịch. Ký hiệu ¥ là mức chi tương đối.</p>
   </div>
   <div class="food-photo-actions">
+   <label class="food-photo-toggle"><input type="checkbox" id="foodNew"> Quán mới</label>
    <label class="food-photo-toggle"><input type="checkbox" id="foodOnlyPhotos"> Có ảnh món</label>
    <button class="food-back" id="foodReset" type="button" hidden>Xóa bộ lọc</button>
   </div>
@@ -3133,6 +3190,112 @@ const BASE_PLACES=[
 ];
 CATALOG.push(...[{"id":"universal17","zh":"北京环球影城","en":"Universal Studios Beijing","name":"Universal Studios Bắc Kinh","category":"visit","kind":"visit","area":"Thông Châu","address":"北京环球度假区 · 通州区","price":"Theo ngày và loại vé","access":"paid","duration":600,"best":"Từ giờ mở cửa","booking":"Mua vé đúng ngày. Xem lại giờ vào cổng và lịch diễn trong ứng dụng chính thức.","highlight":"Buổi sáng chọn Harry Potter và Jurassic World. Chiều ghé Transformers, Kung Fu Panda rồi dạo CityWalk sau khi ra cổng.","tip":"Đi tuyến 7 đến ga Universal Resort. Một số trò ngoài trời có thể thay đổi theo thời tiết.","keywords":"universal citywalk resort universal studios beijing bac kinh thong chau 环球度假区 环球城市大道 tongzhou","lat":39.85632,"lng":116.67886,"must":true,"sources":["https://www.universalbeijingresort.com/en/park-schedule","https://www.universalbeijingresort.com/en/contact/faq","https://www.universalbeijingresort.com/en/news/853.html","https://en.wikipedia.org/wiki/Universal_Studios_Beijing"],"added":true,"drink":"","dish":"","note":"Buổi sáng chọn Harry Potter và Jurassic World. Chiều ghé Transformers, Kung Fu Panda rồi dạo CityWalk sau khi ra cổng.\nĐi tuyến 7 đến ga Universal Resort. Một số trò ngoài trời có thể thay đổi theo thời tiết."},{"id":"tun17","zh":"大屯里 the TUN","en":"The TUN Datunli","name":"The TUN · phố ẩm thực Datunli","category":"night","kind":"food","area":"Khu Datunlu East","address":"朝阳区 · 大屯路东站 / 安立路站","price":"Tùy món","access":"food","duration":90,"best":"19:00","booking":"Chọn quán khi tới nơi. Giờ mở cửa từng quầy có thể khác nhau.","highlight":"Phố ăn uống gần khách sạn, cách ga Datunlu East khoảng 700 m và ga Anli Lu khoảng 200 m.","tip":"Chợ tầng hầm có các quầy bánh và đồ ăn địa phương.","keywords":"the tun datunli datunlu east anli lu pho am thuc 大屯市集 大屯里","sources":["https://english.beijing.gov.cn/latest/news/202509/t20250928_4212551.html"],"added":true,"drink":"","dish":"","note":"Phố ăn uống gần khách sạn, cách ga Datunlu East khoảng 700 m và ga Anli Lu khoảng 200 m.\nChợ tầng hầm có các quầy bánh và đồ ăn địa phương."}])
 Object.assign(PHOTOS,{"universal17":{"data":"./assets/jpeg-b7ec5915ba6bb1ff.jpeg","source":"https://commons.wikimedia.org/wiki/File:Universal_Studios_Beijing_globe_square_(20210907121340).jpg","artist":"N509FZ · Wikimedia Commons","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},"tun17":{"data":"./assets/jpeg-4b3fdbb019918858.jpeg","source":"https://english.beijing.gov.cn/latest/news/202509/t20250928_4212551.html","artist":"Beijing Chaoyang · english.beijing.gov.cn","license":"","licenseUrl":""}})
+// Food and drink stops, shared by Explore and the restaurant guide.
+// Branch-specific map listings are used directly when available.
+const mealAreas={
+ gulou:'Nam La Cổ Hạng · Lầu Trống',houhai:'Thập Sát Hải · Hậu Hải',
+ qianmen:'Tiền Môn · Đại Sách Lan',wang:'Vương Phủ Tỉnh',palace:'Trong Cố Cung',
+ datun:'Đại Đồn · Khu khách sạn',chaoyang:'Triều Dương',yizhuang:'Diệc Trang',
+ chongwen:'Sùng Văn Môn',lama:'Hòa Bình Lý',universal:'Universal · CityWalk',
+ mutianyu:'Mộ Điền Dục',pek:'Sân bay Bắc Kinh',szx:'Nối chuyến Thâm Quyến'
+};
+const mealGroups={
+ 'Trà sữa':['milkTea',15,'15:00'], 'Nước uống':['drinks',15,'15:00'], 'Cà phê':['cafe',20,'15:00'],
+ 'Ăn sáng':['food',25,'07:00'], 'Ăn trưa':['food',40,'12:00'], 'Ăn tối':['food',50,'18:30'], 'Ăn vặt':['food',15,'15:30']
+};
+const mealStops=[
+ {"id":"meal-chahou","route":"houhai","group":"Trà sữa","name":"CHAGEE · Hậu Hải","zh":"霸王茶姬（后海店）","address":"西城区银锭桥16号","dish":"Thử trà sữa nhài ít đường. Mua ở cầu Ngân Đĩnh trước khi vào phố Yên Đại Tà.","source":"https://ditu.amap.com/place/B0K23RSKNS"},
+ {"id":"meal-molly","route":"wang","group":"Trà sữa","name":"Molly Tea · Beijing APM","zh":"茉莉奶白（北京王府井APM广场店）","address":"东城区王府井大街138号 北京APM T2座 B2层 B202A","dish":"Chọn trà sữa hoa nhài sau bữa vịt quay. Xuống B2, tìm gian B202A.","source":"https://www.amap.com/place/B0KRZU88PK"},
+ {"id":"meal-peets","route":"universal","group":"Cà phê","name":"Peet’s · CityWalk","zh":"皮爷咖啡（北京环球城市大道店）","address":"Universal CityWalk Beijing · ngoài cổng soát vé","dish":"Panini trứng, giăm bông và phô mai kèm latte. Tiện cho bữa sáng nếu đến sớm.","source":"https://www.universalbeijingresort.com/en/restaurant/peets-coffee-0"},
+ {"id":"meal-jingyun","route":"palace","group":"Ăn trưa","name":"Nhà hàng Cảnh Vận Môn","zh":"故宫博物院景运门餐厅","address":"东城区故宫博物院内 · 景运门","dish":"Nghỉ trưa ngay trong Cố Cung. Chọn suất nóng phục vụ nhanh theo thực đơn trong ngày.","source":"https://young.dpm.org.cn/"},
+ {"id":"meal-chagulu","route":"gulou","group":"Trà sữa","name":"CHAGEE · Bắc La Cổ Hạng","zh":"霸王茶姬（北京北锣鼓巷店）","address":"东城区鼓楼东大街125号","dish":"Trà ô long sữa mang đi. Rẽ ra phố Cổ Lâu Đông Đại Nhai sau khi dạo Nam La Cổ Hạng.","source":"https://www.amap.com/place/B0KABM8TCI"},
+ {"id":"meal-chaqm","route":"qianmen","group":"Trà sữa","name":"CHAGEE · Tiền Môn","zh":"霸王茶姬（前门大街店）","address":"东城区前门大街54号","dish":"Thử trà sữa nguyên lá trước khi dạo Đại Sách Lan. Chọn cỡ nhỏ nếu sắp ăn lẩu.","source":"https://peking.bjd.com.cn/content/s6674df79e4b0f6c5abd618a5.html"},
+ {"id":"meal-hog","route":"universal","group":"Nước uống","name":"Hog’s Head · Hogsmeade","zh":"猪头酒吧（北京环球影城）","address":"The Wizarding World of Harry Potter · trong công viên","dish":"Butterbeer là thức uống đặc trưng của khu Harry Potter. Có thể mua một ly uống thử cùng nhau.","source":"https://www.universalbeijingresort.com/en/restaurant/hogs-headtm"},
+ {"id":"meal-wenyu","route":"gulou","group":"Nước uống","name":"Wenyu · Nam La Cổ Hạng","zh":"文宇奶酪店（南锣鼓巷）","address":"东城区南锣鼓巷 黑芝麻胡同口","dish":"Thử nước mơ chua 酸梅汤 hoặc sữa đông kiểu cung đình. Ghé khi đi ngang ngõ Hắc Chi Ma.","source":"https://www.visitbeijing.com.cn/article/47QmSaN135c"},
+ {"id":"meal-manner","route":"pek","group":"Cà phê","name":"Manner Coffee · PEK T3C","zh":"MANNER COFFEE（首都机场T3C）","address":"首都机场 T3C 二层公共区 · tầng 2 khu công cộng","dish":"Cà phê mang đi sau khi lấy hành lý. Ghé trước khi gọi DiDi nếu còn thời gian.","source":"https://www.bcia.com.cn/jcsy_cy_xq/10379/10379_78a6c59eb7b64a548d88f3ba3ab26392.html"},
+ {"id":"meal-pancake","route":"datun","group":"Ăn sáng","name":"Jianbing Moxiang · Đại Đồn","zh":"墨香菜煎饼（大屯路店）","address":"朝阳区大屯路36号","dish":"Bánh áp chảo kẹp rau, tiện mang đi. Xem giờ mở cửa trước khi rời khách sạn.","source":"https://ditu.amap.com/place/B0FFGT36EU"},
+ {"id":"meal-bspice","route":"wang","group":"Cà phê","name":"Baker & Spice · WF Central","zh":"baker&spice（北京王府中环店）","address":"东城区王府井大街269号院1号楼 B1层-132b","dish":"Cà phê và bánh nướng ở B1. Chọn một món nhỏ nếu còn hẹn ăn tối.","source":"https://ditu.amap.com/place/B0JD25MJKY"},
+ {"id":"meal-tooth","route":"universal","group":"Nước uống","name":"Toothsome · CityWalk","zh":"酷巧巧克力商店和美味盛宴厨房（北京环球城市大道）","address":"Universal CityWalk Beijing · ngoài công viên","dish":"Thử sữa lắc chocolate. Có thể chia một ly sau bữa tối, chừa thời gian nếu phải xếp hàng.","source":"https://www.universalbeijingresort.com/en/restaurant/universal-citywalk-toothsome-chocolate-emporium-savory-feast-kitchen"},
+ {"id":"meal-wfhey","route":"wang","group":"Trà sữa","name":"HEYTEA · Beijing APM","zh":"喜茶（北京王府井APM店）","address":"东城区王府井大街138号 北京APM B103A","dish":"Chọn trà trái cây hoặc trà sữa, giảm đường nếu vừa ăn món ngọt.","source":"https://m.city8.com/bj/cater/888z7381jr0zb558da"},
+ {"id":"meal-wfcha","route":"wang","group":"Trà sữa","name":"CHAGEE · Beijing APM","zh":"霸王茶姬（王府井APM店）","address":"东城区王府井大街138号 北京APM B106","dish":"Trà sữa nhài mang đi ở B1, tiện đổi quán nếu tầng B2 đông.","source":"https://www.nckfhsm.com/brands/ba-wang-cha-ji/stores/beijing?page=1"},
+ {"id":"meal-wfyid","route":"wang","group":"Trà sữa","name":"Yi Dian Dian · Beijing APM","zh":"1点点（王府井APM店）","address":"东城区王府井大街138号 新东安广场 B208B","dish":"Trà sữa trân châu. Tìm quầy ở B2 cùng tầng với Molly Tea.","source":"https://www.alittle-tea.com/en/storelocations/1/7/30/397/?index_m3_blink=30&index_m4_blink=397&page=1"},
+ {"id":"meal-chaeast","route":"wang","group":"Trà sữa","name":"CHAGEE · Oriental Plaza","zh":"霸王茶姬（东方新天地店）","address":"东城区东长安街1号 东方新天地 UG层第四区 AA67e","dish":"Trà sữa mang đi khi dạo đầu nam phố Vương Phủ Tỉnh.","source":"https://www.nckfhsm.com/brands/ba-wang-cha-ji/stores/beijing?page=1"},
+ {"id":"meal-chagr","route":"chongwen","group":"Trà sữa","name":"CHAGEE · Guorui","zh":"霸王茶姬（国瑞城店）","address":"东城区崇文门外大街18号 便宜坊大厦一层18-4","dish":"Chọn trà sữa ít ngọt nếu đi qua khu Sùng Văn Môn.","source":"https://www.nckfhsm.com/brands/ba-wang-cha-ji/stores/beijing?page=1"},
+ {"id":"meal-naixue","route":"chaoyang","group":"Trà sữa","name":"Nayuki · Beichen Hui","zh":"奈雪的茶（北辰荟店）","address":"朝阳区辰西路6号院1号楼 北辰荟1层","dish":"Trà trái cây hoặc trà sữa ở tầng 1 khi ghé khu Olympic.","source":"https://ditu.amap.com/place/B0JKTCCNNK"},
+ {"id":"meal-chabhg","route":"yizhuang","group":"Trà sữa","name":"CHAGEE · BHG Mall Diệc Trang","zh":"霸王茶姬（亦庄北京华联BHG Mall店）","address":"大兴区荣华中路8号院1号","dish":"Trà sữa mang đi nếu ăn trưa ở BHG Mall. Kiểm tra đường xe từ Robot Mall trước khi ghé.","source":"https://www.amap.com/place/B0JKBHNUEL"},
+ {"id":"meal-excoffee","route":"gulou","group":"Cà phê","name":"Excellent Coffee · Địa An Môn","zh":"excellent coffee感叹好大","address":"东城区地安门东大街66-2号","dish":"Gọi espresso hoặc latte ở đầu nam trước khi đi bộ vào ngõ.","source":"https://www.amap.com/place/B0GKH72VO2"},
+ {"id":"meal-wiggly","route":"gulou","group":"Cà phê","name":"Wiggly Jiggly’s · Tháng Năm","zh":"Wiggly Jiggly’s五月咖啡","address":"东城区南锣鼓巷36号","dish":"Nghỉ chân uống cà phê ngay trên phố Nam La Cổ Hạng.","source":"https://www.amap.com/place/B0I2Y7XPY0"},
+ {"id":"meal-catcafe","route":"gulou","group":"Cà phê","name":"Gudaomaone · Ngõ Tiểu Cúc Nhi","zh":"鼓捣猫呢咖啡馆（南锣鼓巷店）","address":"东城区南锣鼓巷小菊儿胡同71号","dish":"Quán cà phê mèo trong ngõ nhỏ. Hỏi phí vào quán khi tới.","source":"https://www.amap.com/place/B0H2N7H181"},
+ {"id":"meal-starnan","route":"gulou","group":"Cà phê","name":"Starbucks · Nam La Cổ Hạng","zh":"星巴克（南锣鼓巷店）","address":"东城区南锣鼓巷20号","dish":"Latte nóng mang đi ngay đầu phố. Tiện mua khi không muốn rẽ vào ngõ.","source":"https://www.amap.com/place/B000A9Z0RS"},
+ {"id":"meal-nine","route":"houhai","group":"Cà phê","name":"Jiupin · Ngân Đĩnh","zh":"九榀咖啡（银锭桥店）","address":"西城区龙头井街15号","dish":"Nghỉ uống cà phê ở phố Long Đầu Tỉnh. Tra đường tới số 15 trước khi rời bờ hồ.","source":"https://www.amap.com/place/B0L1LUEVT6"},
+ {"id":"meal-ballet","route":"houhai","group":"Nước uống","name":"Cocoa Ballet · Yên Đại Tà","zh":"可可芭蕾巧克力艺术沙龙咖啡（烟袋斜街店）","address":"西城区烟袋斜街30号","dish":"Hỏi chocolate nóng hoặc chọn một món ngọt trong phố cổ.","source":"https://www.amap.com/place/B000A7Q5XY"},
+ {"id":"meal-starlotus","route":"houhai","group":"Cà phê","name":"Starbucks · Chợ Hoa Sen","zh":"星巴克（荷花市场店）","address":"西城区地安门西大街51号 荷花市场1幢1–2层","dish":"Cà phê nóng khi vào Thập Sát Hải từ phía bắc công viên Bắc Hải.","source":"https://ditu.amap.com/place/B000A9K1N1"},
+ {"id":"meal-luckhou","route":"houhai","group":"Cà phê","name":"Luckin · Thập Sát Hải","zh":"瑞幸咖啡（什刹海新地佰店）","address":"西城区地安门外大街31号1号楼 新地佰商场 B1-21","dish":"Tìm quầy tầng hầm B1 để mua latte hoặc americano trước khi dạo hồ.","source":"https://ditu.amap.com/place/B0JUGSBEKE"},
+ {"id":"meal-starqm","route":"qianmen","group":"Cà phê","name":"Starbucks Reserve · Tiền Môn","zh":"星巴克臻选（北京前门大街店）","address":"西城区前门大街1-1号","dish":"Cà phê nóng ở đầu phố Tiền Môn. Tiện nghỉ sau đoạn đi bộ dài.","source":"https://ditu.amap.com/place/B000A84Z9S"},
+ {"id":"meal-luckwf","route":"wang","group":"Cà phê","name":"Luckin · Beijing APM","zh":"瑞幸咖啡（apm店）","address":"东城区王府井大街138号 新东安广场4层 L426B","dish":"Cà phê ở tầng 4 nếu đang mua sắm trong APM.","source":"https://www.amap.com/place/B0G0XC1TK7"},
+ {"id":"meal-blue","route":"yizhuang","group":"Cà phê","name":"Blue Seed · Diệc Trang","zh":"Blue Seed和风洋食·氮气咖啡（亦庄店）","address":"通州区经海六路9号 银和港A座1层东南侧","dish":"Thử cà phê nitro, kết hợp ăn trưa kiểu Nhật nếu xe đi qua đường Kinh Hải 6.","source":"https://www.amap.com/place/B0I1PHQLV5"},
+ {"id":"meal-soloist","route":"qianmen","group":"Cà phê","name":"Soloist · Dương Mai Trúc","zh":"Soloist 独奏公司（杨梅竹店）","address":"西城区杨梅竹斜街39号","dish":"Cà phê pha tay ở số 39. Nếu đông, ghé quán sách số 8 cùng phố.","source":"https://ditu.amap.com/place/B000ABCP86"},
+ {"id":"meal-robot","route":"yizhuang","group":"Ăn trưa","name":"Bếp robot · Diệc Trang","zh":"机器人焰究所","address":"北京亦庄机器人大世界 · cạnh Robot Mall 4S","dish":"Thử bánh jianbing, xiên nướng, cà phê hoặc trà sữa do robot làm. Hỏi lượt phục vụ khi vừa đến khu 4S.","source":"https://kfqgw.beijing.gov.cn/zwgkkfq/ztzl/lqztkfq/lqzx/zxxx/202508/t20250812_4171515.html"},
+ {"id":"meal-mian","route":"gulou","group":"Ăn tối","name":"Fangzhuanchang 69 · Nam La Cổ Hạng 2","zh":"方砖厂69号炸酱面（南锣鼓巷2店）","address":"东城区南锣鼓巷117号","dish":"Mì trộn tương đậu kiểu Bắc Kinh. Chọn đúng quán số 117 trên phố, tránh vòng sang ngõ Phương Chuyên Xưởng.","source":"https://www.amap.com/place/B0J21UFGSM"},
+ {"id":"meal-books","route":"qianmen","group":"Cà phê","name":"No. 8 Coffee & Books","zh":"斜街8号coffee & books","address":"西城区杨梅竹斜街8号","dish":"Ngồi đọc sách và nghỉ uống cà phê cạnh quán Suzuki.","source":"https://ditu.amap.com/place/B0GR5A2T0G"},
+ {"id":"meal-suzuki","route":"qianmen","group":"Ăn trưa","name":"Suzuki Shokudo · Dương Mai Trúc","zh":"鈴木食堂（杨梅竹店）","address":"西城区杨梅竹斜街10–14号","dish":"Đổi vị bằng một suất cơm Nhật trên phố cổ.","source":"https://www.amap.com/place/B000AAASU0"},
+ {"id":"meal-yunnan","route":"gulou","group":"Ăn tối","name":"Little Yunnan · Nam La Cổ Hạng","zh":"小云南餐厅（南锣鼓巷店）","address":"东城区地安门东大街89号101","dish":"Món Vân Nam cho bữa ngồi ăn lâu hơn, dùng nếu có thể rút ngắn buổi dạo ngõ.","source":"https://www.amap.com/place/B0FFLKJ9G3"},
+ {"id":"meal-wuyu","route":"qianmen","group":"Ăn vặt","name":"Kem trà Wu Yutai · Tiền Môn","zh":"吴裕泰·甜筒冰淇淋（鲜鱼口老字号美食街店）","address":"东城区前门大街42号","dish":"Thử kem ốc quế vị trà nếu quầy còn phục vụ ngày lạnh.","source":"https://ditu.amap.com/place/B0FFF2G8YZ"},
+ {"id":"meal-jingliu","route":"qianmen","group":"Ăn tối","name":"Jingwei Liu · Đại Sách Lan","zh":"大栅栏京味劉炙子烤肉","address":"西城区大栅栏西街74号","dish":"Thịt nướng trên vỉ kiểu Bắc Kinh, phương án dự phòng ngay phố có quán lẩu Dev Ăn.","source":"https://www.amap.com/place/B0FFJGFQAF"},
+ {"id":"meal-heiyao","route":"qianmen","group":"Ăn sáng","name":"Heiyaochang · Tiền Môn","zh":"黑窑厂糖油饼烤鸭·清真菜（前门店）","address":"东城区鲜鱼口街95号","dish":"Thử bánh chiên đường 糖油饼 khi đi qua Tiên Ngư Khẩu.","source":"https://www.amap.com/place/B0M1C9DCTV"},
+ {"id":"meal-huguo","route":"qianmen","group":"Ăn vặt","name":"Hộ Quốc Tự · Nhục Thị","zh":"护国寺小吃（肉市街店）","address":"东城区前门西河沿街1号","dish":"Chọn vài bánh truyền thống Bắc Kinh để hai người nếm chung.","source":"https://ditu.amap.com/place/B0I2MACHGR"},
+ {"id":"meal-bao","route":"gulou","group":"Ăn sáng","name":"Qingfeng · Khoan Nhai","zh":"庆丰包子铺（宽街店）","address":"东城区地安门东大街41号","dish":"Bánh bao hấp và sữa đậu nành nếu có, hợp bữa gọn khi qua Địa An Môn.","source":"https://amap.com/place/B000A8WCAE"},
+ {"id":"meal-baohe","route":"lama","group":"Ăn sáng","name":"Qingfeng · Hòa Bình Lý","zh":"庆丰包子铺（和平里店）","address":"东城区和平里北街1号楼","dish":"Mua bánh bao mang đi nếu di chuyển qua Hòa Bình Lý.","source":"https://www.amap.com/place/B000A7XTM4"},
+ {"id":"meal-king","route":"mutianyu","group":"Ăn trưa","name":"Burger King · Mộ Điền Dục","zh":"汉堡王（北京慕田峪）","address":"怀柔区渤海镇慕田峪旅游区慕田峪路11号-101","dish":"Burger mang đi ở khu du lịch. Ưu tiên lên thành trước nếu tới muộn.","source":"https://www.amap.com/place/B0FFFEHJF3"},
+ {"id":"meal-grill","route":"wang","group":"Ăn tối","name":"Mandarin Grill · WF Central","zh":"文华扒房","address":"东城区王府井大街269号 王府中环东座 L5","dish":"Bít tết ngồi lâu ở tòa đông. Kiểm tra giá và đặt bàn trước nếu đổi kế hoạch.","source":"https://www.amap.com/place/B0H6P9UHCX"},
+ {"id":"meal-honeymoon","route":"wang","group":"Ăn vặt","name":"Honeymoon Dessert · Bách Hóa Đại Lâu","zh":"满记甜品（北京市百货大楼店）","address":"东城区王府井大街253号 北京百货大楼2楼","dish":"Thử chè xoài hoặc món tráng miệng nóng tùy mùa ở tầng 2.","source":"https://www.amap.com/place/B0FFJN6R0A"},
+ {"id":"meal-putien","route":"wang","group":"Ăn trưa","name":"PUTIEN · WF Central","zh":"莆田餐厅（王府中环店）","address":"东城区王府井大街269号 王府中环东座4楼403B","dish":"Thử mì Phúc Kiến hoặc món hải sản, tìm gian 403B tòa đông.","source":"https://ditu.amap.com/place/B0FFIKLFSF"},
+ {"id":"meal-haitang","route":"wang","group":"Ăn tối","name":"Haitang · WF Central","zh":"王府海堂HAITANG（王府中环西座店）","address":"东城区王府井大街269号 王府中环西座3楼306","dish":"Bữa món Hoa gọi chung ở tòa tây. Hỏi giá trước khi gọi.","source":"https://www.amap.com/place/B0H1TCJQUT"},
+ {"id":"meal-meizhou","route":"datun","group":"Ăn sáng","name":"Meizhou Xiaochi · Đại Đồn","zh":"眉州小吃（大屯店）","address":"朝阳区安外路大屯里小区A区115号楼","dish":"Thử mì hoặc hoành thánh kiểu Tứ Xuyên. Chỉ ghé ăn sáng nếu quán đã mở.","source":"https://jt.dushiquan.net/beijing/station_1677/zb/1.html"},
+ {"id":"meal-dumplings","route":"datun","group":"Ăn tối","name":"Đông Phương Sủi Cảo · Đại Đồn","zh":"东方饺子王（大屯路店）","address":"朝阳区大屯路安慧北里逸园17号楼1楼","dish":"Đĩa sủi cảo nóng gần khu khách sạn nếu tối đầu đến trễ.","source":"https://jt.dushiquan.net/beijing/station_1677/zb/1.html"},
+ {"id":"meal-dim","route":"datun","group":"Ăn trưa","name":"Jin Ding Xuan · Làng Á vận hội","zh":"金鼎轩（亚运村店）","address":"朝阳区大屯路139号","dish":"Gọi vài xửng dim sum dùng chung nếu còn ở khu Đại Đồn vào buổi trưa.","source":"https://jt.dushiquan.net/beijing/station_1677/zb/1.html"},
+ {"id":"meal-porridge","route":"datun","group":"Ăn sáng","name":"Jiahe Yipin · Huahui","zh":"嘉和一品（华汇店）","address":"朝阳区安立路慧忠北里小区302号楼 华汇华辰超市2楼","dish":"Cháo nóng, lựa chọn cho sáng thong thả. Xác nhận lối lên tầng 2 trước khi đi.","source":"https://jt.dushiquan.net/beijing/station_1677/zb/1.html"},
+ {"id":"meal-lamb","route":"datun","group":"Ăn trưa","name":"Miao Lao Qing · Bún cừu","zh":"苗老庆·老贵州羊肉粉","address":"朝阳区慧忠北路安慧北里安园五号楼","dish":"Bún cừu Quý Châu, dặn ít cay bằng câu 少放辣.","source":"https://jt.dushiquan.net/beijing/station_1677/zb/1.html"},
+ {"id":"meal-marco","route":"datun","group":"Cà phê","name":"Marco Polo · An Lập","zh":"马哥孛罗咖啡厅（安立路店）","address":"朝阳区安立路78号 北京中奥马哥孛罗大酒店1层","dish":"Ngồi uống cà phê ở tầng 1 khách sạn cạnh quảng trường Kim Tuyền.","source":"https://jt.dushiquan.net/beijing/station_1677/zb/3.html"},
+ {"id":"meal-bing","route":"palace","group":"Cà phê","name":"Cà phê Băng Diếu · Cố Cung","zh":"故宫博物院冰窖咖啡","address":"东城区故宫博物院内 · 冰窖观众服务区","dish":"Ghé cà phê tại khu hầm băng trong cung nếu đi qua phía tây.","source":"https://young.dpm.org.cn/"},
+ {"id":"meal-wanchun","route":"palace","group":"Nước uống","name":"Trà chiều Vạn Xuân Kim Phúc","zh":"萬春金福下午茶（故宫店）","address":"东城区故宫博物院内 坤宁门东侧","dish":"Trà chiều và bánh bên phía đông cửa Khôn Ninh. Chỉ ghé nếu còn dư giờ trước khi ra cổng.","source":"https://gs.ctrip.com/html5/you/foods/fooddetail/1/130976212.html"},
+ {"id":"meal-peetpark","route":"universal","group":"Cà phê","name":"Peet’s · Hollywood","zh":"皮爷咖啡（北京环球影城好莱坞）","address":"Hollywood · sau cổng vé công viên","dish":"Flat white ngay trong công viên khi vào hoặc chuẩn bị ra về.","source":"https://www.universalbeijingresort.com/en/node/508"},
+ {"id":"meal-wubei","route":"universal","group":"Ăn tối","name":"Wubei · CityWalk","zh":"五杯美食精酿（北京环球城市大道）","address":"Universal CityWalk Beijing · ngoài công viên","dish":"Món Tứ Xuyên hiện đại và bia thủ công. Dặn mức cay khi gọi món.","source":"https://www.universalbeijingresort.com/en/restaurant/citywalk-wubei-craft-food-and-beer"},
+ {"id":"meal-dragon","route":"universal","group":"Nước uống","name":"Red Dragon Lounge · Grand Hotel","zh":"环球影城大酒店 红龙酒廊","address":"The Universal Studios Grand Hotel · tầng 2","dish":"Sinh tố, trà hoặc sữa lắc trong khách sạn. Xác nhận lối vào với lễ tân.","source":"https://www.universalbeijingresort.com/en/restaurant/red-dragon-lounge"},
+ {"id":"meal-cowfish","route":"universal","group":"Ăn tối","name":"The Cowfish · CityWalk","zh":"萌萌牛鱼寿司汉堡餐吧（北京环球城市大道）","address":"Universal CityWalk Beijing · ngoài công viên","dish":"Sushi hoặc burger nếu hai người thích hai kiểu món khác nhau.","source":"https://www.universalbeijingresort.com/en/ubr-introduction?intro-tab=citywalk"},
+ {"id":"meal-mm","route":"universal","group":"Ăn vặt","name":"Minion Munchies","zh":"北京环球影城 小黄人乐园 Minion Munchies","address":"Minion Land · trong công viên","dish":"Đồ ăn nhẹ tại xe bán hàng trong khu Minion, xem món đang bán khi tới.","source":"https://www.universalbeijingresort.com/en/restaurant/minion-munchies"},
+ {"id":"meal-freezy","route":"universal","group":"Ăn vặt","name":"Freezy Ray Ice Cream","zh":"北京环球影城 小黄人乐园 Freezy Ray","address":"Minion Land · trong công viên","dish":"Kem theo chủ đề Minion, kiểm tra xe có mở trong mùa đông.","source":"https://www.universalbeijingresort.com/en/node/446"},
+ {"id":"meal-silly","route":"universal","group":"Ăn vặt","name":"Silly Snax · Minion Land","zh":"北京环球影城 小黄人乐园 Silly Snax","address":"Minion Land · trong công viên","dish":"Xúc xích chorizo với sốt cheddar mù tạt và khoai chiên.","source":"https://www.universalbeijingresort.com/en/restaurant/silly-snax"},
+ {"id":"meal-cutie","route":"universal","group":"Ăn vặt","name":"Cutie Cones · CityWalk","zh":"北京环球城市大道 Cutie Cones","address":"Universal CityWalk Beijing · ngoài công viên","dish":"Kem mềm hoặc kem chocolate nếu quầy còn mở sau bữa tối.","source":"https://www.universalbeijingresort.com/en/restaurant/cutie-cones"},
+ {"id":"meal-fuhe","route":"szx","group":"Ăn sáng","name":"Mì Fuhe · SZX nội địa","zh":"深圳宝安国际机场 福和面馆","address":"深圳机场 T3 tầng 3 · khu đi nội địa 3C-03-11","dish":"Mì Thượng Hải với nhân xào. Ghé khi đã làm xong thủ tục nối chuyến đi Bắc Kinh.","source":"https://www.szairport.com/szairport/zcys/202612/cf535b693ce842a5b71e0ee03bdec8ee.shtml"},
+ {"id":"meal-starflight","route":"szx","group":"Cà phê","name":"Starbucks · SZX nội địa","zh":"深圳宝安国际机场 星巴克 南指廊","address":"深圳机场 T3 tầng 3 · sảnh đi nội địa phía nam 3S-06-01","dish":"Mua cà phê nếu cổng ra máy bay cùng nhánh phía nam.","source":"https://www.szairport.com/szairport/kftp/202008/1a56165538254fef925ed6c0a3f58263.shtml"},
+ {"id":"meal-szmc","route":"szx","group":"Ăn trưa","name":"McDonald’s · SZX nội địa","zh":"深圳宝安国际机场 麦当劳 十字指廊","address":"深圳机场 T3 tầng 3 · khu đi nội địa 3C-04-08","dish":"Burger mang đi trước chuyến bay trưa. Xem cổng lên máy bay trước khi xếp hàng.","source":"https://www.szairport.com/szairport/xscy/202008/b0d3e4bed7ff4b7493e18fc4782c0a36.shtml"},
+ {"id":"meal-jade","route":"szx","group":"Ăn tối","name":"Crystal Jade · SZX quốc tế","zh":"深圳宝安国际机场 翡翠拉面小笼包","address":"深圳机场 T3 tầng 3 · khu đi quốc tế gần cửa 314, 3L-05-01","dish":"Mì kéo và tiểu long bao khi chờ chuyến về. Nếu đóng cửa, xem quán cạnh cửa 315.","source":"https://www.szairport.com/szairport/tscy/202507/40a51cbc6f044e4cba749ac4b5a75516.shtml"},
+ {"id":"meal-man","route":"szx","group":"Nước uống","name":"Mancun · SZX quốc tế","zh":"深圳宝安国际机场 蛮村小馆","address":"深圳机场 T3 tầng 3 · khu đi quốc tế gần cửa 315, 3L-07-01","dish":"Quán bia thủ công, lựa chọn nghỉ chân khi chờ chuyến quốc tế buổi tối.","source":"https://www.szairport.com/szairport/tscy/202507/dc74edcf7ea242faaeefb0b81623cbbd.shtml"}
+].map(row=>({
+ ...row,city:row.route==='szx'?'深圳':'北京',price:0,award:'',
+ cuisine:['Trà sữa','Cà phê','Nước uống'].includes(row.group)?'Đồ uống':row.group==='Ăn vặt'?'Ăn vặt':'Bữa chính',
+ mapUrl:/^https:\/\/(?:[\w-]+\.)?amap\.com\/place\//.test(row.source)?row.source:undefined
+}));
+function mealPlace(row){
+ const {id,name,zh,route,group,address,source,city,mapUrl,dish}=row;
+ const [category,duration,reco]=mealGroups[group];
+ const area=mealAreas[route];
+ const tip={
+  universal:'Xem bản đồ và giờ phục vụ trên ứng dụng Universal. Phân biệt quán trong công viên với CityWalk ngoài cổng vé.',
+  palace:'Cần có vé Cố Cung. Đi theo biển chỉ dẫn trong cung, tránh ra ngoài giữa buổi.',
+  pek:'Đối chiếu nhà ga và khu vực trước hoặc sau kiểm tra an ninh.',
+  szx:'Chỉ ghé khi đã xong thủ tục nối chuyến và đúng khu chờ. Xem lại giờ ra cửa máy bay.',
+  datun:'Kiểm tra thời gian đi từ khách sạn trên DiDi. Với chuyến đi sớm, nên chuẩn bị đồ ăn từ tối hôm trước.'
+ }[route]||'Nếu quán đông, tìm lựa chọn khác cùng khu trong Khám phá để giữ giờ hẹn.';
+ return {id,name,zh,address,city,mapUrl,area,category,duration,reco,mealGroup:group,
+  added:true,kind:'food',access:'food',price:'Theo thực đơn',best:group,highlight:dish,note:dish,
+  keywords:[group,row.cuisine,area].join(' '),sources:[source],tip,
+  booking:'Xem giờ mở cửa dịp năm mới và giá món tại quán. Tên tiếng Trung và địa chỉ giúp tìm đúng chi nhánh.'};
+}
+CATALOG.push(...mealStops.map(mealPlace));
+
+
 const PLACES=[...CATALOG,...BASE_PLACES.filter(p=>!CATALOG.some(c=>c.id===p.id))];
 
 PLACES.push({id:'datun',name:'Datunlu East · Ga gần khách sạn',zh:'大屯路东站',area:'Triều Dương',lat:40.0022944,lng:116.4111667,kind:'move',note:'Tuyến 5 và 15 · Cửa B1 gần PALACE HOTELS. Đây là vị trí ga.'});
@@ -3616,9 +3779,68 @@ brief17[1]=['mutianyuvisit','Chuyến chiều 30/12 khả thi nếu lên xe kho�
 brief17[3]=['palace','Đi Cố Cung cùng nhóm ngày 01/01. Khi kiểm tra 28/12, trang chính thức báo hết vé ngày này. Kiểm tra vé nhóm đã đặt hoặc lượt trả lại.','Join the group at the Palace Museum on 1 January. The official site showed that date sold out on 28 December. Check the group’s reservations or returned tickets.','1月1日与团队同游故宫。12月28日官网显示当日售罄，请确认团队已有门票或留意退票。','palace','Vé Cố Cung chính thức','Official Palace Museum tickets','故宫官方购票'];
 brief17[4]=['robot4s','Xác nhận suất Robot Mall ngày 02/01 với nhóm qua WeChat 亦庄机器人. Lịch công bố thường mở lượt cuối tuần lúc 18:00 thứ Năm giờ Bắc Kinh. Tìm đúng tòa 47.','Confirm the 2 January Robot Mall session with the group via 亦庄机器人 on WeChat. Weekend sessions usually open Thursday at 18:00 Beijing time. The showroom is in Building 47.','通过“亦庄机器人”公众号与团队确认1月2日场次。周末场通常周四18:00开放预约，展厅在47号楼。','robot','Robot Mall chính thức','Official Robot Mall site','机器人4S店官网'];
 
+// Only migrate empty windows next to an unchanged itinerary anchor.
+const breakfast17=(day,id,range,vi,en,zh)=>makeSlot17(day,id,range,'food','PALACE HOTELS',
+ ({
+  beforemeeting:['Bánh bao và sữa đậu trước buổi họp','Buns and soy milk before the meeting','会前包子和豆浆'],
+  beforepark:['Bánh mì mang đi Universal','Packed breakfast for Universal','去环球影城前用餐'],
+  beforepalace:['Buffet sáng tại khách sạn','Hotel breakfast buffet','酒店自助早餐'],
+  beforerobot:['Jianbing gần khách sạn','Jianbing near the hotel','酒店附近吃煎饼']
+ })[id],[vi,en,zh]);
+const mealWindows17=[
+ ['pw',breakfast17(1,'beforemeeting','07:00-07:25',
+  'Mua bánh bao và sữa đậu nành gần khách sạn hoặc chuẩn bị sẵn. Kiểm tra địa chỉ họp trước khi chọn quán. Mang nước cho buổi chiều lên thành.',
+  'Pick up buns and soy milk locally. Check the meeting address and pack water for the Great Wall.',
+  '在酒店附近买包子和豆浆。确认会议地址，带好下午喝的水。')],
+ ['usride',breakfast17(2,'beforepark','06:15-06:35',
+  'Chuẩn bị bánh mì và nước từ tối trước để kịp xe 06:45. Nếu chưa ăn, xem Peet’s ở CityWalk khi tới sớm.',
+  'Prepare bread and water the night before for the 06:45 ride. If early, try Peet’s on CityWalk instead.',
+  '前一晚备好面包和水，06:45出发。早到可在城市大道皮爷咖啡用餐。')],
+ ['groupgate',breakfast17(3,'beforepalace','07:15-07:45',
+  'Buffet PALACE HOTELS dự kiến 07:00–10:00. Hỏi lễ tân xem giá phòng đã gồm bữa sáng chưa. Nếu không ăn buffet, mua đồ ăn và nước gần khách sạn trước khi đi cùng nhóm.',
+  'Eat before meeting the group. Try eggs, bread and a hot drink if served. Pack water.',
+  '集合前吃早餐，可选择鸡蛋、面包和热饮，带好水。')],
+ ['robotride',breakfast17(4,'beforerobot','07:40-08:10',
+  'Chọn bánh trứng ở quầy gần khách sạn nếu có. Nếu chưa mở, ăn sáng tại khách sạn trước khi xe đón lúc 08:45.',
+  'Try a nearby jianbing stall if open. Stay close for the 08:45 ride.',
+  '在酒店附近找煎饼摊，08:45出发。')],
+ ['duckwang',makeSlot17(4,'afterduck','20:35-20:55','food','meal-molly',
+  ['Molly Tea · nếu còn giờ','Molly Tea · optional','茉莉奶白 · 可选'],
+  ['Sau bữa vịt, đi bộ đến Beijing APM, tầng B2 gian B202A. Chọn trà nhài ít đường. Bỏ qua nếu ăn xong muộn, cần về soạn hành lý hoặc quán đông.',
+   'After the duck dinner, walk to Beijing APM B2, unit B202A. Skip if late or busy.',
+   '吃完烤鸭步行到北京APM B2层B202A，试试少糖茉莉奶茶。太晚或排队就跳过。'])]
+];
+draft17.push(...mealWindows17.map(([,slot])=>slot));
+draft17.sort((x,y)=>x.day-y.day||x.a.start.localeCompare(y.a.start));
+const meetingLunch17=draft17.find(t=>t.a.id==='bj17-lunchpw');
+const earlierLunchNote17=meetingLunch17.notes[0];
+meetingLunch17.notes=[
+ 'Chọn mì hoặc cơm suất trong tòa nhà họp, ăn xong khoảng 12:40. Mua nước, xác nhận xe và ra điểm đón trước 13:00 để đi Mộ Điền Dục. Nếu họp kéo dài, mua mang đi.',
+ 'Eat a quick lunch in the meeting building by 12:40. Pick up water and meet your driver by 13:00 for Mutianyu.',
+ '在会场附近吃简餐，12:40左右吃完，买水后13:00前上车去慕田峪。'
+];
+meetingLunch17.a.notes=meetingLunch17.notes[0];
+function addMeals17(trip){
+ if(trip.mealPlan17)return trip;
+ if(trip.itinerary17){
+  for(const [anchor,slot] of mealWindows17){
+   const parent=trip.activities.find(a=>a.id==='bj17-'+anchor&&a.date===slot.a.date&&recipe17(a));
+   if(!parent||relevant17(trip,slot)!=='free')continue;
+   const before=slot.a.start<'12:00';
+   const alreadyPlanned=trip.activities.some(a=>a.date===slot.a.date&&a.kind==='food'&&(before?a.start<'10:00':a.start>=parent.end));
+   if(!alreadyPlanned&&(before?slot.a.end<=parent.start:slot.a.start>=parent.end))trip.activities.push({...slot.a});
+  }
+  const lunch=trip.activities.find(a=>a.id===meetingLunch17.a.id);
+  if(lunch?.notes===earlierLunchNote17&&recipe17(lunch))lunch.notes=meetingLunch17.notes[0];
+ }
+ trip.mealPlan17=true;
+ return trip;
+}
+
+
 for(const {title} of draft17)if(!dict12[title[0]])dict12[title[0]]=title.slice(1)
 const KEY='beijing-travel-planner-v17';
-const defaults=()=>({eveningPlan17:true,walkPlan17:true,wallPlan17:true,groupPlan17:true,newYearPlan:true,itinerary17:true,didiRoute:true,researchedRoute:true,historyRoute:true,universalRoute:true,trip16:{...originalTrip16},away16:[],journals:{},schema:7,lastSaved:null,people:[{id:'tien',name:'Người 1'},{id:'my',name:'Người 2'}],budget:0,rate:3500,activities:[...FLIGHTS.map(x=>({cost:0,...x})),...draft17.map(t=>({...t.a}))],expenses:[],notes:'',sampleAdded:false,favorites:[]});
+const defaults=()=>({mealPlan17:true,eveningPlan17:true,walkPlan17:true,wallPlan17:true,groupPlan17:true,newYearPlan:true,itinerary17:true,didiRoute:true,researchedRoute:true,historyRoute:true,universalRoute:true,trip16:{...originalTrip16},away16:[],journals:{},schema:7,lastSaved:null,people:[{id:'tien',name:'Người 1'},{id:'my',name:'Người 2'}],budget:0,rate:3500,activities:[...FLIGHTS.map(x=>({cost:0,...x})),...draft17.map(t=>({...t.a}))],expenses:[],notes:'',sampleAdded:false,favorites:[]});
 let state=defaults(),storageOK=true;
 function validDate(d){return DAYS.some(x=>x.date===d)}
 function validHH(s){return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s)}
@@ -3632,7 +3854,7 @@ function sanitize(data){
  const trip16=readRange16(data);const activities=[...data.activities,...(data.away16||[])].filter(a=>a&&validISO16(a.date)&&validHH(a.start)&&validHH(a.end)&&a.start!==a.end).map(a=>({id:String(a.id||uid()),date:a.date,start:a.start,end:a.end,title:String(a.title||'Hoạt động').slice(0,160),kind:C[a.kind]?a.kind:'other',local:String(a.local||''),address:String(a.address||''),notes:String(a.notes||''),placeId:PLACES.some(p=>p.id===a.placeId)?a.placeId:undefined,lat:coord(a.lat,-85,85),lng:coord(a.lng,-180,180),cost:Math.max(0,Number.isFinite(+a.cost)?+a.cost:0),done:!!a.done,flight:!!a.flight,booking:['none','pending','booked','paid'].includes(a.booking)?a.booking:'none',bookingRef:String(a.bookingRef||'').slice(0,300),travelMode:String(a.travelMode||''),buffer:Math.max(0,Math.min(360,+a.buffer||0))}));
  const expenses=data.expenses.filter(e=>e&&validISO16(e.date)&&Number.isFinite(+e.amount)&&+e.amount>0&&ids.includes(e.paidBy)).map(e=>({id:String(e.id||uid()),date:e.date,title:String(e.title||'Chi phí').slice(0,160),kind:C[e.kind]?e.kind:'other',amount:+e.amount,currency:e.currency==='VND'?'VND':'CNY',rate:Number.isFinite(+e.rate)&&+e.rate>0?+e.rate:3500,paidBy:e.paidBy,split:Array.from(new Set((Array.isArray(e.split)?e.split:ids).filter(x=>ids.includes(x)))),activityId:typeof e.activityId==='string'?e.activityId:undefined,source:e.source==='palace'?'palace':undefined,note:String(e.note||''),weights:e.weights&&typeof e.weights==='object'?Object.fromEntries(ids.map(id=>[id,Math.max(0,Math.min(100000,+e.weights[id]||0))])):null })).filter(e=>e.split.length);
  if(new Set(activities.map(a=>a.id)).size!==activities.length||new Set(expenses.map(e=>e.id)).size!==expenses.length)throw Error('Có dữ liệu ID trùng.');
- return {...validateMedia(data),eveningPlan17:data.eveningPlan17===true,walkPlan17:data.walkPlan17===true,wallPlan17:data.wallPlan17===true,groupPlan17:data.groupPlan17===true,newYearPlan:data.newYearPlan===true,didiRoute:data.didiRoute===true,researchedRoute:data.researchedRoute===true,historyRoute:data.historyRoute===true,universalRoute:data.universalRoute===true,itinerary17:data.itinerary17===true,checked:Array.isArray(data.checked)?data.checked.filter(n=>Number.isInteger(n)&&n>=0&&n<8):[],journals:Object.fromEntries(notesDays16(data).map(d=>[d.date,String(data.journals?.[d.date]||'').slice(0,5000)])),schema:7,lastSaved:typeof data.lastSaved==='string'?data.lastSaved:null,people,budget:Number.isFinite(+data.budget)?Math.max(0,+data.budget):0,rate:Number.isFinite(+data.rate)&&+data.rate>0?+data.rate:3500,...partition16({activities},trip16),expenses,notes:String(data.notes||''),sampleAdded:!!data.sampleAdded,favorites:Array.from(new Set((Array.isArray(data.favorites)?data.favorites:[]).filter(id=>CATALOG.some(p=>p.id===id))))};
+ return {...validateMedia(data),mealPlan17:data.mealPlan17===true,eveningPlan17:data.eveningPlan17===true,walkPlan17:data.walkPlan17===true,wallPlan17:data.wallPlan17===true,groupPlan17:data.groupPlan17===true,newYearPlan:data.newYearPlan===true,didiRoute:data.didiRoute===true,researchedRoute:data.researchedRoute===true,historyRoute:data.historyRoute===true,universalRoute:data.universalRoute===true,itinerary17:data.itinerary17===true,checked:Array.isArray(data.checked)?data.checked.filter(n=>Number.isInteger(n)&&n>=0&&n<8):[],journals:Object.fromEntries(notesDays16(data).map(d=>[d.date,String(data.journals?.[d.date]||'').slice(0,5000)])),schema:7,lastSaved:typeof data.lastSaved==='string'?data.lastSaved:null,people,budget:Number.isFinite(+data.budget)?Math.max(0,+data.budget):0,rate:Number.isFinite(+data.rate)&&+data.rate>0?+data.rate:3500,...partition16({activities},trip16),expenses,notes:String(data.notes||''),sampleAdded:!!data.sampleAdded,favorites:Array.from(new Set((Array.isArray(data.favorites)?data.favorites:[]).filter(id=>CATALOG.some(p=>p.id===id))))};
 }
 
 let volatile=false,startupProblem='',toastTimer,warningTimer
@@ -3911,7 +4133,7 @@ function converted(raw){
  const data=JSON.parse(raw),v=sanitize(data);
  if(data.schema>7 || v.activities.length+v.away16.length!==data.activities.length+(data.away16||[]).length||v.expenses.length!==data.expenses.length)throw Error('Có mục không tương thích. Dữ liệu gốc vẫn giữ nguyên.')
  if(data.expenses.some((e,i)=>!Array.isArray(e.split)||e.split.length!==v.expenses[i].split.length))throw Error('Có khoản chi không khớp người tham gia.')
- return updateGroupPlan17(updateNewYearPlan(updateUniversalRoute(updateHistoryRoute(updateResearchedRoute(updateSavedRoute(v))))))
+ return addMeals17(updateGroupPlan17(updateNewYearPlan(updateUniversalRoute(updateHistoryRoute(updateResearchedRoute(updateSavedRoute(v)))))))
 }
 try{
  const raw=[KEY,'beijing-travel-planner-v16','beijing-travel-planner-v9-complete','beijing-travel-planner-v9','beijing-travel-planner-v8','beijing-travel-planner-v7','beijing-travel-planner-v6','beijing-travel-planner-v3'].map(k=>localStorage.getItem(k)).find(Boolean)
@@ -3975,11 +4197,11 @@ function lanes(items){const groups=[];for(const x of items.sort((a,b)=>a.st-b.st
 function renderDay(){const d=DAYS.find(x=>x.date===activeDate),all=segments(activeDate),items=lanes(all),first=Math.min(8,...items.map(x=>Math.floor(x.st/60))),last=Math.max(22,...items.map(x=>Math.ceil(x.en/60))),height=(last-first)*54;
  $('scheduleHeading').textContent=d.weekday+' · '+d.label;$('scheduleSub').textContent=items.length+' hoạt động · giờ Bắc Kinh UTC+8';
  let slots='',labels='';for(let hr=first;hr<last;hr++){labels+='<div class="time-label">'+hhmm(hr*60)+'</div>';slots+='<button class="slot" style="top:'+((hr-first)*54)+'px" data-slot="'+hhmm(hr*60)+'" aria-label="Thêm lúc '+hhmm(hr*60)+'">+ Thêm hoạt động</button>'}
- const events=items.map(x=>{const a=x.a,top=(x.st-first*60)*.9,h=Math.max(26,(x.en-x.st)*.9-2),w=100/x.lanes;return '<button class="activity '+esc(a.kind)+(a.done?' done':'')+'" data-activity-id="'+esc(a.id)+'" style="top:'+top+'px;height:'+h+'px;left:calc('+x.lane*w+'% + 4px);width:calc('+w+'% - 8px)" title="'+esc(a.title+' · '+timeRange(a))+'">'+icon(a.done?'check':a.kind)+'<div class="content"><strong>'+esc(a.title)+'</strong><span>'+ (x.carry?'Tiếp tục đến '+a.end:timeRange(a))+(a.local?' · '+esc(a.local):'')+'</span></div></button>'}).join('');
+ const events=items.map(x=>{const a=x.a,top=(x.st-first*60)*.9,h=Math.max(26,(x.en-x.st)*.9-2),w=100/x.lanes;return '<button class="activity '+esc(a.kind)+(a.done?' done':'')+'" data-activity-id="'+esc(a.id)+'" style="top:'+top+'px;height:'+h+'px;left:calc('+x.lane*w+'% + 4px);width:calc('+w+'% - 8px)" title="'+esc(a.title+' · '+timeRange(a))+'">'+icon(a.done?'check':a.kind)+'<div class="content"><strong>'+esc(a.title)+'</strong><span>'+ (x.carry?'Tiếp tục đến '+a.end:timeRange(a))+(a.local?' · '+esc(a.local):'')+'</span></div>'+tagChip(stopTag(a))+'</button>'}).join('');
  $('daySchedule').innerHTML='<div class="time-area"><div class="time-labels">'+labels+'</div><div class="timeline" style="height:'+height+'px">'+slots+events+'</div></div>';
- const dayList=activitiesFor(activeDate);$('dailyCount').textContent=dayList.length;$('dailyList').innerHTML=dayList.length?dayList.map(a=>'<div class="rowitem"><div class="r-icon">'+icon(a.done?'check':a.kind)+'</div><div class="grow"><strong>'+esc(a.title)+'</strong><small>'+esc(a.date===activeDate?timeRange(a):'Tiếp tục đến '+a.end)+'</small>'+(a.local?'<small style="display:block">'+esc(a.local)+'</small>':'')+'</div><button class="icon-action" data-toggle-done="'+esc(a.id)+'" title="'+(a.done?'Bỏ hoàn thành':'Đánh dấu hoàn thành')+'" aria-label="Đổi trạng thái" style="color:'+(a.done?'var(--green)':'var(--muted)')+'">'+icon('check')+'</button><button class="icon-action" data-activity-id="'+esc(a.id)+'" aria-label="Sửa">'+icon('edit')+'</button></div>').join(''):'<div class="empty">Ngày này chưa có hoạt động. Thêm một điểm đến từ danh sách bên dưới hoặc chạm vào ô giờ.</div>';
+ const dayList=activitiesFor(activeDate);$('dailyCount').textContent=dayList.length;$('dailyList').innerHTML=dayList.length?dayList.map(a=>'<div class="rowitem"><div class="r-icon">'+icon(a.done?'check':a.kind)+'</div><div class="grow"><strong>'+esc(a.title)+' '+tagChip(stopTag(a))+'</strong><small>'+esc(a.date===activeDate?timeRange(a):'Tiếp tục đến '+a.end)+'</small>'+(a.local?'<small style="display:block">'+esc(a.local)+'</small>':'')+'</div><button class="icon-action" data-toggle-done="'+esc(a.id)+'" title="'+(a.done?'Bỏ hoàn thành':'Đánh dấu hoàn thành')+'" aria-label="Đổi trạng thái" style="color:'+(a.done?'var(--green)':'var(--muted)')+'">'+icon('check')+'</button><button class="icon-action" data-activity-id="'+esc(a.id)+'" aria-label="Sửa">'+icon('edit')+'</button></div>').join(''):'<div class="empty">Ngày này chưa có hoạt động. Thêm một điểm đến từ danh sách bên dưới hoặc chạm vào ô giờ.</div>';
 }
-function renderWeek(){let rows='';for(let h=0;h<24;h+=2){let start=h*60,end=(h+2)*60;rows+='<tr><th>'+hhmm(start)+'</th>'+DAYS.map(d=>{let seg=segments(d.date).filter(x=>x.st>=start&&x.st<end);return '<td>'+(seg.length?seg.map(x=>'<button class="event '+esc(x.a.kind)+'" data-activity-id="'+esc(x.a.id)+'">'+(x.carry?'00:00':x.a.start)+' · '+esc(x.a.title)+(x.a.done?' ✓':'')+'</button>').join(''):'<button class="emptySlot" data-slot="'+hhmm(start)+'" data-slotdate="'+d.date+'" aria-label="Thêm lịch '+d.label+' '+hhmm(start)+'">+</button>')+'</td>'}).join('')+'</tr>'}
+function renderWeek(){let rows='';for(let h=0;h<24;h+=2){let start=h*60,end=(h+2)*60;rows+='<tr><th>'+hhmm(start)+'</th>'+DAYS.map(d=>{let seg=segments(d.date).filter(x=>x.st>=start&&x.st<end);return '<td>'+(seg.length?seg.map(x=>'<button class="event '+esc(x.a.kind)+'" data-activity-id="'+esc(x.a.id)+'">'+(x.carry?'00:00':x.a.start)+' · '+esc(x.a.title)+(x.a.done?' ✓':'')+tagChip(stopTag(x.a))+'</button>'+(x.carry?'':mealHints(x.a))).join(''):'<button class="emptySlot" data-slot="'+hhmm(start)+'" data-slotdate="'+d.date+'" aria-label="Thêm lịch '+d.label+' '+hhmm(start)+'">+</button>')+'</td>'}).join('')+'</tr>'}
  $('weekSchedule').innerHTML='<div class="week-wrap"><table class="week"><thead><tr><th>Giờ</th>'+DAYS.map(d=>'<th>'+d.label+'<br><small>'+d.weekday+'</small></th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 function renderSuggestions(){ $('suggestions').innerHTML='<div class="inset" style="font-size:12px;line-height:1.6">Chọn điểm trong Khám phá để xem hướng dẫn và thêm vào lịch.</div><button class="btn primary" style="width:100%;margin-top:9px" data-view="explore">'+icon('gate')+' Mở danh mục Khám phá</button>';}
@@ -4033,10 +4255,11 @@ function openView(v,reset=false){
  const nextGuide=standaloneGuide(v)
  if(guide!==nextGuide&&/^https?:$/.test(url.protocol)){
   history.replaceState({...history.state,duKyView:was},'')
-  if(guide==='food')url.searchParams.delete('photos')
+  if(guide==='food'){url.searchParams.delete('photos');url.searchParams.delete('new')}
   if(nextGuide){
    url.searchParams.set('guide',nextGuide)
    if(nextGuide==='food'&&$('foodOnlyPhotos').checked)url.searchParams.set('photos','1')
+   if(nextGuide==='food'&&$('foodNew').checked)url.searchParams.set('new','1')
   }
   else{
    url.searchParams.delete('guide')
@@ -4202,7 +4425,7 @@ function filteredPlaces(){let q=$('placeSearch').value.toLowerCase().trim()
  return getPlaces().filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)).filter(p=>(mapFilter==='all'||mapFilter==='planned'&&p.status!=='suggested'||mapFilter==='visited'&&p.status==='visited')&&(!q||catalogSearchText([p.name,p.en,p.zh,p.area].join(' ')).includes(catalogSearchText(q))))}
 function distance(lat1,lng1,lat2,lng2){let rad=Math.PI/180,dlat=(lat2-lat1)*rad,dlng=(lng2-lng1)*rad;let a=Math.sin(dlat/2)**2+Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dlng/2)**2;return 6371000*2*Math.atan2(Math.sqrt(a),Math.sqrt(Math.max(0,1-a)))}
 const distFmt=m=>m>=1000?(m/1000).toLocaleString('vi-VN',{maximumFractionDigits:1})+' km':Math.round(m)+' m';
-function amapUrl(p){return 'https://uri.amap.com/search?keyword='+encodeURIComponent(p.added?p.zh.split('（').join(' ').replace(/）/g,''):p.zh||p.name)+'&city='+encodeURIComponent(p.city||'北京')+'&view=map&callnative=1&src=BeijingTravelPlanner'}
+function amapUrl(p){return p.mapUrl||'https://uri.amap.com/search?keyword='+encodeURIComponent(p.added?p.zh.split('（').join(' ').replace(/）/g,''):p.zh||p.name)+'&city='+encodeURIComponent(p.city||'北京')+'&view=map&callnative=1&src=BeijingTravelPlanner'}
 function renderPlacePanel(){
  drawDay15();const list=filteredPlaces();$('mapCount').textContent=list.length+' điểm';$('placeList').innerHTML=list.length?list.map(p=>'<button class="place-btn '+(selectedPlace===p.id?'active':'')+'" data-place-id="'+esc(p.id)+'">'+icon(p.kind||'gate')+'<span class="grow"><strong>'+esc(p.name)+'</strong><small>'+esc(p.zh||p.area)+(p.zh?' · '+esc(p.area):'')+'</small></span>'+(p.status==='visited'?'<span class="tag">✓</span>':p.status==='planned'?'<span class="tag">Lịch</span>':'')+'</button>').join(''):'<div class="empty">Không có địa điểm phù hợp.</div>';
  const p=getPlaces().find(p=>p.id===selectedPlace);
@@ -4533,8 +4756,8 @@ $('expenseDayFilter').innerHTML='<option value="">Mọi ngày</option>'+expenseO
 $('expenseDayFilter').onchange=renderExpenses;$('expenseSearch').oninput=renderExpenses;
 $('tripNotes').oninput=()=>{state.notes=$('tripNotes').value;save();$('noteStatus').textContent=storageOK?'Đã lưu':'Chưa lưu'};
 let catalogTab='all';
-const catalogNames={all:'Tất cả',fresh:'Mới',alley:'Phố cổ',food:'Ăn uống',cafe:'Cà phê',photo:'Chụp hình',visit:'Tham quan',museum:'Bảo tàng',history:'Di tích',night:'Chợ đêm / phố tối',park:'Công viên'};
-const catalogIcons={fresh:'event',alley:'t11stay',history:'gate',cafe:'cup12',photo:'photo12',all:'grid',visit:'gate',museum:'visit',night:'shopping',park:'pin',food:'food'};
+const catalogNames={all:'Tất cả',meals:'Quán mới',milkTea:'Trà sữa',cafe:'Cà phê',drinks:'Nước uống',food:'Ăn uống',fresh:'Mới',alley:'Phố cổ',photo:'Chụp hình',visit:'Tham quan',museum:'Bảo tàng',history:'Di tích',night:'Chợ đêm / phố tối',park:'Công viên'};
+const catalogIcons={meals:'food',milkTea:'cup12',drinks:'cup12',fresh:'event',alley:'t11stay',history:'gate',cafe:'cup12',photo:'photo12',all:'grid',visit:'gate',museum:'visit',night:'shopping',park:'pin',food:'food'};
 const accessLabel={free:'Miễn phí',paid:'Mua vé',mixed:'Vào khu miễn phí',food:'Ăn / uống'};
 const catalogById=id=>CATALOG.find(x=>x.id===id);
 const catalogDuration=n=>n>=60?Math.floor(n/60)+'h'+(n%60?' '+n%60+'p':''):n+' phút';
@@ -4543,7 +4766,7 @@ function cardStatus(p){const a=state.activities.filter(x=>x.placeId===p.id);retu
 const catalogSearchText=s=>String(s||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 function filteredCatalog(){
  const q=catalogSearchText($('exploreSearch').value.trim()),access=$('exploreAccess').value,status=$('exploreStatus').value;
- return CATALOG.filter(p=>(catalogTab==='all'||catalogTab==='fresh'&&p.added||p.category===catalogTab)&&(access==='all'||access==='free'&&['free','mixed'].includes(p.access)||access==='paid'&&['paid','mixed'].includes(p.access)||access==='food'&&p.access==='food')&&(status==='all'||status==='new'&&p.added||status==='must'&&p.must||status==='saved'&&state.favorites.includes(p.id)||status==='planned'&&state.activities.some(a=>a.placeId===p.id)||status==='done'&&state.activities.some(a=>a.placeId===p.id&&a.done))&&(!q||catalogSearchText([p.name,p.en,p.zh,p.area,p.address,p.keywords,p.dish,p.drink,p.highlight,p.category,catalogNames[p.category],...(dict12[p.area]||[]),...(dict12[p.highlight]||[]),...(dict12[catalogNames[p.category]]||[]),...(dict12[p.dish]||[])].join(' ')).includes(q)));
+ return CATALOG.filter(p=>(catalogTab==='all'||catalogTab==='meals'&&p.mealGroup||catalogTab==='fresh'&&p.added||p.category===catalogTab)&&(access==='all'||access==='free'&&['free','mixed'].includes(p.access)||access==='paid'&&['paid','mixed'].includes(p.access)||access==='food'&&p.access==='food')&&(status==='all'||status==='new'&&p.added||status==='must'&&p.must||status==='saved'&&state.favorites.includes(p.id)||status==='planned'&&state.activities.some(a=>a.placeId===p.id)||status==='done'&&state.activities.some(a=>a.placeId===p.id&&a.done))&&(!q||catalogSearchText([p.name,p.en,p.zh,p.area,p.address,p.keywords,p.dish,p.drink,p.highlight,p.category,catalogNames[p.category],...(dict12[p.area]||[]),...(dict12[p.highlight]||[]),...(dict12[catalogNames[p.category]]||[]),...(dict12[p.dish]||[])].join(' ')).includes(q)));
 }
 function renderExplore(){
  if(!$('shelves').innerHTML)shelves()
@@ -4552,12 +4775,26 @@ function renderExplore(){
  $('stackStatus').innerHTML=stack9<0?'':'<button class="link9" data-stack="'+stack9+'">'+curated[stack9][0]+' · Bỏ lọc ×</button>'
  
  $('catalogTotal').textContent=CATALOG.length;$('catalogMust').textContent=CATALOG.filter(p=>p.must).length;$('catalogSaved').textContent=state.favorites.length;
- $('exploreTabs').innerHTML=Object.keys(catalogNames).map(k=>'<button class="explore-tab '+(catalogTab===k?'active':'')+'" data-explore-tab="'+k+'">'+icon(catalogIcons[k])+esc(catalogNames[k])+' <span>'+ (k==='all'?CATALOG.length:CATALOG.filter(p=>k==='fresh'?p.added:p.category===k).length)+'</span></button>').join('');
+ $('exploreTabs').innerHTML=Object.keys(catalogNames).map(k=>'<button class="explore-tab '+(catalogTab===k?'active':'')+'" data-explore-tab="'+k+'">'+icon(catalogIcons[k])+esc(catalogNames[k])+' <span>'+ (k==='all'?CATALOG.length:CATALOG.filter(p=>k==='meals'?p.mealGroup:k==='fresh'?p.added:p.category===k).length)+'</span></button>').join('');
  const rows=filteredCatalog(),visible=rows.slice(0,visiblePlaces);$('exploreHeading').textContent=catalogTab==='all'?'Tất cả địa điểm':catalogNames[catalogTab];$('exploreCount').textContent=rows.length+' / '+CATALOG.length+' điểm';
  $('morePlaces').hidden=rows.length<=visiblePlaces;$('morePlaces').textContent='Xem thêm ('+Math.max(0,rows.length-visiblePlaces)+' điểm còn lại)';$('exploreGrid').classList.toggle('catalog-list',compactCatalog);$('exploreGrid').innerHTML=rows.length?visible.map(p=>{
  const f=state.favorites.includes(p.id),st=cardStatus(p),photo=PHOTOS[p.id];
+ if(p.mealGroup)return mealCard(p,f,st);
  return '<article class="place-card"><div class="place-photo-wrap"><img loading="lazy" decoding="async" src="'+photo.data+'" alt="'+esc(p.name)+'"><span class="place-pill">'+(st||esc(catalogNames[p.category]))+'</span><button class="fav-btn '+(f?'saved':'')+'" data-favorite="'+esc(p.id)+'" aria-label="'+(f?'Bỏ lưu':'Lưu yêu thích')+' '+esc(p.name)+'" aria-pressed="'+f+'">'+icon('bookmark10')+'</button></div>'+'<div class="p-body"><div class="p-title"><h3>'+esc(p.name)+'</h3>'+'</div><span class="p-zh">'+esc(p.zh)+'</span><span class="p-area">'+icon('pin')+esc(p.area)+'</span><div class="p-data"><span class="green">'+esc(accessLabel[p.access])+'</span><span>'+catalogDuration(p.duration)+'</span><span>'+esc(p.price)+'</span>'+(gps&&hasMapPin(p)?'<span>'+distFmt(distance(gps.lat,gps.lng,p.lat,p.lng))+' đường thẳng</span>':'')+'</div><p class="p-intro">'+esc(p.highlight)+'</p>'+(p.dish?'<div class="p-food"><b>Món:</b> '+esc(p.dish)+'<br><b>Uống:</b> '+esc(p.drink)+'</div>':'')+'<div class="p-actions"><button class="btn xs" data-explore-detail="'+esc(p.id)+'">Chi tiết</button><button class="btn xs primary" data-add-place="'+esc(p.id)+'">'+icon('plus')+' Lên lịch</button></div></div></article>';
  }).join(''):'<div class="card empty catalog-empty">Không tìm thấy địa điểm phù hợp. Thử đổi bộ lọc hoặc từ khóa.</div>';
+}
+function mealBanner(p){
+ return '<div class="mealBanner">'+icon(catalogIcons[p.category])+esc(p.mealGroup)+'</div>';
+}
+function mealCard(p,saved,status){
+ return `<article class="place-card meal-card">
+  <div style="position:relative">${mealBanner(p)}
+  <button class="fav-btn ${saved?'saved':''}" data-favorite="${p.id}" aria-label="${saved?'Bỏ lưu':'Lưu'} ${esc(p.name)}" aria-pressed="${saved}">${icon('bookmark10')}</button></div>
+  <div class="p-body"><div class="p-title"><h3>${esc(p.name)}</h3></div>
+  <span class="p-zh" lang="zh">${esc(p.zh)}</span><span class="p-area">${icon('pin')}${esc(p.area)}</span>
+  <div class="p-data"><span class="green">${status||esc(p.best)}</span><span>${catalogDuration(p.duration)}</span></div>
+  <p class="p-intro">${esc(p.highlight)}</p>
+  <div class="p-actions"><button class="btn xs" data-explore-detail="${p.id}">Chi tiết</button><button class="btn xs primary" data-add-place="${p.id}">${icon('plus')} Lên lịch</button></div></div></article>`;
 }
 function origin13(ph){
  return `<a target="_blank" rel="noopener noreferrer" href="${esc(ph.source)}">${esc(ph.artist)}</a>${ph.licenseUrl?' · <a href="'+esc(ph.licenseUrl)+'" target="_blank" rel="noopener">'+esc(ph.license)+'</a>':ph.license?' · '+esc(ph.license):''}`
@@ -4584,7 +4821,7 @@ function catalogDetails(id,scheduledActivity){
  const planLink=scheduled?`<button class="planLink13" data-plan="${scheduled.date}">${icon('calendar')} Trong lịch · ${dayLabel(scheduled.date)} · ${scheduled.start} ${icon('chev')}</button>`:''
  const scheduledTitle=scheduledActivity&&eveningStopInfo17[scheduledActivity.id]&&recipe17(scheduledActivity)?.title[lang12];
  modal(scheduledTitle||p.name,`<section class="detail13">
- <div class="focus13">${gallery13(id)}<button class="save13" data-save13="${id}" aria-label="${saved?'Bỏ lưu':'Lưu yêu thích'}" aria-pressed="${saved}">${icon('bookmark10')}</button></div>
+ <div class="focus13">${p.mealGroup?mealBanner(p):gallery13(id)}<button class="save13" data-save13="${id}" aria-label="${saved?'Bỏ lưu':'Lưu yêu thích'}" aria-pressed="${saved}">${icon('bookmark10')}</button></div>
  <div class="topline13"><span>${esc(catalogNames[p.category])}</span><span>${esc(p.area)}</span>${st?'<b>'+st+'</b>':''}</div>
  <h3><span lang="zh">${esc(destination)}</span></h3>
  <p class="addr13">${icon('pin')} ${esc(address)}</p>
@@ -4598,7 +4835,7 @@ function catalogDetails(id,scheduledActivity){
  <h4>Lưu ý chuyến mùa đông</h4><p>${esc(p.tip)}</p></div>
  ${related?`<button data-walk12="${related[1]}" class="path13">${icon('route12')}<span><small>Tuyến nửa ngày</small><b data-fixed>${esc(related[0][lang12])}</b></span>${icon('chev')}</button>`:''}
  <div class="more13">${hasMapPin(p)?`<button class="link9" data-explore-map="${p.id}">${icon('map')} Bản đồ</button>`:''}<button class="link9" data-go="phrases12">${icon('translate12')} Câu tiếng Trung</button><button class="link9" data-quick13="${p.id}">${icon('wallet')} Ghi chi</button></div>
- <div class="origin13">${['donglaishun','qingfeng','wuyutai','manheng','dadong','bao','quanjude','siji'].includes(id)?'<p>Ảnh món ăn hoặc thương hiệu, chi nhánh thực tế có thể khác.</p>':''}<p>Ảnh · ${origin13(ph)}</p><p>Nguồn thông tin · ${p.sources.map(url=>`<a target="_blank" rel="noopener" href="${esc(url)}">${esc(new URL(url).hostname.replace(/^www\./,''))}</a>`).join(' · ')}</p>
+ <div class="origin13">${['donglaishun','qingfeng','wuyutai','manheng','dadong','bao','quanjude','siji'].includes(id)?'<p>Ảnh món ăn hoặc thương hiệu, chi nhánh thực tế có thể khác.</p>':''}${ph?'<p>Ảnh · '+origin13(ph)+'</p>':''}<p>Nguồn thông tin · ${p.sources.map(url=>`<a target="_blank" rel="noopener" href="${esc(url)}">${esc(new URL(url).hostname.replace(/^www\./,''))}</a>`).join(' · ')}</p>
  <p>${hasMapPin(p)?'Pin WGS84 tham khảo tại khu vực, không phải chỉ dẫn lối vào.':'Tên tiếng Trung và địa chỉ dùng để tìm trên AMap. Chưa có ghim GPS đã xác minh.'}</p></div>
  <div class="bar13"><a class="sub9" href="${esc(amapUrl({...p,zh:destination}))}" target="_blank" rel="noopener noreferrer">${icon('pin')} AMap</a><button class="solid9" data-add-place="${p.id}">${icon('plus')} Lên lịch</button></div>
  </section>`)
@@ -4715,7 +4952,7 @@ function picks(){
  if(pickKey===ids.join()+'-'+state.favorites.length)return;
  pickKey=ids.join()+'-'+state.favorites.length;
  $('pickTitle').textContent=state.favorites.length?'Đã lưu và gợi ý':'Khám phá Bắc Kinh';
- pickGrid.innerHTML=ids.map(id=>{const p=catalogById(id);return '<button data-explore-detail="'+id+'" class="postcard"><img alt="" src="'+PHOTOS[id].data+'"><span>'+esc(p.name.split(' · ')[0].replace('Vạn Lý Trường Thành – Mộ Điền Dục','Mộ Điền Dục'))+'<small>'+esc(p.zh)+'</small></span>'+(state.favorites.includes(id)?'<b>'+icon('bookmark10')+'</b>':'')+'</button>'}).join('');
+ pickGrid.innerHTML=ids.map(id=>{const p=catalogById(id);return '<button data-explore-detail="'+id+'" class="postcard">'+(PHOTOS[id]?'<img alt="" src="'+PHOTOS[id].data+'">':'<div class="postcardMeal">'+icon(catalogIcons[p.category])+'</div>')+'<span>'+esc(p.name.split(' · ')[0].replace('Vạn Lý Trường Thành – Mộ Điền Dục','Mộ Điền Dục'))+'<small>'+esc(p.zh)+'</small></span>'+(state.favorites.includes(id)?'<b>'+icon('bookmark10')+'</b>':'')+'</button>'}).join('');
 }
 const toolbar=document.querySelector('.explore-toolbar'),controls=document.querySelector('.explore-controls');
 toolbar.querySelector('input').insertAdjacentHTML('afterend','<button class="btn" id="showFilters" aria-expanded="false">Bộ lọc</button>');
@@ -4822,6 +5059,8 @@ function agenda16(){
    if(['bj17-checkin','bj17-checkout','bj17-taxiin','bj17-hotelback'].includes(a.id))actions.insertAdjacentHTML('beforeend','<button class="btn xs" data-go="hotel">Khách sạn</button>')
    else if(!catalogById(a.placeId)&&a.local)actions.insertAdjacentHTML('beforeend',goLink13({zh:a.local}))
   }
+  box.querySelector('strong')?.insertAdjacentHTML('beforeend',' '+tagChip(stopTag(a)));
+  if(!carry)box.querySelector('.btnrow').insertAdjacentHTML('beforebegin',mealHints(a));
   const check=r.querySelector('[data-toggle-done]')
   if(check){
    check.setAttribute('data-fixed','')
@@ -4845,7 +5084,8 @@ renderAgenda=function(){
  const a=items[i].a,p=catalogById(a.placeId);
  if(p){
  const photo=PHOTOS[p.id];
- box.insertAdjacentHTML('afterbegin','<button class="dayPhoto" data-explore-detail="'+esc(p.id)+'" aria-label="Xem '+esc(p.name)+'"><img loading="lazy" alt="" src="'+photo.data+'"><span>'+esc(p.zh)+'</span></button>');
+ if(!photo)box.querySelector('.btnrow').insertAdjacentHTML('beforeend','<button class="btn xs" data-explore-detail="'+esc(p.id)+'">Chi tiết</button>');
+ else box.insertAdjacentHTML('afterbegin','<button class="dayPhoto" data-explore-detail="'+esc(p.id)+'" aria-label="Xem '+esc(p.name)+'"><img loading="lazy" alt="" src="'+photo.data+'"><span>'+esc(p.zh)+'</span></button>');
  if(hasMapPin(p))box.querySelector('.btnrow').insertAdjacentHTML('beforeend','<button class="btn xs locateEvent" aria-label="Xem bản đồ" data-explore-map="'+esc(p.id)+'">'+icon('map')+'</button>')
  }else if(a.id.startsWith('flight-')){
  box.classList.add('skyTicket');box.querySelector('strong').innerHTML=icon('air')+' '+esc(a.title)
@@ -4863,15 +5103,15 @@ renderPlacePanel=function(){
  prevPanel();
  let p=getPlaces().find(x=>x.id===selectedPlace);const card=$('pinCard');
  card.hidden=!p;
- if(p){const ref=catalogById(p.id);card.innerHTML='<div class="pinrow">'+(ref?'<button data-explore-detail="'+esc(ref.id)+'" aria-label="Chi tiết"><img alt="" src="'+PHOTOS[ref.id].data+'"></button>':'')+'<div><b>'+esc(p.name)+'</b><small>'+esc(p.zh||p.area)+(gps?' · '+distFmt(distance(gps.lat,gps.lng,p.lat,p.lng))+' đường thẳng':'')+'</small></div><button class="dismiss" aria-label="Đóng điểm" id="closePin">'+icon('close')+'</button></div><div class="pinActions">'+(p.id==='datun'?'<button class="btn" data-go="hotel">Khách sạn</button>':'')+'<a class="btn" href="'+esc(amapUrl(p))+'" target="_blank" rel="noopener">AMap ↗</a>'+(ref?'<button class="btn" data-explore-detail="'+esc(ref.id)+'">Chi tiết</button>':'')+'<button class="btn primary" data-add-place="'+esc(p.id)+'">＋ Lên lịch</button></div>';
+ if(p){const ref=catalogById(p.id);card.innerHTML='<div class="pinrow">'+(ref&&PHOTOS[ref.id]?'<button data-explore-detail="'+esc(ref.id)+'" aria-label="Chi tiết"><img alt="" src="'+PHOTOS[ref.id].data+'"></button>':'')+'<div><b>'+esc(p.name)+'</b><small>'+esc(p.zh||p.area)+(gps?' · '+distFmt(distance(gps.lat,gps.lng,p.lat,p.lng))+' đường thẳng':'')+'</small></div><button class="dismiss" aria-label="Đóng điểm" id="closePin">'+icon('close')+'</button></div><div class="pinActions">'+(p.id==='datun'?'<button class="btn" data-go="hotel">Khách sạn</button>':'')+'<a class="btn" href="'+esc(amapUrl(p))+'" target="_blank" rel="noopener">AMap ↗</a>'+(ref?'<button class="btn" data-explore-detail="'+esc(ref.id)+'">Chi tiết</button>':'')+'<button class="btn primary" data-add-place="'+esc(p.id)+'">＋ Lên lịch</button></div>';
  $('closePin').onclick=()=>{selectedPlace=null;renderPlacePanel();scheduleMap()};
  }
  const list=filteredPlaces();
- document.querySelectorAll('#placeList .place-btn').forEach((b,i)=>{let p=list[i];if(!p||!catalogById(p.id))return;const thumb=document.createElement('img');thumb.src=PHOTOS[p.id].data;thumb.alt='';thumb.loading='lazy';b.querySelector('svg')?.replaceWith(thumb)});
+ document.querySelectorAll('#placeList .place-btn').forEach((b,i)=>{let p=list[i];if(!p||!PHOTOS[p.id])return;const thumb=document.createElement('img');thumb.src=PHOTOS[p.id].data;thumb.alt='';thumb.loading='lazy';b.querySelector('svg')?.replaceWith(thumb)});
 };
 selectPlace=function(pid){originalSelectPlace(pid);if(matchMedia('(max-width:800px)').matches&&!$('pinCard').hidden){requestAnimationFrame(()=>{let r=$('pinCard').getBoundingClientRect();if(r.bottom>innerHeight-100||r.top<0){if(fullMapOpen)$('view-map').scrollTop+=$('mapCanvas').getBoundingClientRect().top-70;else window.scrollBy({top:r.bottom-innerHeight+112,behavior:motionOK()?'smooth':'instant'})}})}};
 const originalDiscover=renderExplore;
-renderExplore=function(){originalDiscover();document.querySelectorAll('#exploreGrid .place-card').forEach(el=>{let pic=el.querySelector('img');let btn=el.querySelector('[data-explore-detail]');if(!btn)return;pic.tabIndex=0;pic.role='button';pic.onkeydown=e=>{if(e.key==='Enter')btn.click()};const p=catalogById(btn.dataset.exploreDetail);if(hasMapPin(p))el.querySelector('.p-actions').insertAdjacentHTML('beforeend','<button class="btn xs mapMini" aria-label="Bản đồ '+esc(p.name)+'" data-explore-map="'+esc(p.id)+'">'+icon('map')+'</button>')})};
+renderExplore=function(){originalDiscover();document.querySelectorAll('#exploreGrid .place-card').forEach(el=>{let pic=el.querySelector('img');let btn=el.querySelector('[data-explore-detail]');if(!btn||!pic)return;pic.tabIndex=0;pic.role='button';pic.onkeydown=e=>{if(e.key==='Enter')btn.click()};const p=catalogById(btn.dataset.exploreDetail);if(hasMapPin(p))el.querySelector('.p-actions').insertAdjacentHTML('beforeend','<button class="btn xs mapMini" aria-label="Bản đồ '+esc(p.name)+'" data-explore-map="'+esc(p.id)+'">'+icon('map')+'</button>')})};
 const oldExpense=editExpense;
 editExpense=function(id='',pref={}){
  oldExpense(id,pref);
@@ -4908,7 +5148,7 @@ renderBudget=function(){oldBudget6();const chart=$('expenseChart'),actual=DAYS.m
  $('chartSummary').textContent=spent||plan.some(Boolean)?'Chạm vào cột để xem từng ngày.':'Chưa có chi phí. Chạm một ngày để xem sổ chi.';
 };
 const oldShow=renderExplore;
-renderExplore=function(){oldShow();const rows=filteredCatalog();document.querySelectorAll('.place-card .place-photo-wrap img').forEach((img,i)=>{const p=rows[i];if(p)img.onclick=()=>catalogDetails(p.id)});};
+renderExplore=function(){oldShow();document.querySelectorAll('#exploreGrid .place-card .place-photo-wrap img').forEach(img=>{img.onclick=()=>img.closest('.place-card').querySelector('[data-explore-detail]').click()});};
 const savedOriginal=renderPlacePanel;
 renderPlacePanel=function(){savedOriginal();if(selectedPlace&&$('pinCard').hidden)selectedPlace=null};
 const labelToday=renderPlanner;
@@ -5232,8 +5472,91 @@ function mobileSchedule(days,action,real){
  ${schedulePhoto(chosen.photo)}<span class="dayHint">${say12('Chi tiết ngày','Day details','当天详情')}${icon('chev')}</span></button>
  ${blocks}</div>${chosen.universal?universalGuideButton():''}${nearbyDetails([chosen],'mobile-'+chosen.day.date)}`;
 }
+// Extra stops take place inside the parent visit, without scheduling overlapping activities.
+const mealIdeas={
+ 'layover-out':[['07:50','08:20','fuhe','Mì Fuhe · SZX'],['10:50','11:10','szmc','McDonald’s · SZX']],
+ 'bj17-taxiin':[['16:25','16:35','manner','Manner · trước khi gọi xe']],
+ 'bj17-oldtownnight':[['19:35','20:00','mian','Mì tương số 117'],['20:05','20:15','wenyu','Mơ chua Wenyu']],
+ 'bj17-houhaidinner':[['19:00','19:55','kaorouji','Khảo Nhục Quý','Ăn tối'],['20:00','20:15','chahou','CHAGEE · Hậu Hải']],
+ 'bj17-usride':[['08:20','08:35','peets','Peet’s · nếu đến sớm']],
+ 'bj17-uspm':[['14:30','14:45','hog','Hog’s Head · Butterbeer']],
+ 'bj17-usnight':[['19:35','20:25','wubei','Wubei · CityWalk']],
+ 'bj17-palace':[['12:00','12:40','jingyun','Cảnh Vận Môn']],
+ 'bj17-yandai':[['16:35','17:00','soloist','Soloist · số 39']],
+ 'bj17-wang':[['17:25','17:35','bspice','Baker & Spice · B1']],
+ 'layover-return':[['21:10','21:45','jade','Crystal Jade · SZX']]
+};
+const activityLabels={
+ 'Bay':['blue','Flight','航班'],'Nối chuyến':['blue','Transfer','转机'],'Di chuyển':['blue','Travel','出行'],
+ 'Nhận phòng':['blue','Check-in','入住'],'Trả phòng':['blue','Check-out','退房'],'Khách sạn':['blue','Hotel','酒店'],
+ 'Họp đối tác':['violet','Meeting','商务会议'],'Sự kiện':['violet','Event','活动'],'Vui chơi':['violet','Rides','游乐'],
+ 'Tham quan':['jade','Sightseeing','参观'],'Phố cổ':['jade','Old town','老街'],'Chợ đêm':['violet','Night market','夜市'],
+ 'Chợ mùa đông':['violet','Winter fair','冬季市集'],'Mua sắm':['violet','Shopping','购物'],'Dạo phố':['jade','Walk','散步'],
+ 'Ăn sáng':['amber','Breakfast','早餐'],'Ăn trưa':['amber','Lunch','午餐'],'Ăn tối':['amber','Dinner','晚餐'],
+ 'Ăn vặt':['amber','Snack','小吃'],'Cà phê':['brown','Coffee','咖啡'],'Trà sữa':['rose','Milk tea','奶茶'],
+ 'Nước uống':['rose','Drinks','饮品'],'Khác':['blue','Other','其他']
+};
+const tripTags={
+ beforemeeting:'Ăn sáng',beforepark:'Ăn sáng',beforepalace:'Ăn sáng',beforerobot:'Ăn sáng',
+ pw:'Họp đối tác',checkin:'Nhận phòng',checkout:'Trả phòng',breakfast:'Ăn sáng',
+ oldtownnight:'Phố cổ',pipealley:'Phố cổ',liuyinwalk:'Phố cổ',yandai:'Phố cổ',dashilanlights:'Phố cổ',
+ wang:'Chợ mùa đông',luohong:'Tham quan',robot4s:'Tham quan',usam:'Vui chơi',uspm:'Vui chơi',uslate:'Vui chơi',
+ lunchpek:'Ăn trưa',lunchpw:'Ăn trưa',uslunch:'Ăn trưa',robotlunch:'Ăn trưa',
+ houhaidinner:'Ăn tối',groupdinner:'Ăn tối',duckwang:'Ăn tối',usnight:'Ăn tối'
+};
+function stopTag(a){
+ if(a.flight)return 'Bay';
+ if(a.id.startsWith('layover-'))return 'Nối chuyến';
+ const key=recipe17(a)&&tripTags[a.id.slice(5)];
+ if(key)return key;
+ const place=catalogById(a.placeId);
+ if(place?.mealGroup)return place.mealGroup;
+ if(a.kind==='move')return 'Di chuyển';
+ const name=catalogSearchText(a.title);
+ if(/tra sua|chagee|milk tea|奶茶/.test(name))return 'Trà sữa';
+ if(place?.category==='cafe'||/ca phe|coffee|cafe|咖啡/.test(name))return 'Cà phê';
+ if(/cho dem|night market|夜市/.test(name))return 'Chợ đêm';
+ if(/nuoc uong|uong nuoc|sinh to|nuoc ep|tra chieu/.test(name))return 'Nước uống';
+ if(a.kind!=='food'&&/\bhop\b|meeting|会议/.test(name))return 'Họp đối tác';
+ if(/an vat|snack/.test(name))return 'Ăn vặt';
+ if(a.kind==='food'||place?.category==='food')return a.start<'10:45'?'Ăn sáng':a.start<'15:00'?'Ăn trưa':a.start<'17:00'?'Ăn vặt':'Ăn tối';
+ if(place?.category==='alley'||name.includes('pho co'))return 'Phố cổ';
+ return ({stay:'Khách sạn',event:'Sự kiện',shopping:'Mua sắm',visit:'Tham quan',other:'Khác'})[a.kind]||'Khác';
+}
+function tagChip(key){
+ const [tone,en,zh]=activityLabels[key];
+ return '<span data-fixed class="kindChip '+tone+'">'+esc(say12(key,en,zh))+'</span>';
+}
+function mealHints(a,periods){
+ const ideas=mealIdeas[a.id];
+ if(!ideas)return '';
+ const base=recipe17(a)?.a||FLIGHTS.find(f=>f.id===a.id);
+ if(!base||a.date!==base.date||(a.local||'')!==(base.local||'')||(a.placeId||'')!==(base.placeId||''))return '';
+ return ideas.map(([start,end,key,label,tag])=>{
+  const p=catalogById('meal-'+key)||catalogById(key);
+  if(!p||a.start>start||a.end<end||state.activities.some(x=>x.date===a.date&&x.placeId===p.id))return '';
+  const html='<button type="button" data-fixed class="mealHint" data-explore-detail="'+p.id+'">'+
+   '<span class="hintLine">'+tagChip(tag||p.mealGroup)+'<small>'+say12('Gợi ý','Idea','可选')+'</small></span>'+
+   '<time datetime="'+start+'">'+start+'–'+end+'</time><b>'+esc(say12(label,p.en||p.name,p.zh))+'</b></button>';
+  if(periods)periods[start<'12:00'?0:start<'18:00'?1:2].push({start,html});
+  return html;
+ }).join('');
+}
+
+
 const timetableNames={
- 'bj17-taxiin':['DiDi về khách sạn','DiDi to the hotel','打车去酒店'],
+ 'bj17-beforemeeting':['Bánh bao · sữa đậu','Buns · soy milk','包子 · 豆浆'],
+ 'bj17-beforepark':['Bánh mì mang đi','Packed breakfast','自备早餐'],
+ 'bj17-beforepalace':['Buffet khách sạn','Hotel breakfast','酒店自助早餐'],
+ 'bj17-beforerobot':['Jianbing · bánh trứng','Jianbing','煎饼'],
+ 'bj17-lunchpw':['Ăn gần chỗ họp','Lunch nearby','会场附近午餐'],
+ 'bj17-lunchpek':['Mua đồ mang đi','Takeaway lunch','外带午餐'],
+ 'bj17-breakfast':['Ăn sáng · xe tới Bắc Hải','Breakfast · ride to Beihai','早餐后到北海'],
+ 'bj17-afterduck':['Molly Tea · nếu kịp','Molly Tea · optional','茉莉奶白 · 可选'],
+ 'bj17-hotelback':['Về lấy hành lý','Collect luggage','回酒店取行李'],
+ 'bj17-usback':['DiDi về khách sạn','DiDi to hotel','打车回酒店'],
+
+ 'bj17-taxiin':['PEK · DiDi về khách sạn','DiDi to the hotel','打车去酒店'],
  'bj17-pw':['Perfect World','Perfect World','完美世界'],
  'bj17-mutianyuride':['DiDi đến Mộ Điền Dục','DiDi to Mutianyu','打车去慕田峪'],
  'bj17-mutianyuback':['DiDi về Hậu Hải','DiDi to Houhai','打车回后海'],
@@ -5252,7 +5575,7 @@ const timetableNames={
  'bj17-groupdinner':['Lẩu Dev Ăn · gợi ý','Dev’s hot pot · optional','大栅栏铜锅涮肉 · 可选'],
  'bj17-robot4s':['Robot Mall 4S','Robot Mall 4S','机器人4S店'],
  'bj17-robotride':['DiDi đến Diệc Trang','DiDi to E-Town','打车去亦庄'],
- 'bj17-robotlunch':['Ăn trưa ở Diệc Trang','Lunch in E-Town','亦庄午餐'],
+ 'bj17-robotlunch':['Bếp robot · Diệc Trang','Robot restaurant · E-Town','机器人焰究所'],
  'bj17-luohong':['La Hồng · tùy chọn','Luo Hong · optional','罗红摄影艺术馆 · 可选'],
  'bj17-duckwang':['Toàn Tụ Đức · Vương Phủ Tỉnh','Quanjude · Wangfujing','全聚德 · 王府井'],
  'bj17-pipealley':['Phố cổ Yên Đại Tà','Yandai Xiejie','烟袋斜街'],
@@ -5293,17 +5616,17 @@ function timetableStop(a,date){
  if(original&&a.kind==='move'&&!timetableNames[a.id])return null;
  if(a.id.startsWith('layover-'))return {name:airportNames.SZX[lang12],id:a.id,...times};
  const alias={'北京环球影城':'universal17','前门大街':'qianmen'};
- const placeId=a.placeId||(original?alias[a.local]||'':'');
+ const placeId=a.placeId||(original?(a.id==='bj17-robotlunch'?'meal-robot':alias[a.local]||''):'');
  const place=placeId&&PLACES.find(p=>p.id===placeId);
  const label=(original&&timetableNames[a.id])||timetablePlaceNames[placeId];
  if(label)return {name:label[lang12],id:a.id,placeId,...times};
  if(place)return {name:lang12===2?place.zh:lang12===1?(place.en||tr12(place.name)):place.name.split(' · ')[0],id:a.id,placeId,...times};
- return original?null:{name:a.title,id:a.id,...times};
+ return original&&a.kind!=='food'?null:{name:original?.title?.[lang12]||a.title,id:a.id,...times};
 }
 function tableActivityInfo(a){
  const recipe=recipe17(a);
  const note=recipe&&a.notes===recipe.notes[0]?recipe.notes[lang12]:a.notes;
- const source=recipe&&eveningStopInfo17[a.id]?.source;
+ const source=recipe&&(eveningStopInfo17[a.id]?.source||(a.id==='bj17-beforepalace'?'https://hotels.ctrip.com/hotels/81301293.html':''));
  return `<div class="sidenote" data-fixed><b>${esc(dayLabel(a.date))} · ${esc(timeRange(a))}</b>${note?'<p>'+esc(note)+'</p>':''}
  ${source?`<p><a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${say12('Thông tin điểm đến','Visitor info','景点介绍')}</a></p>`:''}
  <button class="link9" type="button" data-activity-id="${esc(a.id)}">${say12('Sửa hoạt động','Edit activity','编辑活动')}</button></div>`;
@@ -5331,15 +5654,17 @@ function timetableDay(day,items){
   if(!stop)continue;
   const initial=minutes(stop.start);
   const period=initial<12*60?0:initial<18*60?1:2;
-  stops[period].push(stop);
+  stops[period].push({...stop,tag:stopTag(a)});
+  mealHints(a,stops);
  }
  for(const period of stops)period.sort((a,b)=>a.start.localeCompare(b.start));
  return stops;
 }
-function scheduleStopButton({id,leg,name,placeId,airport,start,end,overnight,symbol},className){
+function scheduleStopButton({id,leg,name,placeId,airport,start,end,overnight,symbol,tag,html},className){
+ if(html)return html;
  const target=leg===undefined?`data-table-stop="${esc(id)}" data-table-place="${esc(placeId||'')}"`:`data-leg="${leg}" data-stop-airport="${airport}"`;
  const times=`<span class="stopTime"><time datetime="${start}">${start}</time>${end?`–<time datetime="${end}">${end}</time>${overnight?'⁺¹':''}`:''}</span>`;
- return `<button class="${className}" type="button" ${target}><span class="stopIcon">${icon(symbol)}</span><span class="stopCopy">${times}<span class="stopName">${esc(name)}</span></span><span class="stopArrow">${icon('chev')}</span></button>`;
+ return `<button class="${className}" type="button" ${target}><span class="stopIcon">${icon(symbol)}</span><span class="stopCopy">${times}<span class="stopName">${esc(name)}</span>${tagChip(tag)}</span><span class="stopArrow">${icon('chev')}</span></button>`;
 }
 function schedulePhoto(src){
  return `<img class="itineraryPhoto" src="${esc(src)}" alt="" loading="lazy" decoding="async">`;
@@ -5632,7 +5957,7 @@ const curated=[
  ['Mặt hồ mùa đông','冬日','shichahai',['shichahai','yinding','wanning','beihai','summer','jingshan','forest','temple','mutianyu']],
  ['Bắc Kinh mới','当代','sanlitun',['sanlitun','shougang','liangma','film','craft','art798','olympic','science','chaoyang','capital']],
  ['Phố cổ & ngõ nhỏ','胡同','hutong',['wudaoying','yangmei','gongmen','yandai','liuli','hutong','drum','gong','lama','shichahai','panjiayuan','qianmen']],
- ['Ăn gì ở Bắc Kinh?','京味','quanjude',CATALOG.filter(p=>p.category==='food').map(p=>p.id)],
+ ['Ăn gì ở Bắc Kinh?','京味','quanjude',CATALOG.filter(p=>p.access==='food').map(p=>p.id)],
  ['Sau khi lên đèn','夜色','qianmen',['qianmen','liangma','wangfujing','guijie','sanlitun','olympic','shichahai']]
 ]
 let stack9=-1
@@ -6189,7 +6514,7 @@ function goLink13(p,label='AMap'){
 }
 function onDeck13(next){
  const p=catalogById(next.placeId)
- const art=p?`<button class="onPhoto13" data-explore-detail="${p.id}"><img src="${PHOTOS[p.id].data}" alt="${esc(p.name)}"></button>`:''
+ const art=PHOTOS[p?.id]?`<button class="onPhoto13" data-explore-detail="${p.id}"><img src="${PHOTOS[p.id].data}" alt="${esc(p.name)}"></button>`:''
  const show=p?`<button class="sub9" data-large="${p.id}">Chữ lớn</button>`:''
  return `<section class="up13"><div class="upLine13">${art}<button class="upName13" data-activity-id="${esc(next.id)}"><small>${dayLabel(next.date)} · ${timeRange(next)}</small><b>${esc(recipe17(next)?.title[lang12]||next.title)}</b><span>${esc(next.local||p?.zh||next.address||'')}</span></button></div>
  <div class="upTools13">${p?goLink13(p):next.local?goLink13({zh:next.local}):''}${show}<button class="sub9" data-charge="${esc(next.id)}">Ghi chi</button><button class="solid9" data-toggle-done="${esc(next.id)}">Xong</button></div></section>`
@@ -6224,4 +6549,4 @@ window.addEventListener('popstate',event=>{
  if(!guide&&standaloneGuide(currentView))openView(event.state?.duKyView||'overview')
 })
 
-</script><script src="./cloud.js"></script><script defer src="./universal.js"></script><script defer src="./food-data.js"></script><script defer src="./food-guide.js"></script></body></html>
+</script><script src="./cloud.js"></script><script defer src="./universal.js"></script><script defer src="./food-data.js"></script><script defer src="./food-guide.js?v=meals-1"></script></body></html>

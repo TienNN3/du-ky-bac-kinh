@@ -1,8 +1,10 @@
 'use strict';
 
 {
-  const { restaurants } = beijingFoodData;
+  const restaurants = [...beijingFoodData.restaurants, ...mealStops];
+  const newIds = new Set(mealStops.map(row => row.id));
   const routes = {
+    ...mealAreas,
     qianmen: 'Thiên Đàn · Tiền Môn',
     palace: 'Cố Cung · Vương Phủ Tỉnh',
     houhai: 'Phủ Hòa Thân · Hậu Hải',
@@ -29,6 +31,8 @@
   const more = document.getElementById('foodMore');
   const reset = document.getElementById('foodReset');
   const onlyPhotos = document.getElementById('foodOnlyPhotos');
+  const onlyNew = document.getElementById('foodNew');
+  onlyNew.checked = new URLSearchParams(location.search).get('new') === '1';
   onlyPhotos.checked = new URLSearchParams(location.search).get('photos') === '1';
   const routePicker = document.getElementById('foodRoutes');
   const controls = {
@@ -91,9 +95,10 @@
     }
     const copy = element('div', 'food-card-copy');
     const meta = element('div', 'food-meta');
-    const location = row.route && row.route !== 'chaoyang' ? routes[row.route] : districts[row.district];
+    const location = newIds.has(row.id) ? mealAreas[row.route]
+      : row.route && row.route !== 'chaoyang' ? routes[row.route] : districts[row.district];
     const price = row.price ? '¥'.repeat(row.price) : 'Chưa rõ giá';
-    meta.append(element('span', '', [location, row.cuisine].filter(Boolean).join(' · ')), element('span', '', price));
+    meta.append(element('span', '', [location, newIds.has(row.id) ? row.group : row.cuisine].filter(Boolean).join(' · ')), element('span', '', price));
     const details = element('details', 'food-details');
     const place = element('p', 'food-place');
     if (row.zh) {
@@ -105,10 +110,11 @@
     const links = element('div', 'food-links');
     const query = row.zh || row.name + ' ' + row.address;
     const map = new URL('https://uri.amap.com/search');
-    map.search = new URLSearchParams({ keyword: query, city: '北京', view: 'map', callnative: '1' });
+    map.search = new URLSearchParams({ keyword: query, city: row.city || '北京', view: 'map', callnative: '1' });
     const sourceLabel = sourceLabels[new URL(row.source).hostname] || 'Nguồn thông tin';
     const award = row.award === 'bib' ? ' · Bib Gourmand' : row.award.includes('star') ? ' · ' + row.award.replace(/stars?/, 'sao') : '';
-    links.append(externalLink(row.mapUrl || map, 'Mở AMap ↗'), externalLink(row.source, sourceLabel + award + ' ↗'));
+    links.append(externalLink(row.mapUrl || map, 'Mở AMap ↗'));
+    if (row.source !== row.mapUrl) links.append(externalLink(row.source, sourceLabel + award + ' ↗'));
     if (row.video) links.append(externalLink(row.video, 'Xem đoạn Dev ăn lẩu ↗'));
     if (photo?.licenseUrl) {
       const credit = element('p', 'food-credit');
@@ -142,6 +148,7 @@
     const { search, dish, cuisine, price, sort } = controls;
     const keywords = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
     filtered = restaurants.filter(row =>
+      (!onlyNew.checked || newIds.has(row.id)) &&
       (!onlyPhotos.checked || row.photo) &&
       (!route || row.route === route) &&
       (!dish.value || row.group === dish.value) &&
@@ -151,7 +158,7 @@
     );
     if (sort.value === 'price') filtered.sort((a, b) => (a.price || 5) - (b.price || 5));
     if (sort.value === 'name') filtered.sort((a, b) => collator.compare(a.name, b.name));
-    reset.hidden = !(onlyPhotos.checked || route || dish.value || cuisine.value || price.value || keywords.length || sort.value !== 'recommended');
+    reset.hidden = !(onlyNew.checked || onlyPhotos.checked || route || dish.value || cuisine.value || price.value || keywords.length || sort.value !== 'recommended');
     results.textContent = filtered.length === restaurants.length
       ? restaurants.length + ' quán'
       : filtered.length + ' / ' + restaurants.length + ' quán';
@@ -167,11 +174,13 @@
     }
   }
 
-  function updatePhotoFilterUrl() {
+  function updateFilterUrl() {
     const url = new URL(location.href);
     if (!/^https?:$/.test(url.protocol) || url.searchParams.get('guide') !== 'food') return;
     if (onlyPhotos.checked) url.searchParams.set('photos', '1');
     else url.searchParams.delete('photos');
+    if (onlyNew.checked) url.searchParams.set('new', '1');
+    else url.searchParams.delete('new');
     history.replaceState(history.state, '', url);
   }
 
@@ -182,15 +191,16 @@
     update();
   });
   controls.search.addEventListener('input', update);
-  onlyPhotos.addEventListener('change', () => {
-    updatePhotoFilterUrl();
+  for (const toggle of [onlyPhotos, onlyNew]) toggle.addEventListener('change', () => {
+    updateFilterUrl();
     update();
   });
   for (const field of ['dish', 'cuisine', 'price', 'sort']) controls[field].addEventListener('change', update);
   reset.addEventListener('click', () => {
     route = '';
     onlyPhotos.checked = false;
-    updatePhotoFilterUrl();
+    onlyNew.checked = false;
+    updateFilterUrl();
     for (const [field, input] of Object.entries(controls)) input.value = field === 'sort' ? 'recommended' : '';
     update();
     controls.search.focus();
@@ -205,6 +215,7 @@
   });
   window.addEventListener('popstate', () => {
     if (document.body.dataset.screen !== 'food') return;
+    onlyNew.checked = new URLSearchParams(location.search).get('new') === '1';
     onlyPhotos.checked = new URLSearchParams(location.search).get('photos') === '1';
     update();
   });
