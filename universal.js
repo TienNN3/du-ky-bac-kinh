@@ -72,7 +72,7 @@
     {
       id: 'citywalk', label: 'CityWalk', title: 'CityWalk & cổng vào', image: 'citywalk',
       x: 13, y: 67, time: '08:00–08:15', stage: 'Trước giờ mở', tag: 'An ninh',
-      details: 'Đi DiDi từ khách sạn khoảng 06:45. Từ điểm trả xe, đi bộ đến an ninh CityWalk, chuẩn bị hộ chiếu và mở app xem hàng chờ, suất diễn.',
+      details: 'Đón DiDi lúc 06:45 gần quán ăn sáng hoặc khách sạn. Từ điểm trả xe, đi bộ đến an ninh CityWalk, chuẩn bị hộ chiếu và mở app xem hàng chờ, suất diễn.',
       next: 'Qua cổng, xem thời gian chờ Jurassic World Adventure trong app.'
     },
     {
