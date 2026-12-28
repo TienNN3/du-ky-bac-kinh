@@ -2744,9 +2744,9 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
 </details>
 <div id="shelves" aria-label="Bộ sưu tập địa điểm"></div><details class="card explore-route"><summary><b>Gợi ý theo khu vực</b><small>6 ngày</small></summary><p>Gợi ý riêng theo khu vực. Xem cả hai phương án trong Lịch trình.</p><button class="btn" data-act="sample">Xem lịch dự kiến</button><div class="route-grid">
 <div class="route-stop"><b>29/12 · Đến lúc 15:45</b><p>Nhận phòng, ăn tối nhẹ gần khách sạn. <button class="btn xs" data-explore-detail="sanlitun">Tam Lý Đồn</button></p></div>
-<div class="route-stop"><b>30/12 · Cố Cung &amp; Cảnh Sơn</b><p>Đi Cố Cung sau cuộc họp. Vào Ngọ Môn theo lối Đông Hoa Môn. Ghé Cảnh Sơn nếu ra sớm.</p></div>
+<div class="route-stop"><b>30/12 · Vạn Lý Trường Thành</b><p>Sau cuộc họp, đi xe đến Mộ Điền Dục nếu rời Bắc Kinh được khoảng 13:00. Đi cáp treo khứ hồi lên tháp 14.</p></div>
 <div class="route-stop"><b>31/12 · Universal</b><p>Đi DiDi đến Universal, xem Hogwarts và ăn tối ở CityWalk. Đã mua 2 vé ngày.</p></div>
-<div class="route-stop"><b>01/01 · Thiên Đàn &amp; phố cổ cùng nhóm</b><p>Sáng Thiên Đàn, chiều hẹn nhóm dạo Tây Hưng Long và Dương Mai Trúc. Tối có thể ăn lẩu Dev ở Đại Sách Lan.</p></div>
+<div class="route-stop"><b>01/01 · Cố Cung &amp; phố cổ cùng nhóm</b><p>Hẹn nhóm ở Thiên An Môn rồi vào Cố Cung qua Ngọ Môn lúc khoảng 10:00. Chiều dạo Tây Hưng Long và Dương Mai Trúc. Tối có thể ăn lẩu Dev ở Đại Sách Lan.</p></div>
 <div class="route-stop"><b>02/01 · Robot Mall &amp; vịt quay</b><p>Sáng Robot Mall Diệc Trang cùng nhóm. Chiều La Hồng nếu đi cùng nhóm hoặc về trung tâm sớm. Tối Toàn Tụ Đức Vương Phủ Tỉnh.</p></div>
 <div class="route-stop"><b>03/01 · Phủ Cung Vương</b><p>08:30 thăm phủ và hoa viên, 10:00 về lấy hành lý. Chiều bay từ PEK T3 lúc 16:00.</p></div>
 </div><p class="muted" style="margin:9px 0 0">80 điểm là danh sách lựa chọn, không phải lịch bắt buộc đi hết. Ưu tiên khoảng 2–3 hoạt động mỗi ngày, dành thời gian di chuyển, nghỉ và xếp hàng.</p></details>
@@ -3420,19 +3420,55 @@ const groupSlots17=[
    '全聚德王府井店地址为帅府园胡同9号。请核对订桌时间，晚餐后回酒店收拾次日航班行李。'],'pending')
 ];
 draft17.splice(0,draft17.length,...beforeGroupPlan17.filter(slot=>!revisedGroupIds17.has(slot.a.id)),...groupSlots17);
+const beforeWallPlan17=[...draft17];
+const revisedWallIds17=new Set(['palace','jingshan','houhaidinner','carout','wall','xiannong','lunchwall'].map(id=>'bj17-'+id));
+const wallPlanSlots17=[
+ makeSlot17(1,'mutianyuride','13:00-14:40','move','慕田峪长城P1停车场',
+  ['DiDi đến Mộ Điền Dục','DiDi to Mutianyu','打车去慕田峪'],
+  ['Sau cuộc họp, ăn trưa nhanh và nhắm lên xe khoảng 13:00. Tìm 慕田峪长城 P1 停车场. Đặt xe khứ hồi hoặc hẹn điểm đón và giờ về từ trước. Nếu không rời được trước 13:30 hoặc ETA tới P1 sau 15:15, chọn Ung Hòa Cung nếu còn giờ vào.',
+   'Eat a quick lunch after the meeting and aim to leave around 13:00. Set DiDi to Mutianyu Great Wall Parking Lot P1. Arrange a round trip or return pickup. If departure slips past 13:30 or arrival past 15:15, consider Lama Temple if still open.',
+   '会后简餐，争取13:00出发，导航慕田峪长城P1停车场。提前约好返程。如13:30后才能出发或预计15:15后抵达，改去仍可入场的雍和宫。']),
+ makeSlot17(1,'mutianyuvisit','14:40-16:40','visit','mutianyu',
+  ['Vạn Lý Trường Thành · Mộ Điền Dục','Great Wall · Mutianyu','慕田峪长城'],
+  ['Từ P1 đi xe trung chuyển, vào cổng Bắc rồi lên cáp treo kín tới tháp 14. Dạo ngắn quanh tháp 14, thêm tháp 15 nếu còn giờ và đường khô. Nhắm xuống cáp khoảng 16:30. Giờ mùa đông 08:00–17:30; quầy vé đóng 16:30, ngừng soát vé 17:00. Hỏi chuyến cáp xuống và xe trung chuyển cuối. Mang hộ chiếu.',
+   'Take the shuttle from P1 and use the north gate for the enclosed cable car to Tower 14. Walk to Tower 15 only if time and ground conditions allow. Aim to descend around 16:30. Winter hours 08:00–17:30, ticket counter closes 16:30 and last check-in is 17:00. Confirm the final downhill cable car and shuttle.',
+   '从P1乘摆渡车，在北检票口进景区，坐封闭式缆车到14号敌楼。时间和路况允许再到15号敌楼，计划16:30左右下山。淡季08:00–17:30，16:30停售，17:00停止检票。请确认末班下山缆车和摆渡车，携带护照。'],'pending'),
+ makeSlot17(1,'mutianyuback','16:40-18:45','move','什刹海',
+  ['DiDi về Bắc Kinh','DiDi back to Beijing','打车回北京市区'],
+  ['Gặp xe tại điểm đón đã hẹn ở khu P1 sau khi xuống xe trung chuyển. Tính thời gian kẹt xe về trung tâm.',
+   'Meet the car at the agreed P1 pickup point after taking the shuttle down. Allow for traffic into central Beijing.',
+   '坐摆渡车回P1后，在约定地点上车。回市中心预留拥堵时间。']),
+ makeSlot17(1,'houhaidinner','19:00-20:15','food','shichahai',
+  ['Ăn tối và dạo Hậu Hải','Dinner and a walk around Houhai','后海晚餐与散步'],
+  ['Ăn gần hồ nếu về tới trung tâm đúng giờ. Nếu về muộn sau Mộ Điền Dục, ăn gần khách sạn rồi nghỉ.',
+   'Eat near the lake if you arrive back on time. If late after Mutianyu, eat near the hotel.',
+   '回城早可在后海附近用餐，回得晚在酒店附近吃饭。']),
+ makeSlot17(3,'groupgate','08:15-10:00','visit','tiananmen',
+  ['Thiên An Môn → Ngọ Môn · cùng nhóm','Tiananmen → Meridian Gate · with the group','天安门广场至午门 · 与团队同行'],
+  ['Rời khách sạn khoảng 08:15 và hẹn nhóm ở quảng trường khoảng 09:00–09:15. Đặt lượt riêng nếu vào quảng trường. Nếu chỉ có vé Cố Cung, có thể hẹn thẳng ở Ngọ Môn, tiếp cận từ Đông Hoa Môn.',
+   'Leave around 08:15 and meet the group at the square around 09:00–09:15. Reserve the square separately. If only visiting the palace, meet at Meridian Gate via Donghuamen.',
+   '约08:15从酒店出发，09:00–09:15在广场集合。进广场须另预约；仅游故宫可经东华门到午门集合。']),
+ makeSlot17(3,'palace','10:00-15:00','visit','forbidden',
+  ['Cố Cung · Tử Cấm Thành','Forbidden City · Palace Museum','故宫博物院'],
+  ['Đi cùng nhóm ngày 01/01. Nhắm vào Ngọ Môn lúc 10:00 với vé buổi sáng, theo trục Điện Thái Hòa và Ngự Hoa Viên rồi ra Thần Vũ Môn. Mang hộ chiếu gốc. Trang chính thức báo hết vé 01/01 khi kiểm tra 28/12; dùng vé đã có hoặc kiểm tra lượt trả lại. Giữ lịch hẹn nhóm chiều nếu chưa có vé.',
+   'Join the group on 1 January. Aim to enter Meridian Gate around 10:00 with a morning ticket and your original passport. Exit at Shenwu Gate. On 28 December the official site showed 1 January sold out; use your existing ticket or check for returned tickets. Keep the afternoon group meetup if you do not have admission.',
+   '1月1日与团队同行，持上午场票及护照原件，计划10:00从午门入场，经太和殿、御花园，从神武门出。12月28日查询该日显示售罄；请使用已有门票或留意退票，无票可保留下午团队集合。'],'pending')
+];
+draft17.splice(0,draft17.length,...beforeWallPlan17.filter(slot=>!revisedWallIds17.has(slot.a.id)),...wallPlanSlots17);
 draft17.sort((a,b)=>a.day-b.day||a.a.start.localeCompare(b.a.start));
-chapters17[1]=['Perfect World & Cố Cung','Perfect World & Forbidden City','完美世界与故宫','forbidden','Cố Cung buổi chiều · Cảnh Sơn nếu kịp','Afternoon palace visit · Jingshan if time','下午游故宫 · 有空逛景山'];
-chapters17[3]=['Thiên Đàn & phố cổ cùng nhóm','Temple of Heaven & old streets with the group','天坛与团队逛老城','temple','Thiên Đàn · Tây Hưng Long · Dương Mai Trúc','Temple of Heaven · West Xinglong · Yangmeizhu','天坛 · 西兴隆街 · 杨梅竹斜街'];
+chapters17[1]=['Perfect World & Vạn Lý Trường Thành','Perfect World & Great Wall','完美世界与慕田峪长城','mutianyu','Mộ Điền Dục buổi chiều · Cáp treo tháp 14','Afternoon at Mutianyu · Cable car to Tower 14','下午游慕田峪 · 缆车到14号敌楼'];
+chapters17[3]=['Cố Cung & phố cổ cùng nhóm','Forbidden City & old streets with the group','故宫与团队逛老城','forbidden','Thiên An Môn · Tử Cấm Thành · Dương Mai Trúc','Tiananmen · Forbidden City · Yangmeizhu','天安门广场 · 故宫 · 杨梅竹斜街'];
 chapters17[4]=['Robot Mall & vịt quay','Robot Mall & roast duck','机器人4S店与烤鸭','wangfujing','Diệc Trang · Vương Phủ Tỉnh','E-Town · Wangfujing','亦庄 · 王府井'];
 source17.palace='https://bookingticket.dpm.org.cn/';
+source17.mutianyu='https://www.mutianyugreatwall.com/cndetailcon3449';
 source17.robot='https://www.e-townrobot.com/index/robot4s';
-brief17[1]=['palace','Khi kiểm tra ngày 28/12, suất chiều 30/12 còn chọn được và 01/01 báo hết vé. Xác nhận lại lượt trống. Mùa đông ngừng vào cổng 15:30, đóng cửa 16:30.','On 28 December, the official site offered 30 December afternoon admission and showed 1 January sold out. Recheck availability. Winter last entry is 15:30 and closing is 16:30.','12月28日查询时，12月30日下午场可选，1月1日显示售罄。请再核对余票。淡季15:30停止入场，16:30闭馆。','palace','Vé Cố Cung chính thức','Official Palace Museum tickets','故宫官方购票'];
-brief17[3]=['wall','Buổi sáng đi Thiên Đàn, 15:30 gặp nhóm. Nếu đã có vé Cố Cung 01/01, ưu tiên đi đúng ngày trên vé.','See the Temple of Heaven in the morning and meet the group at 15:30. If you already have a palace ticket for 1 January, follow your reservation.','上午逛天坛，15:30与团队会合。若已有1月1日故宫门票，请按预约时间入场。','temple','Vé và cổng Thiên Đàn','Temple tickets and gates','天坛门票与入口'];
+brief17[1]=['mutianyuvisit','Chuyến chiều 30/12 khả thi nếu lên xe khoảng 13:00. Ưu tiên cáp treo khứ hồi lên tháp 14 và hẹn xe về trước.','The 30 December afternoon visit works if you leave around 13:00. Take the return cable car to Tower 14 and arrange pickup in advance.','争取13:00出发，乘往返缆车到14号敌楼，并提前约好返程。','mutianyu','Giờ mùa đông Mộ Điền Dục','Mutianyu winter hours','慕田峪淡季营业时间'];
+brief17[3]=['palace','Đi Cố Cung cùng nhóm ngày 01/01. Khi kiểm tra 28/12, trang chính thức báo hết vé ngày này. Kiểm tra vé nhóm đã đặt hoặc lượt trả lại.','Join the group at the Palace Museum on 1 January. The official site showed that date sold out on 28 December. Check the group’s reservations or returned tickets.','1月1日与团队同游故宫。12月28日官网显示当日售罄，请确认团队已有门票或留意退票。','palace','Vé Cố Cung chính thức','Official Palace Museum tickets','故宫官方购票'];
 brief17[4]=['robot4s','Xác nhận suất Robot Mall ngày 02/01 với nhóm qua WeChat 亦庄机器人. Lịch công bố thường mở lượt cuối tuần lúc 18:00 thứ Năm giờ Bắc Kinh. Tìm đúng tòa 47.','Confirm the 2 January Robot Mall session with the group via 亦庄机器人 on WeChat. Weekend sessions usually open Thursday at 18:00 Beijing time. The showroom is in Building 47.','通过“亦庄机器人”公众号与团队确认1月2日场次。周末场通常周四18:00开放预约，展厅在47号楼。','robot','Robot Mall chính thức','Official Robot Mall site','机器人4S店官网'];
 
 for(const {title} of draft17)if(!dict12[title[0]])dict12[title[0]]=title.slice(1)
 const KEY='beijing-travel-planner-v17';
-const defaults=()=>({groupPlan17:true,newYearPlan:true,itinerary17:true,didiRoute:true,researchedRoute:true,historyRoute:true,universalRoute:true,trip16:{...originalTrip16},away16:[],journals:{},schema:7,lastSaved:null,people:[{id:'tien',name:'Người 1'},{id:'my',name:'Người 2'}],budget:0,rate:3500,activities:[...FLIGHTS.map(x=>({cost:0,...x})),...draft17.map(t=>({...t.a}))],expenses:[],notes:'',sampleAdded:false,favorites:[]});
+const defaults=()=>({wallPlan17:true,groupPlan17:true,newYearPlan:true,itinerary17:true,didiRoute:true,researchedRoute:true,historyRoute:true,universalRoute:true,trip16:{...originalTrip16},away16:[],journals:{},schema:7,lastSaved:null,people:[{id:'tien',name:'Người 1'},{id:'my',name:'Người 2'}],budget:0,rate:3500,activities:[...FLIGHTS.map(x=>({cost:0,...x})),...draft17.map(t=>({...t.a}))],expenses:[],notes:'',sampleAdded:false,favorites:[]});
 let state=defaults(),storageOK=true;
 function validDate(d){return DAYS.some(x=>x.date===d)}
 function validHH(s){return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s)}
@@ -3446,7 +3482,7 @@ function sanitize(data){
  const trip16=readRange16(data);const activities=[...data.activities,...(data.away16||[])].filter(a=>a&&validISO16(a.date)&&validHH(a.start)&&validHH(a.end)&&a.start!==a.end).map(a=>({id:String(a.id||uid()),date:a.date,start:a.start,end:a.end,title:String(a.title||'Hoạt động').slice(0,160),kind:C[a.kind]?a.kind:'other',local:String(a.local||''),address:String(a.address||''),notes:String(a.notes||''),placeId:PLACES.some(p=>p.id===a.placeId)?a.placeId:undefined,lat:coord(a.lat,-85,85),lng:coord(a.lng,-180,180),cost:Math.max(0,Number.isFinite(+a.cost)?+a.cost:0),done:!!a.done,flight:!!a.flight,booking:['none','pending','booked','paid'].includes(a.booking)?a.booking:'none',bookingRef:String(a.bookingRef||'').slice(0,300),travelMode:String(a.travelMode||''),buffer:Math.max(0,Math.min(360,+a.buffer||0))}));
  const expenses=data.expenses.filter(e=>e&&validISO16(e.date)&&Number.isFinite(+e.amount)&&+e.amount>0&&ids.includes(e.paidBy)).map(e=>({id:String(e.id||uid()),date:e.date,title:String(e.title||'Chi phí').slice(0,160),kind:C[e.kind]?e.kind:'other',amount:+e.amount,currency:e.currency==='VND'?'VND':'CNY',rate:Number.isFinite(+e.rate)&&+e.rate>0?+e.rate:3500,paidBy:e.paidBy,split:Array.from(new Set((Array.isArray(e.split)?e.split:ids).filter(x=>ids.includes(x)))),activityId:typeof e.activityId==='string'?e.activityId:undefined,source:e.source==='palace'?'palace':undefined,note:String(e.note||''),weights:e.weights&&typeof e.weights==='object'?Object.fromEntries(ids.map(id=>[id,Math.max(0,Math.min(100000,+e.weights[id]||0))])):null })).filter(e=>e.split.length);
  if(new Set(activities.map(a=>a.id)).size!==activities.length||new Set(expenses.map(e=>e.id)).size!==expenses.length)throw Error('Có dữ liệu ID trùng.');
- return {...validateMedia(data),groupPlan17:data.groupPlan17===true,newYearPlan:data.newYearPlan===true,didiRoute:data.didiRoute===true,researchedRoute:data.researchedRoute===true,historyRoute:data.historyRoute===true,universalRoute:data.universalRoute===true,itinerary17:data.itinerary17===true,checked:Array.isArray(data.checked)?data.checked.filter(n=>Number.isInteger(n)&&n>=0&&n<8):[],journals:Object.fromEntries(notesDays16(data).map(d=>[d.date,String(data.journals?.[d.date]||'').slice(0,5000)])),schema:7,lastSaved:typeof data.lastSaved==='string'?data.lastSaved:null,people,budget:Number.isFinite(+data.budget)?Math.max(0,+data.budget):0,rate:Number.isFinite(+data.rate)&&+data.rate>0?+data.rate:3500,...partition16({activities},trip16),expenses,notes:String(data.notes||''),sampleAdded:!!data.sampleAdded,favorites:Array.from(new Set((Array.isArray(data.favorites)?data.favorites:[]).filter(id=>CATALOG.some(p=>p.id===id))))};
+ return {...validateMedia(data),wallPlan17:data.wallPlan17===true,groupPlan17:data.groupPlan17===true,newYearPlan:data.newYearPlan===true,didiRoute:data.didiRoute===true,researchedRoute:data.researchedRoute===true,historyRoute:data.historyRoute===true,universalRoute:data.universalRoute===true,itinerary17:data.itinerary17===true,checked:Array.isArray(data.checked)?data.checked.filter(n=>Number.isInteger(n)&&n>=0&&n<8):[],journals:Object.fromEntries(notesDays16(data).map(d=>[d.date,String(data.journals?.[d.date]||'').slice(0,5000)])),schema:7,lastSaved:typeof data.lastSaved==='string'?data.lastSaved:null,people,budget:Number.isFinite(+data.budget)?Math.max(0,+data.budget):0,rate:Number.isFinite(+data.rate)&&+data.rate>0?+data.rate:3500,...partition16({activities},trip16),expenses,notes:String(data.notes||''),sampleAdded:!!data.sampleAdded,favorites:Array.from(new Set((Array.isArray(data.favorites)?data.favorites:[]).filter(id=>CATALOG.some(p=>p.id===id))))};
 }
 
 let volatile=false,startupProblem='',toastTimer,warningTimer
@@ -3680,9 +3716,12 @@ function updateNewYearPlan(trip){
  return {...trip,...partition16({activities:updated},trip.trip16),newYearPlan:true};
 }
 function updateGroupPlan17(trip){
- if(trip.groupPlan17)return trip;
- if(!trip.itinerary17)return {...trip,groupPlan17:true};
- const templates=new Map(beforeGroupPlan17.filter(slot=>revisedGroupIds17.has(slot.a.id)).map(slot=>[slot.a.id,slot.a]));
+ if(trip.wallPlan17)return trip;
+ if(!trip.itinerary17)return {...trip,wallPlan17:true,groupPlan17:true};
+ const priorSlots=trip.groupPlan17?beforeWallPlan17:beforeGroupPlan17;
+ const revisedIds=trip.groupPlan17?revisedWallIds17:new Set([...revisedGroupIds17,...revisedWallIds17]);
+ const nextSlots=trip.groupPlan17?wallPlanSlots17:[...groupSlots17.filter(slot=>!revisedWallIds17.has(slot.a.id)),...wallPlanSlots17];
+ const templates=new Map(priorSlots.filter(slot=>revisedIds.has(slot.a.id)).map(slot=>[slot.a.id,slot.a]));
  const linked=new Set(trip.expenses.map(e=>e.activityId));
  const fields=['date','start','end','title','kind','booking','notes','placeId','local','address','lat','lng','buffer','travelMode'];
  const removed=new Map();
@@ -3693,8 +3732,8 @@ function updateGroupPlan17(trip){
   removed.set(item.id,item);
   return false;
  });
- const revised={...trip,activities,groupPlan17:true};
- for(const slot of groupSlots17){
+ const revised={...trip,activities,wallPlan17:true,groupPlan17:true};
+ for(const slot of nextSlots){
   if(slot.a.id==='bj17-palace'){
    if([...activities,...trip.away16].some(a=>a.kind==='visit'&&a.placeId==='forbidden'))continue;
    if(relevant17(revised,slot)!=='free'&&removed.has(slot.a.id)){
@@ -5224,7 +5263,7 @@ function activeChapter17(d){
  const k=bookedIndex16(d)
  if(k<0)return null
  if(k===6)return activitiesFor(d).some(a=>a.id==='flight-zh117')?chapters17[k]:null
- const anchors=[['tun','checkin'],['palace'],['usam','uspm'],['wall','yandai','groupdinner'],['robot4s','duckwang'],['olympic','topek']][k]
+ const anchors=[['tun','checkin'],['mutianyuvisit'],['usam','uspm'],['palace','groupgate','yandai'],['robot4s','duckwang'],['olympic','topek']][k]
  return state.activities.some(a=>a.date===d&&anchors.includes(a.id.slice(5))&&recipe17(a))?chapters17[k]:null
 }
 function relevant17(s,t){
