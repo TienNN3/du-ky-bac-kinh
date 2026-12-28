@@ -2500,8 +2500,8 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
  #days9 .ttScroll th i{display:block;margin-bottom:5px;width:15px;height:3px;background:#c59a3e;border-radius:3px}
  #days9 .ttScroll tr:nth-child(2) th i{background:#c4714e}
  #days9 .ttScroll tr:nth-child(3) th i{background:#7585ae}
- #days9 .ttScroll .ttEvent{min-height:29px;display:grid;align-items:baseline;grid-template-columns:5px minmax(0,1fr);gap:6px;padding:5px 3px;color:var(--blue16);font-size:13px;font-weight:560;line-height:1.32;overflow-wrap:anywhere}
- #days9 .ttScroll .ttEvent::before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor;align-self:start;margin-top:.55em;opacity:.55}
+ #days9 .ttScroll .ttEvent{min-height:42px;display:grid;gap:2px;padding:5px 5px;color:var(--blue16);font-size:13px;font-weight:560;line-height:1.32;overflow-wrap:anywhere}
+ #days9 .ttEvent+.ttEvent{margin-top:2px}
  #days9 .ttEmpty{display:block;color:var(--hint16);padding:4px 5px}
 }
 
@@ -2526,12 +2526,15 @@ html.night body.v13{--warm16:#412b2b;--stroke16:#344253;--rail16:#39495d;--hint1
  #days9 .msPeriod:nth-last-child(2) i{background:#c8734b}
  #days9 .msPeriod:last-child i{background:#7886b2}
  #days9 .msPeriod ul{margin:0;padding:0;list-style:none}
- #days9 .msStop{width:100%;min-height:40px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 3px;text-align:start;border:0;background:transparent;color:var(--blue16);font:inherit;font-size:14px;font-weight:590;line-height:1.35;overflow-wrap:anywhere}
+ #days9 .msStop{width:100%;min-height:44px;display:grid;grid-template-columns:75px minmax(0,1fr) 13px;align-items:center;gap:6px;padding:7px 3px;text-align:start;border:0;background:transparent;color:var(--blue16);font:inherit;font-size:14px;font-weight:590;line-height:1.35;overflow-wrap:anywhere}
  #days9 .msStop .icon{width:13px;height:13px;flex:none;color:var(--hint16)}
  #days9 .msStop:active{background:var(--wash16)}
  #days9 .msPeriod p{margin:10px 3px;color:var(--hint16);font-size:13px}
  #days9 :is(.msCard,.msPicker) button:focus-visible{outline:2px solid var(--blue16);outline-offset:-2px}
 }
+
+#days9 .stopTime{display:block;color:var(--hint16);font-size:11px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+#days9 .ttScroll .stopTime time{display:inline;color:inherit;font:inherit}
 
 .nearby17{min-width:0;margin:0;color:var(--ink16);border:1px solid var(--line11);border-radius:12px;background:var(--wash16)}
 .nearby17 summary{padding:11px 13px;cursor:pointer;font-size:14px;font-weight:670}
@@ -3482,11 +3485,44 @@ const walkPlanSlots17=[
 const beihaiMorning17=walkPlanSlots17.find(slot=>slot.a.id==='bj17-beihainorth').a;
 Object.assign(beihaiMorning17,{local:'北海公园北门',address:'Cổng Bắc · 地安门西大街'});
 draft17.splice(0,draft17.length,...beforeWalkPlan17.filter(slot=>!revisedWalkIds17.has(slot.a.id)),...walkPlanSlots17);
+const beforeEveningPlan17=[...draft17];
+const eveningPlanSlots17=[
+ makeSlot17(1,'pipealley','20:15-20:40','visit','yandai',
+  ['Phố cổ Yên Đại Tà · nếu còn sức','Yandai Xiejie · optional','烟袋斜街 · 可选'],
+  ['Sau bữa tối ở Hậu Hải, đi bộ qua cầu Ngân Đĩnh (银锭桥) rồi rẽ vào phố Yên Đại Tà (烟袋斜街). Dạo các mặt tiền cổ và ghé hàng còn mở, sau đó gọi DiDi ở đường lớn. Nếu về muộn từ Mộ Điền Dục, bỏ điểm này.',
+   'After dinner by Houhai, walk via Yinding Bridge into Yandai Xiejie. See the old storefronts, then call a DiDi from the main road. Skip the walk if delayed at Mutianyu.',
+   '后海晚饭后步行经银锭桥进入烟袋斜街，看看老店门面，再到大街打车。慕田峪返程晚可跳过。']),
+ makeSlot17(3,'dashilanlights','18:00-18:25','visit','大栅栏商业街',
+  ['Đại Sách Lan · dạo phố đèn','Dashilan · festive lantern walk','大栅栏 · 看节日花灯'],
+  ['Từ Dương Mai Trúc đi bộ sang Đại Sách Lan xem đèn dịp Tết Dương lịch. Nếu cả nhóm ăn lẩu Dev Ăn, đi tiếp về phía tây tới số 36 Đại Sách Lan Tây. Nếu ăn ở nơi khác hoặc nhóm hẹn sớm, rút ngắn đoạn dạo.',
+   'Walk from Yangmeizhu to Dashilan for the New Year lanterns. For Dev’s hot pot, continue west to 36 Dashilan West Street. Shorten the stroll if dinner is elsewhere or the group meets earlier.',
+   '从杨梅竹斜街步行到大栅栏看元旦花灯。如果吃大栅栏铜锅涮肉，继续向西到大栅栏西街36号。若团队改在别处或提前聚餐，可缩短散步。']),
+ makeSlot17(4,'wang','17:20-18:00','shopping','wangfujing',
+  ['Chợ mùa đông WF Central','Sweet Winter Fair · WF Central','王府中環 · 甜冬好市'],
+  ['Ghé Sweet Winter Fair (甜冬好市) ở The Bridge tầng 3, WF Central, số 269 Vương Phủ Tỉnh. Ban tổ chức công bố mở 11:00–21:00 từ 31/12 đến 03/01, vào chợ miễn phí. Dạo các quầy đồ ngọt và quà, rồi đi bộ sang Toàn Tụ Đức ở ngõ Soái Phủ Viên. Nếu đến sát 18:00, ăn trước rồi quay lại nếu còn đủ giờ trước 21:00.',
+   'Visit the free Sweet Winter Fair on The Bridge, Level 3 of WF Central, 269 Wangfujing Street. The organiser lists 11:00–21:00 from 31 December to 3 January. Browse desserts and gifts, then walk to Quanjude on Shuaifuyuan Hutong. If late, visit after dinner if there is time before 21:00.',
+   '甜冬好市在王府井大街269号王府中環三层看楼，12月31日至1月3日11:00–21:00免费入场。逛甜品和礼品摊，再步行到帅府园胡同的全聚德。若抵达较晚，可先吃饭，21:00前有时间再逛。']),
+ makeSlot17(5,'liuyinwalk','08:15-08:30','visit','柳荫街',
+  ['Phố cổ Liễu Âm · đi ngang','Liuyin Street · walk through','柳荫街 · 顺路走走'],
+  ['Từ cổng Bắc Bắc Hải đi sang Phủ Hòa Thân. Nếu đến sớm, dạo một đoạn phố Liễu Âm sát phủ và ngắm cổng nhà cũ Quách Mạt Nhược từ phố Tiền Hải Tây. Đi thẳng vào phủ nếu sát 08:30, giữ giờ rời phủ lúc 10:00.',
+   'Walk from Beihai North Gate toward Prince Gong’s Mansion. If early, see nearby Liuyin Street and the gate of Guo Moruo’s former residence from West Qianhai Street. Go straight to the mansion if it is nearly 08:30 and keep the 10:00 departure.',
+   '从北海北门步行前往恭王府。时间充裕时顺路看看柳荫街，从前海西街看郭沫若故居外观。临近08:30直接入府，10:00按时离开。'])
+];
+const eveningStopInfo17={
+ 'bj17-pipealley':{source:'https://english.beijing.gov.cn/livinginbeijing/diningandshopping/202006/t20200616_1925733.html'},
+ 'bj17-dashilanlights':{source:'https://www.bjnews.com.cn/detail/1798362873129452.html',photo:'护国观音寺'},
+ 'bj17-wang':{source:'https://weibo.com/2/detail/5377575121325203'},
+ 'bj17-liuyinwalk':{source:'https://english.beijing.gov.cn/travellinginbeijing/hotroutes/202406/t20240627_3730281.html',photo:'郭沫若故居',caption:['Cổng nhà cũ Quách Mạt Nhược gần phố Liễu Âm','Guo Moruo’s former residence near Liuyin Street','柳荫街附近的郭沫若故居外观']}
+};
+const winterFair17=eveningPlanSlots17.find(slot=>slot.a.id==='bj17-wang').a;
+Object.assign(winterFair17,{local:'王府中環',address:'The Bridge · tầng 3, 王府井大街269号'});
+const revisedEveningIds17=new Set(['bj17-wang']);
+draft17.splice(0,draft17.length,...beforeEveningPlan17.filter(slot=>!revisedEveningIds17.has(slot.a.id)),...eveningPlanSlots17);
 draft17.sort((a,b)=>a.day-b.day||a.a.start.localeCompare(b.a.start));
 chapters17[0]=['Đến Bắc Kinh & dạo phố cổ','Arrive in Beijing & walk the old city','抵达北京与夜逛老城','hutong','Nam La Cổ Hạng · Lầu Trống','Nanluoguxiang · Drum Tower','南锣鼓巷 · 鼓楼'];
 chapters17[1]=['Perfect World & Vạn Lý Trường Thành','Perfect World & Great Wall','完美世界与慕田峪长城','mutianyu','Mộ Điền Dục buổi chiều · Cáp treo tháp 14','Afternoon at Mutianyu · Cable car to Tower 14','下午游慕田峪 · 缆车到14号敌楼'];
 chapters17[3]=['Cố Cung & phố cổ cùng nhóm','Forbidden City & old streets with the group','故宫与团队逛老城','forbidden','Thiên An Môn · Tử Cấm Thành · Dương Mai Trúc','Tiananmen · Forbidden City · Yangmeizhu','天安门广场 · 故宫 · 杨梅竹斜街'];
-chapters17[4]=['Robot Mall & vịt quay','Robot Mall & roast duck','机器人4S店与烤鸭','wangfujing','Diệc Trang · Vương Phủ Tỉnh','E-Town · Wangfujing','亦庄 · 王府井'];
+chapters17[4]=['Robot Mall, chợ mùa đông & vịt quay','Robot Mall, winter fair & roast duck','机器人4S店、冬日市集与烤鸭','wangfujing','Diệc Trang · WF Central · Toàn Tụ Đức','E-Town · WF Central · Quanjude','亦庄 · 王府中環 · 全聚德'];
 chapters17[5]=['Bắc Hải, Phủ Hòa Thân & chuyến về','Beihai, Prince Gong’s Mansion & departure','北海、恭王府与返程','gong','Bờ bắc Bắc Hải · Phủ Hòa Thân · PEK 16:00','Beihai north shore · Prince Gong’s Mansion · PEK 16:00','北海北岸 · 恭王府 · 16:00首都机场起飞'];
 source17.nightlanterns='https://english.beijing.gov.cn/travellinginbeijing/events/202612/t20261218_5001443.html';
 source17.palace='https://bookingticket.dpm.org.cn/';
@@ -3499,7 +3535,7 @@ brief17[4]=['robot4s','Xác nhận suất Robot Mall ngày 02/01 với nhóm qua
 
 for(const {title} of draft17)if(!dict12[title[0]])dict12[title[0]]=title.slice(1)
 const KEY='beijing-travel-planner-v17';
-const defaults=()=>({walkPlan17:true,wallPlan17:true,groupPlan17:true,newYearPlan:true,itinerary17:true,didiRoute:true,researchedRoute:true,historyRoute:true,universalRoute:true,trip16:{...originalTrip16},away16:[],journals:{},schema:7,lastSaved:null,people:[{id:'tien',name:'Người 1'},{id:'my',name:'Người 2'}],budget:0,rate:3500,activities:[...FLIGHTS.map(x=>({cost:0,...x})),...draft17.map(t=>({...t.a}))],expenses:[],notes:'',sampleAdded:false,favorites:[]});
+const defaults=()=>({eveningPlan17:true,walkPlan17:true,wallPlan17:true,groupPlan17:true,newYearPlan:true,itinerary17:true,didiRoute:true,researchedRoute:true,historyRoute:true,universalRoute:true,trip16:{...originalTrip16},away16:[],journals:{},schema:7,lastSaved:null,people:[{id:'tien',name:'Người 1'},{id:'my',name:'Người 2'}],budget:0,rate:3500,activities:[...FLIGHTS.map(x=>({cost:0,...x})),...draft17.map(t=>({...t.a}))],expenses:[],notes:'',sampleAdded:false,favorites:[]});
 let state=defaults(),storageOK=true;
 function validDate(d){return DAYS.some(x=>x.date===d)}
 function validHH(s){return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s)}
@@ -3513,7 +3549,7 @@ function sanitize(data){
  const trip16=readRange16(data);const activities=[...data.activities,...(data.away16||[])].filter(a=>a&&validISO16(a.date)&&validHH(a.start)&&validHH(a.end)&&a.start!==a.end).map(a=>({id:String(a.id||uid()),date:a.date,start:a.start,end:a.end,title:String(a.title||'Hoạt động').slice(0,160),kind:C[a.kind]?a.kind:'other',local:String(a.local||''),address:String(a.address||''),notes:String(a.notes||''),placeId:PLACES.some(p=>p.id===a.placeId)?a.placeId:undefined,lat:coord(a.lat,-85,85),lng:coord(a.lng,-180,180),cost:Math.max(0,Number.isFinite(+a.cost)?+a.cost:0),done:!!a.done,flight:!!a.flight,booking:['none','pending','booked','paid'].includes(a.booking)?a.booking:'none',bookingRef:String(a.bookingRef||'').slice(0,300),travelMode:String(a.travelMode||''),buffer:Math.max(0,Math.min(360,+a.buffer||0))}));
  const expenses=data.expenses.filter(e=>e&&validISO16(e.date)&&Number.isFinite(+e.amount)&&+e.amount>0&&ids.includes(e.paidBy)).map(e=>({id:String(e.id||uid()),date:e.date,title:String(e.title||'Chi phí').slice(0,160),kind:C[e.kind]?e.kind:'other',amount:+e.amount,currency:e.currency==='VND'?'VND':'CNY',rate:Number.isFinite(+e.rate)&&+e.rate>0?+e.rate:3500,paidBy:e.paidBy,split:Array.from(new Set((Array.isArray(e.split)?e.split:ids).filter(x=>ids.includes(x)))),activityId:typeof e.activityId==='string'?e.activityId:undefined,source:e.source==='palace'?'palace':undefined,note:String(e.note||''),weights:e.weights&&typeof e.weights==='object'?Object.fromEntries(ids.map(id=>[id,Math.max(0,Math.min(100000,+e.weights[id]||0))])):null })).filter(e=>e.split.length);
  if(new Set(activities.map(a=>a.id)).size!==activities.length||new Set(expenses.map(e=>e.id)).size!==expenses.length)throw Error('Có dữ liệu ID trùng.');
- return {...validateMedia(data),walkPlan17:data.walkPlan17===true,wallPlan17:data.wallPlan17===true,groupPlan17:data.groupPlan17===true,newYearPlan:data.newYearPlan===true,didiRoute:data.didiRoute===true,researchedRoute:data.researchedRoute===true,historyRoute:data.historyRoute===true,universalRoute:data.universalRoute===true,itinerary17:data.itinerary17===true,checked:Array.isArray(data.checked)?data.checked.filter(n=>Number.isInteger(n)&&n>=0&&n<8):[],journals:Object.fromEntries(notesDays16(data).map(d=>[d.date,String(data.journals?.[d.date]||'').slice(0,5000)])),schema:7,lastSaved:typeof data.lastSaved==='string'?data.lastSaved:null,people,budget:Number.isFinite(+data.budget)?Math.max(0,+data.budget):0,rate:Number.isFinite(+data.rate)&&+data.rate>0?+data.rate:3500,...partition16({activities},trip16),expenses,notes:String(data.notes||''),sampleAdded:!!data.sampleAdded,favorites:Array.from(new Set((Array.isArray(data.favorites)?data.favorites:[]).filter(id=>CATALOG.some(p=>p.id===id))))};
+ return {...validateMedia(data),eveningPlan17:data.eveningPlan17===true,walkPlan17:data.walkPlan17===true,wallPlan17:data.wallPlan17===true,groupPlan17:data.groupPlan17===true,newYearPlan:data.newYearPlan===true,didiRoute:data.didiRoute===true,researchedRoute:data.researchedRoute===true,historyRoute:data.historyRoute===true,universalRoute:data.universalRoute===true,itinerary17:data.itinerary17===true,checked:Array.isArray(data.checked)?data.checked.filter(n=>Number.isInteger(n)&&n>=0&&n<8):[],journals:Object.fromEntries(notesDays16(data).map(d=>[d.date,String(data.journals?.[d.date]||'').slice(0,5000)])),schema:7,lastSaved:typeof data.lastSaved==='string'?data.lastSaved:null,people,budget:Number.isFinite(+data.budget)?Math.max(0,+data.budget):0,rate:Number.isFinite(+data.rate)&&+data.rate>0?+data.rate:3500,...partition16({activities},trip16),expenses,notes:String(data.notes||''),sampleAdded:!!data.sampleAdded,favorites:Array.from(new Set((Array.isArray(data.favorites)?data.favorites:[]).filter(id=>CATALOG.some(p=>p.id===id))))};
 }
 
 let volatile=false,startupProblem='',toastTimer,warningTimer
@@ -3747,21 +3783,23 @@ function updateNewYearPlan(trip){
  return {...trip,...partition16({activities:updated},trip.trip16),newYearPlan:true};
 }
 function updateGroupPlan17(trip){
- if(trip.walkPlan17)return trip;
- const revision={walkPlan17:true,wallPlan17:true,groupPlan17:true};
+ if(trip.eveningPlan17)return trip;
+ const revision={eveningPlan17:true,walkPlan17:true,wallPlan17:true,groupPlan17:true};
  if(!trip.itinerary17)return {...trip,...revision};
- const priorSlots=trip.wallPlan17?beforeWalkPlan17:trip.groupPlan17?beforeWallPlan17:beforeGroupPlan17;
- const revisedIds=new Set(revisedWalkIds17);
+ const priorSlots=trip.walkPlan17?beforeEveningPlan17:trip.wallPlan17?beforeWalkPlan17:trip.groupPlan17?beforeWallPlan17:beforeGroupPlan17;
+ const revisedIds=new Set(revisedEveningIds17);
  const nextSlots=[];
+ if(!trip.walkPlan17)revisedWalkIds17.forEach(id=>revisedIds.add(id));
  if(!trip.groupPlan17){
   revisedGroupIds17.forEach(id=>revisedIds.add(id));
-  nextSlots.push(...groupSlots17.filter(slot=>!revisedWallIds17.has(slot.a.id)&&!revisedWalkIds17.has(slot.a.id)));
+  nextSlots.push(...groupSlots17.filter(slot=>!revisedWallIds17.has(slot.a.id)&&!revisedWalkIds17.has(slot.a.id)&&!revisedEveningIds17.has(slot.a.id)));
  }
  if(!trip.wallPlan17){
   revisedWallIds17.forEach(id=>revisedIds.add(id));
   nextSlots.push(...wallPlanSlots17.filter(slot=>!revisedWalkIds17.has(slot.a.id)));
  }
- nextSlots.push(...walkPlanSlots17);
+ if(!trip.walkPlan17)nextSlots.push(...walkPlanSlots17);
+ nextSlots.push(...eveningPlanSlots17);
  const templates=new Map(priorSlots.filter(slot=>revisedIds.has(slot.a.id)).map(slot=>[slot.a.id,slot.a]));
  const linked=new Set(trip.expenses.map(e=>e.activityId));
  const fields=['date','start','end','title','kind','booking','notes','placeId','local','address','lat','lng','buffer','travelMode'];
@@ -3777,14 +3815,12 @@ function updateGroupPlan17(trip){
  for(const slot of nextSlots){
   if(slot.a.id==='bj17-oldtownnight'&&activities.some(a=>a.id==='bj17-tun'))continue;
   if(slot.a.id==='bj17-drumafterdark'&&!activities.some(a=>a.id==='bj17-oldtownnight'))continue;
+  if(slot.a.id==='bj17-liuyinwalk'&&!activities.some(a=>a.id==='bj17-olympic'&&a.date===slot.a.date))continue;
   if(slot.a.id==='bj17-palace'){
    if([...activities,...trip.away16].some(a=>a.kind==='visit'&&a.placeId==='forbidden'))continue;
-   if(relevant17(revised,slot)!=='free'&&removed.has(slot.a.id)){
-    activities.push(removed.get(slot.a.id));
-    continue;
-   }
   }
   if(relevant17(revised,slot)==='free')activities.push({...slot.a});
+  else if(removed.has(slot.a.id))activities.push(removed.get(slot.a.id));
  }
  return revised;
 }
@@ -4463,7 +4499,8 @@ function catalogDetails(id,scheduledActivity){
  const ph=PHOTOS[id]
  const row=(k,v)=>`<div><small>${k}</small><b>${esc(v)}</b></div>`
  const planLink=scheduled?`<button class="planLink13" data-plan="${scheduled.date}">${icon('calendar')} Trong lịch · ${dayLabel(scheduled.date)} · ${scheduled.start} ${icon('chev')}</button>`:''
- modal(p.name,`<section class="detail13">
+ const scheduledTitle=scheduledActivity&&eveningStopInfo17[scheduledActivity.id]&&recipe17(scheduledActivity)?.title[lang12];
+ modal(scheduledTitle||p.name,`<section class="detail13">
  <div class="focus13">${gallery13(id)}<button class="save13" data-save13="${id}" aria-label="${saved?'Bỏ lưu':'Lưu yêu thích'}" aria-pressed="${saved}">${icon('bookmark10')}</button></div>
  <div class="topline13"><span>${esc(catalogNames[p.category])}</span><span>${esc(p.area)}</span>${st?'<b>'+st+'</b>':''}</div>
  <h3><span lang="zh">${esc(destination)}</span></h3>
@@ -5107,7 +5144,7 @@ function mobileSchedule(days,action,real){
   return `<button type="button" data-mobile-day="${day.date}" aria-pressed="${day.date===chosen.day.date}" aria-label="${esc(longDate16(day))}" ${today?'aria-current="date"':''}><span>${esc(weekday)}</span><b>${esc(day.label.slice(0,2))}</b></button>`;
  }).join('');
  const blocks=schedulePeriods().map((label,i)=>{
-  const lines=[...chosen.stops[i].values()].map(stop=>`<li>${scheduleStopButton(stop,'msStop')}</li>`).join('');
+  const lines=chosen.stops[i].map(stop=>`<li>${scheduleStopButton(stop,'msStop')}</li>`).join('');
   return `<section class="msPeriod"><h3><i aria-hidden="true"></i>${esc(label)}</h3>${lines?'<ul>'+lines+'</ul>':'<p aria-label="'+say12('Chưa xếp lịch','Unscheduled','暂无安排')+'">—</p>'}</section>`;
  }).join('');
  return `<div class="msPicker" data-fixed role="group" aria-label="${say12('Chọn ngày','Choose a day','选择日期')}">${rail}</div>
@@ -5116,7 +5153,15 @@ function mobileSchedule(days,action,real){
  ${blocks}</div>${chosen.universal?universalGuideButton():''}${nearbyDetails([chosen],'mobile-'+chosen.day.date)}`;
 }
 const timetableNames={
+ 'bj17-taxiin':['DiDi về khách sạn','DiDi to the hotel','打车去酒店'],
  'bj17-pw':['Perfect World','Perfect World','完美世界'],
+ 'bj17-mutianyuride':['DiDi đến Mộ Điền Dục','DiDi to Mutianyu','打车去慕田峪'],
+ 'bj17-mutianyuback':['DiDi về Hậu Hải','DiDi to Houhai','打车回后海'],
+ 'bj17-usride':['DiDi đến Universal','DiDi to Universal','打车去环球影城'],
+ 'bj17-usam':['Jurassic World · Transformers','Jurassic World · Transformers','侏罗纪世界 · 变形金刚'],
+ 'bj17-uslunch':['Mr. Ping’s Noodle House','Mr. Ping’s Noodle House','平先生面馆'],
+ 'bj17-uspm':['Harry Potter · Minion Land','Harry Potter · Minion Land','哈利·波特 · 小黄人乐园'],
+ 'bj17-uslate':['Hogwarts · Hollywood','Hogwarts · Hollywood','霍格沃茨 · 好莱坞'],
  'bj17-drumafterdark':['Lầu Trống & Lầu Chuông','Drum & Bell Towers','钟鼓楼'],
  'bj17-beihainorth':['Công viên Bắc Hải · cổng Bắc','Beihai Park · North Gate','北海公园北门'],
  'bj17-checkin':['PALACE HOTELS','PALACE HOTELS','朗丽兹酒店'],
@@ -5126,9 +5171,14 @@ const timetableNames={
  'bj17-yandai':['Tây Hưng Long · Dương Mai Trúc','West Xinglong · Yangmeizhu','西兴隆街 · 杨梅竹斜街'],
  'bj17-groupdinner':['Lẩu Dev Ăn · gợi ý','Dev’s hot pot · optional','大栅栏铜锅涮肉 · 可选'],
  'bj17-robot4s':['Robot Mall 4S','Robot Mall 4S','机器人4S店'],
+ 'bj17-robotride':['DiDi đến Diệc Trang','DiDi to E-Town','打车去亦庄'],
  'bj17-robotlunch':['Ăn trưa ở Diệc Trang','Lunch in E-Town','亦庄午餐'],
  'bj17-luohong':['La Hồng · tùy chọn','Luo Hong · optional','罗红摄影艺术馆 · 可选'],
  'bj17-duckwang':['Toàn Tụ Đức · Vương Phủ Tỉnh','Quanjude · Wangfujing','全聚德 · 王府井'],
+ 'bj17-pipealley':['Phố cổ Yên Đại Tà','Yandai Xiejie','烟袋斜街'],
+ 'bj17-dashilanlights':['Đại Sách Lan · phố đèn','Dashilan lanterns','大栅栏花灯'],
+ 'bj17-wang':['Chợ mùa đông WF Central','Sweet Winter Fair','甜冬好市'],
+ 'bj17-liuyinwalk':['Phố cổ Liễu Âm','Liuyin Street','柳荫街'],
  'bj17-roast':['Cung yến Beijing Gongyan','Beijing Gongyan','北京宫宴'],
  'bj17-night':['Tiền Môn','Qianmen','前门'],
  'bj17-topek':['Sân bay Bắc Kinh T3','Beijing Airport T3','首都机场T3']
@@ -5147,28 +5197,34 @@ const airportNames={
  PEK:['Sân bay Bắc Kinh T3','Beijing Airport T3','首都机场T3']
 };
 function timetableStop(a,date){
+ const nextDay=a.date!==date;
+ const times={start:nextDay?'00:00':a.start,end:a.end,overnight:!nextDay&&minutes(a.end)<minutes(a.start)};
  if(a.flight){
   const leg=legs.findIndex(l=>l.a.id===a.id);
-  if(leg<0)return {name:a.title,id:a.id};
+  if(leg<0)return {name:a.title,id:a.id,...times};
   const flight=legs[leg];
-  const code=a.date!==date||flight.to==='PEK'?flight.to:flight.from;
-  return {name:airportNames[code][lang12],leg,airport:code};
+  const arrival=nextDay||flight.to==='PEK';
+  const code=arrival?flight.to:flight.from;
+  const time=(arrival?flight.arr:flight.out).time;
+  return {name:airportNames[code][lang12],leg,airport:code,start:time};
  }
  const original=recipe17(a);
- if(original&&a.kind==='move'&&a.placeId!=='pek')return null;
- if(a.id.startsWith('layover-'))return {name:airportNames.SZX[lang12],id:a.id};
+ if(original&&a.kind==='move'&&!timetableNames[a.id])return null;
+ if(a.id.startsWith('layover-'))return {name:airportNames.SZX[lang12],id:a.id,...times};
  const alias={'北京环球影城':'universal17','前门大街':'qianmen'};
  const placeId=a.placeId||(original?alias[a.local]||'':'');
  const place=placeId&&PLACES.find(p=>p.id===placeId);
  const label=(original&&timetableNames[a.id])||timetablePlaceNames[placeId];
- if(label)return {name:label[lang12],id:a.id,placeId};
- if(place)return {name:lang12===2?place.zh:lang12===1?(place.en||tr12(place.name)):place.name.split(' · ')[0],id:a.id,placeId};
- return original?null:{name:a.title,id:a.id};
+ if(label)return {name:label[lang12],id:a.id,placeId,...times};
+ if(place)return {name:lang12===2?place.zh:lang12===1?(place.en||tr12(place.name)):place.name.split(' · ')[0],id:a.id,placeId,...times};
+ return original?null:{name:a.title,id:a.id,...times};
 }
 function tableActivityInfo(a){
  const recipe=recipe17(a);
  const note=recipe&&a.notes===recipe.notes[0]?recipe.notes[lang12]:a.notes;
+ const source=recipe&&eveningStopInfo17[a.id]?.source;
  return `<div class="sidenote" data-fixed><b>${esc(dayLabel(a.date))} · ${esc(timeRange(a))}</b>${note?'<p>'+esc(note)+'</p>':''}
+ ${source?`<p><a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${say12('Thông tin điểm đến','Visitor info','景点介绍')}</a></p>`:''}
  <button class="link9" type="button" data-activity-id="${esc(a.id)}">${say12('Sửa hoạt động','Edit activity','编辑活动')}</button></div>`;
 }
 function openTimetableStop(id,placeId,name){
@@ -5181,25 +5237,28 @@ function openTimetableStop(id,placeId,name){
  const local=a.local||p?.zh||'',address=a.address||p?.address||'';
  const airport=a.id.startsWith('layover-')?'SZX':placeId==='pek'?'PEK':null;
  const location=airportDestinations[airport]||local||address;
- const photo=placeId==='citywalk17'?PHOTOS.universal17:null;
- modal(name,`<section data-fixed>${photo?`<img class="schedulePlacePhoto" src="${esc(photo.data)}" alt="${esc(name)}"><p class="origin13">${origin13(photo)}</p>`:''}${local?'<p class="addr9" lang="zh">'+esc(local)+'</p>':''}${address?'<p class="body9">'+esc(address)+'</p>':''}
+ const stopInfo=eveningStopInfo17[id];
+ const photo=placeId==='citywalk17'?PHOTOS.universal17:nearbyMedia17[stopInfo?.photo];
+ const caption=stopInfo?.caption?.[lang12]||photo?.caption?.[lang12];
+ modal(name,`<section data-fixed>${photo?`<img class="schedulePlacePhoto" src="${esc(photo.data||photo.file)}" alt="${esc(caption||name)}"><p class="origin13">${caption?esc(caption)+' · ':''}${origin13(photo)}</p>`:''}${local?'<p class="addr9" lang="zh">'+esc(local)+'</p>':''}${address?'<p class="body9">'+esc(address)+'</p>':''}
  ${tableActivityInfo(a)}${location?'<a class="sub9" href="'+esc(amapUrl({zh:location,city:airport==='SZX'?'深圳':'北京'}))+'" target="_blank" rel="noopener noreferrer">AMap</a>':''}</section>`);
 }
 function timetableDay(day,items){
- const stops=[new Map(),new Map(),new Map()];
+ const stops=[[],[],[]];
  for(const a of items){
   const stop=timetableStop(a,day.date);
   if(!stop)continue;
-  const initial=a.date===day.date?minutes(a.start):0;
-  const lateMeal=a.kind==='food'&&initial>=17*60&&minutes(a.end)>18*60;
-  const period=initial<12*60?0:initial>=18*60||lateMeal?2:1;
-  if(!stops[period].has(stop.name))stops[period].set(stop.name,stop);
+  const initial=minutes(stop.start);
+  const period=initial<12*60?0:initial<18*60?1:2;
+  stops[period].push(stop);
  }
+ for(const period of stops)period.sort((a,b)=>a.start.localeCompare(b.start));
  return stops;
 }
-function scheduleStopButton({id,leg,name,placeId,airport},className){
+function scheduleStopButton({id,leg,name,placeId,airport,start,end,overnight},className){
  const target=leg===undefined?`data-table-stop="${esc(id)}" data-table-place="${esc(placeId||'')}"`:`data-leg="${leg}" data-stop-airport="${airport}"`;
- return `<button class="${className}" type="button" ${target}>${esc(name)}${className==='msStop'?icon('chev'):''}</button>`;
+ const times=`<span class="stopTime"><time datetime="${start}">${start}</time>${end?`–<time datetime="${end}">${end}</time>${overnight?'⁺¹':''}`:''}</span>`;
+ return `<button class="${className}" type="button" ${target}>${times}<span class="stopName">${esc(name)}</span>${className==='msStop'?icon('chev'):''}</button>`;
 }
 function timetable(days,action){
  const name=say12('Lịch trình','Itinerary','行程');
@@ -5209,7 +5268,7 @@ function timetable(days,action){
  }).join('');
  const rows=schedulePeriods().map((label,i)=>{
   const cells=days.map(({stops})=>{
-   const events=[...stops[i].values()].map(stop=>scheduleStopButton(stop,'ttEvent')).join('');
+   const events=stops[i].map(stop=>scheduleStopButton(stop,'ttEvent')).join('');
    return '<td>'+(events||'<span class="ttEmpty" aria-label="'+say12('Chưa xếp lịch','Unscheduled','暂无安排')+'">—</span>')+'</td>';
   }).join('');
   return `<tr><th scope="row"><i aria-hidden="true"></i>${esc(label)}</th>${cells}</tr>`;
@@ -5443,7 +5502,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return
  const d=b.dataset
  if(d.go&&Object.prototype.hasOwnProperty.call(actions9,d.go))actions9[d.go]()
- else if(d.tableStop)openTimetableStop(d.tableStop,d.tablePlace,b.textContent)
+ else if(d.tableStop)openTimetableStop(d.tableStop,d.tablePlace,b.querySelector('.stopName').textContent)
  else if(d.leg!=null)flights(+d.leg,d.stopAirport)
  else if(d.order)orderSheet(d.order)
  else if(d.cover!=null){chooseCover11(+d.cover);closeModal()}
