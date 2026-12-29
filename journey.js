@@ -985,6 +985,7 @@ const Fund=(()=>{
   function sync(){
    const pooled=form.elements.payment.value==='fund';
    participants.hidden=participants.disabled=pooled;
+   mode.querySelector('small').classList.remove('inRed');
    mode.querySelector('small').textContent=pooled
     ?say12('Tính vào tổng chi của chuyến đi, không tính nợ.','Counts towards trip spending without creating debts.','计入旅行总开销，不计算个人欠款。')
     :say12('Chọn người đã ứng tiền và những người cùng chia.','Select who paid and who shares this expense.','选择付款人和分摊人。');
@@ -1002,22 +1003,144 @@ const Fund=(()=>{
  function title(e){
   return isFund(e)?say12('Quỹ chung','Shared fund','公款'):say12('Chia tiền','Split','分摊');
  }
+
+ // Monetary values in the fund are integer fen. Only deposits and the opening
+ // balance are stored here. The outflow always comes from the expense book.
+ const initialFen=509100;
+ function fundData(source={}){
+  const openingFen=source.openingFen===undefined?initialFen:source.openingFen;
+  const rows=source.deposits===undefined?[]:source.deposits;
+  if(!Number.isSafeInteger(openingFen)||openingFen<0||!Array.isArray(rows))throw Error('Số tiền đầu quỹ hoặc lịch sử nạp không hợp lệ.');
+  const seen=new Set();
+  let sum=openingFen;
+  const deposits=rows.map(r=>{
+   if(!r||typeof r.id!=='string'||!r.id||seen.has(r.id)||!validISO16(r.date)||
+      !Number.isSafeInteger(r.fen)||r.fen<=0||!Number.isSafeInteger(sum+r.fen))throw Error('Khoản nạp bị trùng hoặc không hợp lệ.');
+   seen.add(r.id);sum+=r.fen;
+   return {id:r.id,fen:r.fen,date:r.date,note:String(r.note||'').slice(0,160)};
+  });
+  return {openingFen,deposits};
+ }
+ function balance(){
+  const opening=state.openingFen;
+  const added=state.deposits.reduce((t,r)=>t+r.fen,0);
+  const spent=state.expenses.reduce((t,e)=>isFund(e)?t+expenseCents(e):t,0);
+  return {opening,added,spent,left:opening+added-spent};
+ }
+ const display=fen=>(fen<0?'−':'')+money(fen/100);
+ function parseFen(raw){
+  let s=raw.trim();
+  if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s))s=s.replace(/\./g,'');
+  else if(/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(s))s=s.replace(/,/g,'');
+  if(!/^\d{1,10}([.,]\d{1,2})?$/.test(s))return null;
+  const [whole,fraction='']=s.split(/[.,]/);
+  return Number(whole)*100+Number(fraction.padEnd(2,'0'));
+ }
+ function preview(form,amount,previous=0){
+  if(form.elements.payment.value!=='fund')return;
+  const v=say12,out=form.querySelector('.fundMode small');
+  const left=balance().left+previous-(Number.isFinite(amount)?amount:0);
+  out.classList.toggle('inRed',left<0);
+  out.textContent=(amount||previous?v('Quỹ sau khi lưu','Balance after saving','保存后余额'):v('Quỹ chung còn','Fund balance','公款余额'))+' '+display(left);
+ }
+ function depositHistory(){
+  const v=say12,{added}=balance();
+  const rows=state.deposits.slice().reverse().sort((a,b)=>b.date.localeCompare(a.date));
+  modal(v('Lịch sử nạp quỹ','Deposit history','充值记录'),`<section data-fixed class="potHistory">
+   <div class="potHistoryTotal"><span>${v('Tổng đã nạp','Total deposited','已充值')}</span><b>${display(added)}</b></div>
+   ${rows.length?rows.map(t=>`<button type="button" data-deposit="${esc(t.id)}"><span><b>${esc(t.note||v('Nạp quỹ','Deposit','充值'))}</b><small>${esc(t.date.split('-').reverse().join('/'))}</small></span><strong>+${display(t.fen)}</strong>${icon('edit')}</button>`).join(''):`<p>${v('Chưa nạp thêm tiền vào quỹ.','No deposits yet.','暂无充值。')}</p>`}
+   <button class="solid9 wide9" id="anotherDeposit">${icon('plus')}${v('Nạp thêm','Add funds','充值')}</button>
+  </section>`);
+  $('anotherDeposit').onclick=()=>editFunds();
+  $('dialogBody').querySelectorAll('[data-deposit]').forEach(b=>b.onclick=()=>editFunds(false,b.dataset.deposit));
+ }
+ function editFunds(opening=false,id=''){
+  const v=say12,old=state.deposits.find(r=>r.id===id);
+  if(id&&!old)return;
+  const initial=opening?state.openingFen:old?.fen;
+  const heading=opening?v('Sửa tiền đầu quỹ','Edit opening balance','修改期初金额'):old?v('Sửa khoản nạp','Edit deposit','修改充值'):v('Nạp thêm vào quỹ','Add funds','充值');
+  const action=opening||old?v('Lưu thay đổi','Save changes','保存修改'):v('Nạp quỹ','Add funds','确认充值');
+  modal(heading,`<form id="fundEntry" data-fixed>
+   <div class="jSync" role="status"></div>
+   <label for="fundValue">${opening?v('Tiền đầu quỹ','Opening balance','期初金额'):v('Số tiền nạp','Amount','金额')} · CNY</label>
+   <div class="potInput"><span>¥</span><input type="text" required id="fundValue" inputmode="decimal" maxlength="18" autocomplete="off" placeholder="0" value="${initial===undefined?'':initial/100}"></div>
+   ${opening?`<p>${v('Thay số tiền ban đầu, giữ nguyên mọi lần nạp và chi.','Keeps all deposits and expenses.','保留所有充值和支出。')}</p>`:
+    `<label for="fundDate">${v('Ngày nạp','Deposit date','充值日期')}</label><input type="date" class="field" id="fundDate" required value="${esc(old?.date||tripDateNow())}">
+     <label for="fundMemo">${v('Ghi chú (tuỳ chọn)','Note (optional)','备注（选填）')}</label><input type="text" id="fundMemo" class="field" maxlength="160" value="${esc(old?.note||'')}">`}
+   <div class="potProjection"><span>${v('Số dư sau khi lưu','Balance after saving','保存后余额')}</span><output id="fundPreview" for="fundValue" aria-live="polite"></output></div>
+   <div class="error" role="alert" id="depositError"></div>
+   <div class="formbar">${old?`<button type="button" id="removeDeposit" class="btn danger delete">${v('Xóa','Delete','删除')}</button>`:''}
+    <button type="button" class="btn" data-act="close">${v('Hủy','Cancel','取消')}</button><button type="submit" class="btn primary">${action}</button></div>
+  </form>`);
+  Journey.status();
+  const form=$('fundEntry'),input=$('fundValue'),error=$('depositError'),output=$('fundPreview');
+  function recalc(){
+   const fen=parseFen(input.value);
+   const left=balance().left-(initial||0)+(fen||0);
+   output.textContent=fen===null?'—':display(left);
+   output.classList.toggle('inRed',left<0);
+   error.textContent='';
+   return fen;
+  }
+  function commit(){
+   save();closeModal(true);refresh();
+   toast(v('Số dư quỹ','Fund balance','公款余额')+' '+display(balance().left));
+  }
+  input.oninput=recalc;
+  form.onsubmit=e=>{
+   e.preventDefault();if(!form.isConnected)return;
+   const fen=recalc();
+   if(fen===null||(!opening&&fen===0)){
+    error.textContent=opening?v('Nhập số tiền từ 0, tối đa hai chữ số thập phân.','Enter zero or more, up to two decimals.','请输入非负金额，最多两位小数。'):v('Nhập số tiền lớn hơn 0, tối đa hai chữ số thập phân.','Enter a positive amount, up to two decimals.','请输入正金额，最多两位小数。');
+    input.focus();return;
+   }
+   if(opening)state.openingFen=fen;
+   else{
+    const date=$('fundDate').value,note=$('fundMemo').value.trim();
+    if(!validISO16(date)){error.textContent=v('Kiểm tra ngày nạp.','Check the date.','请检查日期。');return}
+    if(!old&&state.deposits.some(r=>r.date===date&&r.fen===fen&&r.note===note)&&!confirm(v('Đã có lần nạp cùng ngày, số tiền và ghi chú. Vẫn nạp thêm?','An identical deposit exists. Add it again?','同日已有相同记录。继续充值？')))return;
+    const record={id:old?.id||uid(),fen,date,note};
+    if(old)state.deposits=state.deposits.map(r=>r.id===id?record:r);
+    else state.deposits.push(record);
+   }
+   commit();
+  };
+  if(old)$('removeDeposit').onclick=()=>{
+   if(!confirm(v('Xóa khoản nạp ','Delete deposit ','删除充值 ')+display(old.fen)+'?'))return;
+   state.deposits=state.deposits.filter(r=>r.id!==id);commit();
+  };
+  recalc();input.focus({preventScroll:true});input.select();
+ }
  function summary(){
-  const v=say12,all=totalCents(),pool=state.expenses.reduce((sum,e)=>sum+(isFund(e)?expenseCents(e):0),0);
-  const n=state.expenses.length,count=state.expenses.filter(isFund).length;
-  const label=k=>k+v(' khoản',k===1?' expense':' expenses',' 笔');
-  const part=(key,text,amount,count)=>`<button type="button" data-ledger="${key}"><span>${text} ${icon('chev')}</span><b>${money(amount/100)}</b><small>${label(count)}</small></button>`;
-  $('walletTotal').innerHTML=`<div class="fundSummary" data-fixed>
-    <div class="fundGrand"><small>${v('Tổng chi','Total spent','总开销')} · ${label(n)}</small><strong>${money(all/100)}</strong><span>≈ ${number(all/100*state.rate)} ₫</span></div>
-    <div class="fundParts">${part('fund',v('Quỹ chung','Shared fund','公款'),pool,count)}${part('split',v('Chia tiền','Split expenses','分摊'),all-pool,n-count)}</div>
-   </div><div class="tripTools16 walletTools16"><button type="button" data-act="settings" id="group16" data-fixed>${icon('edit')}${v('Nhóm · '+state.people.length+' người','Group · '+state.people.length,'同行 · '+state.people.length+'人')}</button>
-   <small>${v('Tỷ giá','Rate','汇率')} · 1 ¥ ≈ ${number(state.rate)} ₫</small></div>`;
+  const v=say12,{opening,added,spent,left}=balance(),all=totalCents(),split=all-spent;
+  const count=state.expenses.length;
+  const action=(attr,caption,fen,glyph)=>`<button type="button" ${attr}><span>${caption} ${icon(glyph)}</span><b>${display(fen)}</b></button>`;
+  $('walletTotal').innerHTML=`<div class="potHeader" data-fixed>
+   <div class="potLine"><div><span>${icon('wallet')}${v('Quỹ chung còn lại','Shared fund balance','公款余额')}</span>
+   <strong id="fundBalance" class="${left<0?'inRed':''}">${display(left)}</strong>
+   <small>${left<0?v('Quỹ đang âm · ','Overdrawn · ','余额不足 · '):''}≈ ${number(left/100*state.rate)} ₫</small></div>
+   <button id="fundAdd" type="button">${icon('plus')}${v('Nạp quỹ','Add funds','充值')}</button></div>
+   <div class="potStats">
+    ${action('id="fundOpening"',v('Đầu quỹ','Opening','期初'),opening,'edit')}
+    ${action('id="fundHistory"',v('Đã nạp','Deposits','已充值'),added,'chev')}
+    ${action('data-ledger="fund"',v('Chi từ quỹ','Fund spent','已支出'),spent,'chev')}
+   </div></div>
+   <div class="potExpenses" data-fixed>
+    ${action('data-ledger="all"',v('Tổng chi','All expenses','总开销')+' · '+count+v(' khoản',count===1?' item':' items',' 笔'),all,'chev')}
+    ${action('data-ledger="split"',v('Chia riêng','Split only','单独分摊'),split,'chev')}
+   </div>
+   <div class="tripTools16 walletTools16"><button type="button" data-act="settings" id="group16" data-fixed>${icon('edit')}${v('Nhóm · '+state.people.length+' người','Group · '+state.people.length,'同行 · '+state.people.length+'人')}</button>
+   <small data-fixed>${v('Tỷ giá','Rate','汇率')} · 1 ¥ ≈ ${number(state.rate)} ₫</small></div>`;
+  $('fundOpening').onclick=()=>editFunds(true);
+  $('fundAdd').onclick=()=>editFunds();
+  $('fundHistory').onclick=depositHistory;
   $('walletTotal').querySelectorAll('[data-ledger]').forEach(b=>b.onclick=()=>{
    $('expenseSearch').value='';$('expenseDayFilter').value='';
    filter=b.dataset.ledger;renderExpenses();
    $('fundLedger').scrollIntoView({block:'start',behavior:motionOK()?'smooth':'instant'});
   });
  }
+
  let filter='all';
  function book(){
   const v=say12,query=$('expenseSearch').value.toLowerCase().trim(),date=$('expenseDayFilter').value;
@@ -1048,7 +1171,7 @@ const Fund=(()=>{
   left.append(split,ledger);
   right.append($('walletHotel'),document.querySelector('#view-wallet .dashboard-grid'),document.querySelector('#view-wallet .lower-grid'));
  }
- return {fields,bind,isFund,allocation,summary,book,init};
+ return {fields,bind,isFund,allocation,summary,book,init,fundData,balance,preview};
 
 })();
 
