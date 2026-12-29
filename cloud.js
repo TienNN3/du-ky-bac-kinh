@@ -98,6 +98,8 @@
         await downloadPhotos(next);
         if (stamp !== state.lastSaved || albumLoading || dirty) return diverged(rev);
         if (!choice && !fromPanel && ($('modal').classList.contains('open') || document.activeElement?.matches('input,textarea,select'))) return;
+        // A separately linked wallet owns its records, even during a trip refresh.
+        window.walletSync?.protect(next);
         const serialized = JSON.stringify(next);
         localStorage.setItem(KEY,serialized);
         state = next; lastCommitted = serialized; undoSnapshot = null;

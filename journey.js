@@ -278,7 +278,10 @@ const Journey=(()=>{
  }
  function status(){
   const msg=!storageOK?v('Chưa lưu','Not saved','未保存'):$('cloudFoot')?.textContent||v('Chỉ trên máy này','This device only','仅本机');
-  for(const b of document.querySelectorAll('.jSync'))if(b.textContent!==msg)b.textContent=msg;
+  for(const b of document.querySelectorAll('.jSync')){
+   const label=storageOK&&window.walletSync?.active()&&b.closest('#addCash,#expenseForm,#fundEntry')?window.walletSync.status():msg;
+   if(b.textContent!==label)b.textContent=label;
+  }
   for(const b of document.querySelectorAll('.jOffline')){
    const label=offlineLabel();
    if(b.textContent!==label)b.textContent=label;

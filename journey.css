@@ -828,3 +828,24 @@ html.night .bj #view-planner .daySession.p2,html.night .bj #days9 .msPeriod[data
  .bj #walletTotal .potStats button span{font-size:11px}
  .bj #walletTotal .potStats button b{font-size:14px}
 }
+
+/* The wallet connection is distinct from the optional whole-trip backup. */
+.bj #walletPair{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0;margin:2px 0 10px;min-height:36px}
+.bj #walletConnection{color:var(--rd-sub);font-size:13px;display:flex;align-items:center;gap:7px;line-height:1.35;overflow-wrap:anywhere}
+.bj #walletConnection:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--rd-sub)}
+.bj #walletPair[data-status=ok] #walletConnection{color:var(--rd-pine)}
+.bj #walletPair[data-status=ok] #walletConnection:before{background:#14966e}
+.bj #walletPair[data-status=waiting] #walletConnection:before{background:#d69922}
+.bj #walletPair:is([data-status=error],[data-status=conflict]) #walletConnection:before{background:#c33d2d}
+.bj #walletManage{padding:8px 13px;min-height:38px;border:0;border-radius:10px;color:var(--rd-pine);background:var(--rd-mint);font-size:13px;font-weight:650;cursor:pointer;flex-shrink:0}
+.bj #walletPair:is([data-status=error],[data-status=conflict]) #walletManage{background:var(--rd-chip);color:var(--rd-deep)}
+.bj .pairSheet,.bj #walletJoin{display:grid;gap:11px;min-width:0}
+.bj .pairSheet p,.bj #walletJoin label{font-size:14px;line-height:1.5;color:var(--rd-ink);margin:0}
+.bj .pairSheet .pairNotice{font-size:13px;font-weight:600;padding:12px 14px;border-radius:12px;background:var(--rd-paper);color:var(--rd-ink)}
+.bj .pairSheet button{width:100%;min-height:45px;text-align:center;justify-content:center}
+.bj .pairSheet button:is(#useHere,#useThere){display:grid;text-align:left;justify-content:stretch;white-space:normal;gap:7px;overflow-wrap:anywhere}
+.bj .pairSheet button small{font-weight:450;color:var(--rd-sub);line-height:1.5}
+.bj #walletJoin label{font-weight:620}
+.bj #pairUrl{min-width:0;width:100%;font-size:16px}
+.bj .pairSheet [hidden]{display:none!important}
+@media(max-width:400px){.bj #walletConnection{font-size:12px}.bj #walletManage{padding-inline:10px;font-size:12px}}

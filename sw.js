@@ -1,9 +1,9 @@
 'use strict';
 // Only public files in the trip's scope. No private sync, weather or navigation queries are cached.
-const VERSION='12d4109678',PREFIX='duky-bac-kinh-',CACHE=PREFIX+VERSION;
+const VERSION='89b26d2b78',PREFIX='duky-bac-kinh-',CACHE=PREFIX+VERSION;
 const root=self.registration.scope;
 const url=path=>new URL(path,root).href;
-const core=['index.html','universal.html','journey.js','journey.css','universal.css','universal.js','food-data.js','food-guide.css','food-guide.js','cloud.js','assets/map-data.js'];
+const core=['index.html','universal.html','journey.js','journey.css','universal.css','universal.js','food-data.js','food-guide.css','food-guide.js','cloud.js','wallet-sync.js','assets/map-data.js'];
 const assets=[
  "assets/food/baozi.webp",
  "assets/food/boiledfish.webp",
