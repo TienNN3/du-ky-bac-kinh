@@ -910,6 +910,7 @@ const ScheduleUI=(()=>{
    const notes=q('details.planDetails17',r);
    if(notes)notes.open=true;
   });
+  TripView.agenda();
  }
  function week(){
   const target=$('weekSchedule');
@@ -965,3 +966,184 @@ const ScheduleUI=(()=>{
  }
 
 return {boot,paint,overview,layoutHours,tick};})();
+
+const Fund=(()=>{
+ // A fund entry belongs to the trip only. No participant is credited or charged.
+ const isFund=e=>e.payment==='fund';
+ function fields(selected='fund'){
+  const v=say12;
+  return `<div class="fundMode" data-fixed>
+   <div role="radiogroup" aria-label="${v('Cách ghi chi','Payment type','记账方式')}">
+   <label><input type="radio" name="payment" value="fund"${selected==='fund'?' checked':''}><span>${icon('wallet')}${v('Quỹ chung','Shared fund','公款')}</span></label>
+   <label><input type="radio" name="payment" value="split"${selected==='split'?' checked':''}><span>${icon('users')}${v('Chia tiền','Split expense','分摊')}</span></label>
+   </div>
+   <small role="status"></small>
+  </div>`;
+ }
+ function bind(form,update){
+  const mode=form.querySelector('.fundMode'),participants=form.querySelector('.fundParticipants');
+  function sync(){
+   const pooled=form.elements.payment.value==='fund';
+   participants.hidden=participants.disabled=pooled;
+   mode.querySelector('small').textContent=pooled
+    ?say12('Tính vào tổng chi của chuyến đi, không tính nợ.','Counts towards trip spending without creating debts.','计入旅行总开销，不计算个人欠款。')
+    :say12('Chọn người đã ứng tiền và những người cùng chia.','Select who paid and who shares this expense.','选择付款人和分摊人。');
+   const extra=form.querySelector('#advancedCash');
+   if(extra)extra.innerHTML=(pooled?say12('Chỉnh tỷ giá và chi tiết','Rate and details','汇率和详情'):say12('Chỉnh tỷ lệ chia và tỷ giá','Split weights and rate','分摊比例和汇率'))+' '+icon('arrow');
+   const error=form.querySelector('#formError,#cashError');
+   if(error)error.textContent='';
+  }
+  mode.onchange=()=>{dirty=true;sync();if(update)update()};
+  sync();
+ }
+ function allocation(payment,paidBy,split,weights=null){
+  return payment==='fund'?{payment:'fund',paidBy:null,split:[],weights:null}:{payment:'split',paidBy,split,weights};
+ }
+ function title(e){
+  return isFund(e)?say12('Quỹ chung','Shared fund','公款'):say12('Chia tiền','Split','分摊');
+ }
+ function summary(){
+  const v=say12,all=totalCents(),pool=state.expenses.reduce((sum,e)=>sum+(isFund(e)?expenseCents(e):0),0);
+  const n=state.expenses.length,count=state.expenses.filter(isFund).length;
+  const label=k=>k+v(' khoản',k===1?' expense':' expenses',' 笔');
+  const part=(key,text,amount,count)=>`<button type="button" data-ledger="${key}"><span>${text} ${icon('chev')}</span><b>${money(amount/100)}</b><small>${label(count)}</small></button>`;
+  $('walletTotal').innerHTML=`<div class="fundSummary" data-fixed>
+    <div class="fundGrand"><small>${v('Tổng chi','Total spent','总开销')} · ${label(n)}</small><strong>${money(all/100)}</strong><span>≈ ${number(all/100*state.rate)} ₫</span></div>
+    <div class="fundParts">${part('fund',v('Quỹ chung','Shared fund','公款'),pool,count)}${part('split',v('Chia tiền','Split expenses','分摊'),all-pool,n-count)}</div>
+   </div><div class="tripTools16 walletTools16"><button type="button" data-act="settings" id="group16" data-fixed>${icon('edit')}${v('Nhóm · '+state.people.length+' người','Group · '+state.people.length,'同行 · '+state.people.length+'人')}</button>
+   <small>${v('Tỷ giá','Rate','汇率')} · 1 ¥ ≈ ${number(state.rate)} ₫</small></div>`;
+  $('walletTotal').querySelectorAll('[data-ledger]').forEach(b=>b.onclick=()=>{
+   $('expenseSearch').value='';$('expenseDayFilter').value='';
+   filter=b.dataset.ledger;renderExpenses();
+   $('fundLedger').scrollIntoView({block:'start',behavior:motionOK()?'smooth':'instant'});
+  });
+ }
+ let filter='all';
+ function book(){
+  const v=say12,query=$('expenseSearch').value.toLowerCase().trim(),date=$('expenseDayFilter').value;
+  const rows=state.expenses.filter(e=>(!date||date===e.date)
+   &&(filter==='all'||isFund(e)===(filter==='fund'))
+   &&(!query||[e.title,C[e.kind],...(dict12[C[e.kind]]||[]),e.note,title(e),isFund(e)?'':personName(e.paidBy)].join(' ').toLowerCase().includes(query)))
+   .sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  $('fundFilter').innerHTML=['all','fund','split'].map((value,i)=>`<button type="button" data-f-type="${value}" aria-pressed="${filter===value}">${[v('Tất cả','All','全部'),v('Quỹ chung','Shared fund','公款'),v('Chia tiền','Split','分摊')][i]}</button>`).join('');
+  $('fundFilter').onclick=e=>{
+   const b=e.target.closest('[data-f-type]');if(!b)return;
+   filter=b.dataset.fType;book();$('fundFilter').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  };
+  const total=rows.reduce((s,e)=>s+expenseCents(e),0);
+  const headline=`<div class="totalRow" data-fixed><span>${rows.length}${v(' khoản',rows.length===1?' expense':' expenses',' 笔')}</span><b>${money(total/100)}</b></div>`;
+  const items=rows.map(e=>`<button class="fundRow" data-expense-id="${esc(e.id)}" type="button" data-fixed>
+    <span class="fundIcon">${icon(e.kind==='other'?'wallet':e.kind)}</span>
+    <span class="fundLabel"><b>${esc(e.title)}</b><small>${esc(dayLabel(e.date))} · <em class="${isFund(e)?'isFund':''}">${title(e)}</em>${isFund(e)?'':' · '+esc(personName(e.paidBy))+v(' trả',' paid','付款')}</small>${e.note?`<small class="fundNote">${esc(e.note)}</small>`:''}</span>
+    <span class="fundAmount">${money(expenseCents(e)/100)}${e.currency==='VND'?`<small>${number(e.amount)} ₫</small>`:''}</span>${icon('chev')}
+  </button>`).join('');
+  $('expenseList').innerHTML=items?headline+items:`<div class="empty" data-fixed>${state.expenses.length?v('Không có khoản chi khớp bộ lọc.','No matching expenses.','没有符合条件的支出。'):v('Ghi khoản đầu tiên bằng Quỹ chung hoặc Chia tiền.','Record a shared fund or split expense.','请添加公款或分摊支出。')}</div>`;
+ }
+ function init(){
+  const ledger=$('fundLedger'),split=$('fundDetails');
+  const grid=document.createElement('div'),left=document.createElement('div'),right=document.createElement('div');
+  grid.className='fundGrid';left.className='fundMain';right.className='fundAside';
+  $('walletHotel').before(grid);
+  grid.append(left,right);
+  left.append(split,ledger);
+  right.append($('walletHotel'),document.querySelector('#view-wallet .dashboard-grid'),document.querySelector('#view-wallet .lower-grid'));
+ }
+ return {fields,bind,isFund,allocation,summary,book,init};
+
+})();
+
+const TripView=(()=>{
+ const v=(...labels)=>say12(...labels);
+ const folded=new Set();
+ let table=false;
+ function boot(){
+  table=read9('wholeTrip')==='1';
+  const filter=document.querySelector('.weekItinerary .iFilter');
+  filter.insertAdjacentHTML('afterbegin','<div id="tripLayout" role="group"><button type="button" data-layout="day"></button><button type="button" data-layout="table"></button></div>');
+  $('tripLayout').onclick=e=>{
+   const b=e.target.closest('[data-layout]');if(!b)return;
+   table=b.dataset.layout==='table';
+   remember9('wholeTrip',table?'1':'0');
+   renderDays10(phaseNow()==='after',tripDateNow());
+  };
+  const toggle=e=>{
+   const btn=e.target.closest('button[data-fold-period]');
+   if(!btn)return;
+   const key=btn.dataset.foldPeriod;
+   if(folded.has(key))folded.delete(key);else folded.add(key);
+   setOpen(btn);
+  };
+  $('days9').addEventListener('click',toggle);
+  $('agendaSchedule').addEventListener('click',toggle);
+ }
+ function setOpen(b){
+  const hidden=folded.has(b.dataset.foldPeriod);
+  b.setAttribute('aria-expanded',String(!hidden));
+  $(b.getAttribute('aria-controls')).hidden=hidden;
+ }
+ function period(title,body,key,id,n){
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='periodToggle';
+  b.dataset.foldPeriod=key;
+  b.innerHTML=`<span>${title.innerHTML}</span><small>${n}</small>${icon('chev')}`;
+  title.replaceChildren(b);
+  body.id=id;
+  b.setAttribute('aria-controls',id);
+  setOpen(b);
+ }
+ function agenda(){
+  const list=$('agendaSchedule').querySelector('.agenda-list');
+  if(!list)return;
+  list.querySelectorAll('.iPeriod').forEach((title,i)=>{
+   const wrap=document.createElement('section'),body=document.createElement('div');
+   wrap.className='daySession '+title.classList[1];
+   title.before(wrap);
+   let row=title.nextElementSibling;
+   while(row?.matches('.iRow')){
+    const next=row.nextElementSibling;
+    body.append(row);row=next;
+   }
+   wrap.append(title,body);
+   period(title,body,'plan-'+activeDate+wrap.className,'session-'+i,body.childElementCount);
+  });
+ }
+ function overview(){
+  if(!$('tripLayout'))return;
+  const text=[v('Theo ngày','By day','单日'),DAYS.length+v(' ngày',' days',' 天')];
+  const rail=$('days9').querySelector('.msPicker');
+  $('tripLayout').setAttribute('aria-label',v('Kiểu lịch','Schedule view','行程视图'));
+  Array.from($('tripLayout').children).forEach((b,i)=>{
+   b.textContent=text[i];b.setAttribute('aria-pressed',String(table===!!i));
+  });
+  if(!rail)return;
+  const date=rail.querySelector('[aria-pressed=true]').dataset.mobileDay;
+  if(!validDate(activeDate))activeDate=date;
+  rail.closest('#days9').querySelectorAll('.stopTime').forEach(t=>{
+   if(t.lastChild?.nodeType===3&&t.lastChild.textContent==='⁺¹'){
+    t.lastElementChild.append(t.lastChild);
+   }
+  });
+  const cover=$('days9').querySelector('.msCover');
+  cover.querySelector('.dayHint').innerHTML=esc(activeChapter17(date)?.[lang12]||v('Chi tiết ngày','Day details','当天详情'))+icon('chev');
+  if(!$('days9').querySelector('.msStop')){
+   cover.classList.add('openDay');
+   cover.querySelector('.dayHint').innerHTML=esc(v('Mở lịch ngày ','Plan for ','打开日程 ')+dayLabel(date))+icon('chev');
+  }
+  $('days9').querySelectorAll('section.msPeriod').forEach((block,i)=>{
+   const header=block.querySelector('.periodLabel'),items=block.querySelector('ul');
+   const count=block.querySelectorAll('.msStop').length;
+   if(!count&&!block.querySelector('.mealHint')){block.hidden=true;return}
+   if(!items||header.querySelector('button'))return;
+   period(header,items,'overview-'+date+i,'overview-period-'+i,count);
+  });
+ }
+ function dayTile(day,photo){
+  const weekday=new Date(dateValue16(day.date)).getUTCDay();
+  const dow=v(day.short,['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][weekday],['周日','周一','周二','周三','周四','周五','周六'][weekday]);
+  const image=desktopSchedule.matches?schedulePhoto(photo):'';
+  return `${image}<span><small>${esc(dow)}</small><time datetime="${day.date}">${esc(day.label)}</time></span>`;
+ }
+ return {boot,overview,agenda,dayTile,week:()=>desktopSchedule.matches&&table};
+
+})();

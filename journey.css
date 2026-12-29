@@ -600,3 +600,185 @@ html.night .bj #days9 .ttScroll .periodLabel{background:var(--rd-paper);color:va
  .bj #view-planner .iTop .iName small em{margin-left:2px}
  .bj #view-planner #chapter h1{font-size:17px}
 }
+
+/* Trip spending and per-entry payment choice */
+.bj .fundMode{grid-column:1/-1;min-width:0;margin:4px 0 12px}
+.bj .fundMode [role=radiogroup],.bj #fundFilter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:color-mix(in srgb,var(--rd-sub) 9%,transparent);border-radius:13px}
+.bj .fundMode label{display:block;position:relative;margin:0;min-width:0;cursor:pointer}
+.bj .fundMode input{position:absolute;opacity:0;width:1px;height:1px}
+.bj .fundMode label span,.bj #fundFilter button{display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;padding:6px 4px;min-height:40px;color:var(--rd-sub);font-size:14px;font-weight:640;line-height:1.25;border:none;border-radius:10px;background:none}
+.bj .fundMode :focus-visible+span{outline:2px solid var(--rd-deep);outline-offset:2px}
+.bj .fundMode input:checked+span,.bj #fundFilter [aria-pressed=true]{background:var(--panel,#fff);box-shadow:0 1px 5px #12223a20;color:var(--rd-ink)}
+.bj .fundMode input[value=fund]:checked+span,.bj #fundFilter [data-f-type=fund][aria-pressed=true]{background:#116858;color:#fff}
+.bj .fundMode input[value=split]:checked+span,.bj #fundFilter [data-f-type=split][aria-pressed=true]{background:#284878;color:white}
+.bj .fundMode small{display:block;margin:7px 3px 0;color:var(--rd-sub);font-size:12px;line-height:1.45;font-weight:460}
+.bj .fundParticipants{border:0;min-width:0;margin:0;padding:0}
+.bj #expenseForm .fundMode{margin:0}
+.bj #expenseForm .fundParticipants{display:grid;gap:10px}
+.bj #expenseForm .fundParticipants[hidden],.bj #addCash .fundParticipants[hidden],.bj #fundDetails[hidden]{display:none!important}
+.bj #addCash #cashMemo{min-height:42px;width:100%;margin:7px 0 2px}
+.bj #addCash .details34{margin:0}
+.bj #addCash #advancedCash{font-size:13px;min-height:36px}
+.bj #addCash .roll34{margin:7px 0 12px}
+.bj #view-wallet .fundSummary{border-radius:17px;display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:24px;background:linear-gradient(116deg,#102846 5%,#183858 67%,#1b4a53);color:#fff;padding:23px 26px;font-variant-numeric:tabular-nums}
+.bj .fundGrand,.bj .fundParts button{display:grid;gap:6px;min-width:0;text-align:left;overflow-wrap:anywhere}
+.bj #walletTotal .fundSummary small,.bj #walletTotal .fundGrand span{font-size:13px;color:#dae7fa;font-weight:500}
+.bj .fundGrand strong{font-size:clamp(28px,3vw,36px);line-height:1.15;letter-spacing:-.7px}
+.bj .fundParts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bj .fundParts button{padding:13px 15px;border-radius:12px;border:1px solid #ffffff24;background:#ffffff0c;color:#fff;cursor:pointer;align-content:start}
+.bj .fundParts button:first-child{background:#21887945;border-color:#7be2be40}
+.bj .fundParts button:hover{background:#ffffff1c}
+.bj .fundParts button span{display:flex;align-items:center;gap:4px;justify-content:space-between;font-size:14px;font-weight:610}
+.bj .fundParts button svg{width:14px;height:14px}
+.bj .fundParts button b{font-size:21px;letter-spacing:-.2px}
+.bj .fundGrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(325px,1fr);gap:18px;align-items:start}
+.bj .fundMain,.bj .fundAside{min-width:0}
+.bj #view-wallet .fundAside :is(.lower-grid,.dashboard-grid){display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 12px}
+.bj #fundDetails{margin:0 0 12px;scroll-margin:85px;background:var(--rd-paper);border:1px solid var(--rd-rule);padding:0 14px}
+.bj #fundDetails summary{display:flex;align-items:center;gap:8px;padding:14px 0;cursor:pointer;font-size:14px;color:var(--rd-ink);font-weight:650}
+.bj #fundDetails summary b{margin-left:auto;font-variant-numeric:tabular-nums}
+.bj #fundDetails summary::-webkit-details-marker{display:none}
+.bj #fundDetails summary:after{content:'⌄';font-size:18px;line-height:16px}
+.bj #fundDetails[open] summary:after{transform:rotate(180deg)}
+.bj #fundDetails[open] summary{border-bottom:1px solid var(--rd-rule);margin-bottom:8px}
+.bj #fundDetails .split-box{grid-template-columns:1fr}
+.bj #fundLedger{scroll-margin-top:84px}
+.bj #fundFilter{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 12px}
+.bj #fundFilter button{min-height:36px;font-size:13px;cursor:pointer}
+.bj #fundLedger .fundRow{display:grid;grid-template-columns:36px minmax(0,1fr) auto 14px;gap:10px;align-items:center;width:100%;text-align:left;color:var(--rd-ink);background:none;border:none;border-bottom:1px solid color-mix(in srgb,var(--rd-sub) 16%,transparent);padding:14px 0;cursor:pointer}
+.bj #fundLedger .fundRow:hover{background:var(--rd-paper)}
+.bj .fundIcon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--rd-chip);color:var(--rd-deep)}
+.bj #fundLedger .fundRow>svg{color:var(--rd-sub);width:14px}
+.bj .fundLabel,.bj .fundAmount{display:grid;min-width:0;gap:5px;overflow-wrap:anywhere}
+.bj #fundLedger .fundLabel b,.bj .fundAmount{font-size:14px;font-weight:650}
+.bj #fundLedger .fundLabel small,.bj #fundLedger .fundAmount small{color:var(--rd-sub);font-size:12px;line-height:1.4;font-weight:450}
+.bj .fundRow em{font-style:normal;font-weight:630}
+.bj .fundRow .isFund{color:var(--rd-pine)}
+.bj .fundAmount{font-variant-numeric:tabular-nums;text-align:right;max-width:12ch}
+.bj .fundNote{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:820px){
+ .bj .fundGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .bj #view-wallet .fundSummary{grid-template-columns:minmax(0,1fr);gap:14px;padding:15px}
+ .bj .fundGrand{grid-template-columns:minmax(0,auto) auto;align-items:baseline;justify-content:space-between;gap:4px}
+ .bj .fundGrand small{grid-column:1/-1}
+ .bj .fundParts button{padding:10px 12px;gap:4px}
+ .bj .fundParts button span{font-size:13px}
+ .bj .fundParts button b{font-size:18px}
+ .bj #fundLedger .fundRow{gap:7px;grid-template-columns:30px minmax(0,1fr) auto 12px}
+ .bj .fundIcon{width:30px;height:30px;border-radius:9px}
+ .bj #fundLedger .expense-filter{gap:6px}
+ .bj #fundLedger .expense-filter input{min-width:0}
+ .bj #fundLedger .expense-filter select{max-width:106px!important}
+}
+@media(max-width:365px){
+ .bj .fundParts button{padding:8px}
+ .bj #fundFilter button{font-size:12px}
+ .bj #fundLedger .fundRow{grid-template-columns:minmax(0,1fr) auto 12px}
+ .bj #fundLedger .fundIcon{display:none}
+}
+
+/* One day at a time, with the original timetable one tap away. */
+.bj #view-wallet .walletTools16 small{color:var(--rd-sub);font-size:12px;font-weight:500}
+.bj #view-wallet #fundLedger .btn.primary svg{color:white}
+.bj #view-overview #tripLayout{display:flex;gap:2px;background:var(--ui-shade);padding:3px;border-radius:11px}
+.bj #view-overview #tripLayout button{min-height:34px;min-width:80px;font-size:13px;font-weight:650;border:0;padding:5px 13px;background:transparent;color:var(--rd-sub);border-radius:9px}
+.bj #view-overview #tripLayout [aria-pressed=true]{background:var(--rd-ink);color:var(--ui-bg)}
+.bj #view-overview .iFilter{gap:12px}
+.bj #view-overview #iGuide{margin-left:auto}
+.bj #days9 .msPicker{display:grid;position:relative;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);gap:8px;overflow-x:auto;scrollbar-width:thin;margin:0;padding:0}
+.bj #days9 .msPicker button{padding:0;overflow:hidden;background:var(--ui-shade);border-radius:12px;cursor:pointer}
+.bj #days9 .msPicker button span{display:flex;justify-content:center;align-items:baseline;gap:6px;font-size:14px;font-weight:650;color:inherit;line-height:1.35;padding:9px 0}
+.bj #days9 .msPicker button small{font-size:12px;font-weight:540;color:inherit}
+.bj #days9 .msPicker button[aria-pressed=true]{background:#b23221;color:#fff;border-color:#b23221}
+.bj #days9 .msPicker .itineraryPhoto{display:block;height:64px;width:100%;object-fit:cover}
+.bj #days9 .msPicker button:focus-visible{outline-color:var(--rd-deep);outline-offset:-3px}
+.bj #days9 .msCard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin:12px 0 8px}
+.bj #days9 .msCard .msCover{display:none}
+.bj #days9 section.msPeriod,.bj #view-planner .daySession{border-radius:14px;min-width:0;overflow:hidden;background:var(--ui-bg);border:1px solid var(--ui-line);color:var(--rd-ink)}
+.bj #view-planner .daySession{margin:11px 0}
+.bj #view-planner .daySession.p0,.bj #days9 .msPeriod[data-period="0"]{--tag-bg:#fff4df;--tag-fg:#884506}
+.bj #view-planner .daySession.p1,.bj #days9 .msPeriod[data-period="1"]{--tag-bg:#e6f5ef;--tag-fg:#126450}
+.bj #view-planner .daySession.p2,.bj #days9 .msPeriod[data-period="2"]{--tag-bg:#edf0fb;--tag-fg:#3c5189}
+html.night .bj #view-planner .daySession.p0,html.night .bj #days9 .msPeriod[data-period="0"]{--tag-bg:#3c3028;--tag-fg:#ffd4a4}
+html.night .bj #view-planner .daySession.p1,html.night .bj #days9 .msPeriod[data-period="1"]{--tag-bg:#183b39;--tag-fg:#a0e6d5}
+html.night .bj #view-planner .daySession.p2,html.night .bj #days9 .msPeriod[data-period="2"]{--tag-bg:#23314d;--tag-fg:#ced7ff}
+.bj #days9 section.msPeriod h3.periodLabel,.bj #agendaSchedule .daySession .iPeriod{display:block;margin:0;padding:0;background:var(--tag-bg);color:var(--tag-fg)}
+.bj #days9 .msPeriod h3:after,.bj #agendaSchedule .daySession .iPeriod:after{display:none}
+.bj :is(#days9,#agendaSchedule) button.periodToggle{display:flex;align-items:center;width:100%;min-height:43px;gap:8px;padding:6px 14px;border:none;box-shadow:none;text-align:left;background:none;color:inherit;font-size:14px;line-height:1.35;font-weight:670;cursor:pointer}
+.bj :is(#days9,#agendaSchedule) button.periodToggle span{display:flex;align-items:center;gap:8px}
+.bj :is(#days9,#agendaSchedule) button.periodToggle small{color:inherit;display:grid;place-items:center;height:19px;min-width:19px;padding:0 4px;background:color-mix(in srgb,currentColor 9%,transparent);border-radius:6px;font-size:11px;font-weight:660}
+.bj #days9 .msPeriod h3 .periodToggle svg,.bj #agendaSchedule .iPeriod .periodToggle svg{color:inherit;width:18px;height:18px;margin:0}
+.bj #days9 .msPeriod h3 .periodToggle>svg,.bj #agendaSchedule .iPeriod .periodToggle>svg{margin-left:auto;transform:rotate(90deg);width:15px;height:15px}
+.bj #days9 .msPeriod h3 [aria-expanded=false]>svg,.bj #agendaSchedule .iPeriod [aria-expanded=false]>svg{transform:none}
+.bj #days9 .msPeriod ul{list-style:none;padding:0;margin:0}
+.bj #days9 .msPeriod .msStop{display:grid;grid-template-columns:minmax(0,1fr) 13px;padding:12px;align-items:center;width:100%;min-height:62px;border:none;color:var(--rd-ink);text-align:left;cursor:pointer;background:transparent;gap:6px}
+.bj #days9 .msPeriod .msStop .stopCopy{grid-template-columns:56px minmax(0,1fr);gap:4px 10px;align-items:center}
+.bj #days9 .msPeriod .msStop .stopTime{display:grid;gap:2px;grid-row:1/12;font-size:0;justify-items:center;align-self:center;font-variant-numeric:tabular-nums;line-height:1.2}
+.bj #days9 .msPeriod .msStop .stopTime time{font-size:12px;line-height:1.25}
+.bj #days9 .msPeriod .msStop .stopTime time:first-child{font-size:14px;color:var(--rd-ink)}
+.bj #days9 .msPeriod .msStop .stopTime time+time{color:var(--rd-sub)}
+.bj #days9 .msPeriod .msStop .stopCopy{grid-template-rows:auto;row-gap:0}
+.bj #days9 .msPeriod .msStop .stopName{font-size:14px;line-height:1.38;overflow-wrap:anywhere;font-weight:640}
+.bj #days9 .msPeriod .msStop .stopCopy .fromHotel17,.bj #days9 .msPeriod .msStop .stopCopy .kindChip,.bj #days9 .msPeriod .msStop .stopCopy .roadBadge{margin-top:4px!important}
+.bj #days9 .msPeriod .msStop .wallNames17{font-weight:470;color:var(--rd-sub)}
+.bj #days9 .msPeriod li .mealHint{margin:7px 10px 7px auto;width:calc(100% - 82px);padding:8px 10px}
+.bj #days9 .msPeriod .msStop .stopArrow svg{width:15px;height:15px}
+.bj #days9 .msPeriod li .msStop.jNext{border-radius:0!important;box-shadow:3px 0 0 var(--rd-deep) inset;background:var(--rd-paper)!important}
+.bj #days9 .msPeriod .jNext .stopCopy{padding-left:0}
+.bj #agendaSchedule .daySession .iTop{border-radius:0}
+.bj #agendaSchedule .daySession .iTop .iStop{min-height:63px;gap:12px}
+.bj #agendaSchedule .daySession .iTop .iExpand{min-height:44px}
+.bj #agendaSchedule .daySession .iName{gap:2px}
+.bj #agendaSchedule .daySession .iMark{background:none;color:var(--rd-sub);border-radius:8px}
+.bj #agendaSchedule .daySession .iDone .iMark{color:var(--rd-pine)}
+.bj #agendaSchedule .daySession .iName small{color:var(--rd-sub);font-weight:460}
+.bj #agendaSchedule .daySession .iNow .iTop{background:var(--rd-paper)}
+.bj #agendaSchedule .daySession .iBody{border-radius:0}
+.bj #agendaSchedule .daySession .iRow+.iRow:before{left:102px;right:12px}
+.bj #agendaSchedule .daySession [hidden],.bj #days9 .msPeriod[hidden],.bj #days9 .msPeriod ul[hidden]{display:none!important}
+@media(min-width:900px){
+ .bj #view-overview .itineraryHead{min-height:70px;padding-block:10px}
+ .bj #days9 .msPeriod:only-of-type{grid-column:1/-1}
+ .bj #view-planner #agendaSchedule .iTop .iStop{grid-template-columns:66px 26px minmax(0,1fr);gap:8px}
+ .bj #view-planner #agendaSchedule .iName{grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;gap:14px}
+ .bj #view-planner #agendaSchedule .iName small{text-align:right;max-width:220px}
+ .bj #agendaSchedule .daySession .iRow+.iRow:before{left:118px}
+}
+@media(max-width:899px){
+ .bj #view-overview #tripLayout{display:none}
+ .bj #view-overview #iGuide{margin:0}
+ .bj #days9 .msPicker{gap:3px;grid-auto-columns:minmax(37px,1fr)}
+ .bj #days9 .msPicker button{border-radius:9px;min-height:48px}
+ .bj #days9 .msPicker button span{flex-direction:column;align-items:center;font-size:12px;padding:4px 0;gap:2px}
+ .bj #days9 .msPicker button small{font-size:11px}
+ .bj #days9 .msCard{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:8px;overflow:visible!important}
+ .bj #days9 .msCard .msCover{display:flex;position:static;background:transparent;border:0;height:auto;gap:9px;align-items:center;padding:4px 0;width:100%;border-radius:0}
+ .bj #days9 .msCover .itineraryPhoto{flex:none;width:52px;height:38px;object-fit:cover;border-radius:7px}
+ .bj #days9 .msCover .dayHint{display:flex;flex:1;min-width:0;position:static;text-align:left;justify-content:space-between;align-items:center;gap:6px;color:var(--rd-ink);background:none;font-size:14px;line-height:1.32;letter-spacing:-.2px}
+ .bj #days9 .msCover .dayHint svg{width:15px;height:15px;flex:none}
+ .bj #days9 .msPeriod .msStop{min-height:53px;padding:8px 10px}
+ .bj #days9 .msPeriod .msStop .stopCopy{grid-template-columns:48px minmax(0,1fr);gap:0 14px}
+ .bj #days9 .msPeriod .msStop .stopTime time:first-child{font-size:13px}
+ .bj #days9 .msPeriod .msStop .stopTime time+time{font-size:11px}
+ .bj :is(#days9,#agendaSchedule) button.periodToggle{min-height:39px;padding:6px 12px;font-size:13.5px}
+ .bj #view-planner #agendaSchedule .daySession .iTop .iStop{grid-template-columns:50px 19px minmax(0,1fr);gap:9px;min-height:57px;padding:8px 0 8px 7px}
+ .bj #agendaSchedule .daySession .iMark{width:19px}
+ .bj #agendaSchedule .daySession .iTime{font-size:13px}
+ .bj #agendaSchedule .daySession .iRow+.iRow:before{left:94px}
+ .bj #agendaSchedule .daySession .iTop .iExpand{width:39px}
+ .bj #agendaSchedule .daySession .iTime small{font-size:11.5px}
+ .bj #view-overview .itineraryHead{min-height:58px}
+}
+@media(max-width:350px){.bj #days9 .msPicker button span{font-size:11px}}
+@media(hover:hover){
+ .bj #days9 .msPeriod .msStop:hover,.bj #days9 .msPicker button:not([aria-pressed=true]):hover{background:var(--rd-paper)}
+ .bj #days9 .msPeriod .msStop:hover .stopName{color:var(--rd-deep)}
+}
+.bj #view-overview #days9 .msCard .msCover.openDay{display:flex!important;grid-column:1/-1;align-items:center;padding:10px 12px;gap:12px;border:1px dashed var(--rd-rule);background:var(--rd-paper);color:var(--rd-ink);border-radius:12px}
+.bj #days9 .msCover.openDay .itineraryPhoto{width:48px;height:32px;border-radius:6px}
+.bj #days9 .msCover.openDay .dayHint{display:flex;align-items:center;gap:9px}
+@media(min-width:900px){
+ .bj #days9 .msCard:has(>.msPeriod[hidden]){grid-template-columns:repeat(auto-fit,minmax(275px,1fr))}
+ .bj #days9 .msPicker .itineraryPhoto{max-width:none}
+}
+.bj #view-wallet .fundIcon svg{color:var(--rd-deep)}
